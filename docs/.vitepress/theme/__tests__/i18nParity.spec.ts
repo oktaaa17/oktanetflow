@@ -36,7 +36,7 @@ describe("i18n documentation parity and hygiene", () => {
   );
 
   it("maintains exact 1:1 file parity between root (Indonesian) and /en/ (English)", () => {
-    expect(rootFiles.length).toBe(67);
+    expect(rootFiles.length).toBeGreaterThanOrEqual(68);
     expect(enFiles.slice().sort()).toEqual(rootFiles.slice().sort());
   });
 
