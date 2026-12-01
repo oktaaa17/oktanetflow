@@ -10,6 +10,10 @@ export default defineConfig({
   lastUpdated: true,
   ignoreDeadLinks: true,
 
+  head: [
+    ["link", { rel: "icon", type: "image/png", href: "/oktanetflow.png" }],
+  ],
+
   locales: {
     root: { label: "Indonesia", lang: "id" },
     en: { label: "English", lang: "en" },
