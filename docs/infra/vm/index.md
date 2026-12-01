@@ -6,6 +6,10 @@ outline: deep
 
 Panduan dasar mesin virtual (*Virtual Machine*), penyebaran *image* di Proxmox VE, serta konfigurasi jaringan dan pemantauan *backup*.
 
+<TrackProgressSummary track="vm" />
+
+<VideoGrid track="vm-proxmox" />
+
 ## Daftar Praktikum
 
 - **Proxmox**:

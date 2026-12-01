@@ -29,3 +29,5 @@ Choose an infrastructure track tailored to your goals:
 ## Getting Started
 
 Browse any track using the sidebar or begin with the [Linux & Shell Overview](/en/infra/linux/index).
+
+<VideoGrid track="infra-overview" />

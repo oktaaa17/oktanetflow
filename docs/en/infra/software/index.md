@@ -6,6 +6,10 @@ outline: deep
 
 Practical setup and configuration guides for lab utilities, disk partition conversion, VPN clients, and productivity applications.
 
+<TrackProgressSummary track="software" />
+
+<VideoGrid track="software" />
+
 ## Available Guides & Labs
 
 - **Microsoft Office**: [Lab 01: Quick Setup Microsoft Office](/en/infra/software/labs/microsoft-office/lab-01-quick-setup-microsoft-office)

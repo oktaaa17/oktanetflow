@@ -76,4 +76,6 @@ Setelah menyelesaikan jalur ekosistem ini, Anda diharapkan mampu:
 
 Gunakan bilah sisi (*sidebar*) untuk langsung membuka modul vendor pilihan Anda atau mulai dari [Pengenalan Panduan](/guide/introduction).
 
+<VideoGrid track="ecosystem-overview" />
+
 Selamat belajar!

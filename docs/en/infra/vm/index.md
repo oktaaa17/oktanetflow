@@ -6,6 +6,10 @@ outline: deep
 
 Virtual Machine fundamentals, cloud image deployment on Proxmox VE, guest networking setup, and backup automation guides.
 
+<TrackProgressSummary track="vm" />
+
+<VideoGrid track="vm-proxmox" />
+
 ## Available Labs
 
 - **Proxmox**:

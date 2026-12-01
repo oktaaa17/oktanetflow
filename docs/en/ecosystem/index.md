@@ -76,4 +76,6 @@ By completing tracks across this ecosystem, you will be able to:
 
 Navigate to any vendor section via the sidebar or begin with the [Guide Introduction](/en/guide/introduction).
 
+<VideoGrid track="ecosystem-overview" />
+
 Happy learning!

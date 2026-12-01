@@ -6,6 +6,10 @@ outline: deep
 
 This section covers core Linux system administration, Bash shell scripting, Proxmox automation TUIs, SSH key-based access, and Ubuntu Server configuration.
 
+<TrackProgressSummary track="linux" />
+
+<VideoGrid track="linux-shell" />
+
 ## Modules
 
 - **Bash & Automation**: [Bash Overview](/en/infra/linux/labs/bash/index)

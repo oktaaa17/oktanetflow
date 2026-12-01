@@ -7,6 +7,10 @@ outline: deep
 Welcome to the **Cisco Mastery** track.
 This section focuses on practical Cisco IOS switching and routing labs using Cisco Packet Tracer, progressing from MAC address learning to multi-area OSPF and hybrid static-dynamic topologies.
 
+<TrackProgressSummary track="cisco" />
+
+<VideoGrid track="cisco-mastery" />
+
 ## Available Labs
 
 - **Switches**: [Lab 01: Basic Switch](/en/ecosystem/cisco/labs/switch/lab-01-basic-switch)

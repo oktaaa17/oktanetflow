@@ -6,6 +6,10 @@ outline: deep
 
 Bagian ini membahas administrasi server fisik (*bare-metal*), konfigurasi *out-of-band management*, dan strategi instalasi sistem operasi maupun virtualisasi.
 
+<TrackProgressSummary track="server" />
+
+<VideoGrid track="server-dell" />
+
 ## Topik yang Dibahas
 
 - Penyiapan awal jaringan manajemen iDRAC dan instalasi Proxmox VE

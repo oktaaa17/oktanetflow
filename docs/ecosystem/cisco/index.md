@@ -7,6 +7,10 @@ outline: deep
 Selamat datang di modul **Cisco Mastery**.
 Bagian ini berfokus pada pembelajaran praktis konfigurasi perangkat switch dan router Cisco IOS menggunakan Cisco Packet Tracer, mulai dari dasar tabel MAC hingga integrasi routing dinamis dan statis.
 
+<TrackProgressSummary track="cisco" />
+
+<VideoGrid track="cisco-mastery" />
+
 ## Daftar Praktikum
 
 - **Switch**: [Lab 01: Dasar Switch](/ecosystem/cisco/labs/switch/lab-01-basic-switch)

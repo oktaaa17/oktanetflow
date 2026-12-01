@@ -7,6 +7,10 @@ outline: deep
 Welcome to the **MikroTik Essentials** track.
 Master MikroTik RouterOS fundamentals from interface management, VLAN trunking, and static/dynamic routing (RIP & OSPF) to full Capstone scenarios with NAT and DNS via Winbox and CLI.
 
+<TrackProgressSummary track="mikrotik" />
+
+<VideoGrid track="mikrotik-essentials" />
+
 ## Available Labs
 
 - **Capstone**: [Lab 01: Basic Capstone (VLAN, OSPF, NAT, DNS)](/en/ecosystem/mikrotik/labs/capstone/lab-01-basic-capstone)

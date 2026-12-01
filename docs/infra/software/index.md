@@ -6,6 +6,10 @@ outline: deep
 
 Panduan praktis penyiapan dan konfigurasi perangkat lunak pendukung laboratorium, utilitas partisi disk, klien VPN, dan aplikasi desktop.
 
+<TrackProgressSummary track="software" />
+
+<VideoGrid track="software" />
+
 ## Daftar Panduan & Praktikum
 
 - **Microsoft Office**: [Lab 01: Instalasi Cepat Microsoft Office](/infra/software/labs/microsoft-office/lab-01-quick-setup-microsoft-office)

@@ -29,3 +29,5 @@ Pilih modul pembelajaran infrastruktur sesuai kebutuhan Anda:
 ## Memulai Praktik
 
 Gunakan navigasi bilah sisi (*sidebar*) untuk menjelajahi praktikum pada setiap kategori atau mulai langsung dari [Ringkasan Linux](/infra/linux/index).
+
+<VideoGrid track="infra-overview" />

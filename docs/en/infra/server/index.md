@@ -6,6 +6,10 @@ outline: deep
 
 This section covers bare-metal server administration, out-of-band management setup, storage initialization, and hypervisor deployment strategies.
 
+<TrackProgressSummary track="server" />
+
+<VideoGrid track="server-dell" />
+
 ## Topics Covered
 
 - iDRAC management network setup and Proxmox VE installation

@@ -6,6 +6,10 @@ outline: deep
 
 Bagian ini membahas dasar administrasi sistem operasi Linux, pemrograman skrip *Bash Shell*, pengamanan akses SSH, serta konfigurasi jaringan dan sistem pada Ubuntu Server.
 
+<TrackProgressSummary track="linux" />
+
+<VideoGrid track="linux-shell" />
+
 ## Daftar Modul
 
 - **Bash & Otomasi**: [Ringkasan Bash](/infra/linux/labs/bash/index)
