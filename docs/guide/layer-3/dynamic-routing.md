@@ -7,26 +7,27 @@ outline: deep
 ## Dynamic Routing
 
 ### 1. Konsep & Analogi
+
 ::: info Definisi Singkat
-Dynamic Routing adalah metode di mana router menentukan jalur pengiriman data secara otomatis dengan saling bertukar informasi rute antar-router. Menggunakan protokol khusus (seperti OSPF atau EIGRP), router dapat beradaptasi secara mandiri jika ada perubahan jalur atau kerusakan kabel di dalam jaringan.
+*Dynamic Routing* adalah metode ketika router menentukan jalur pengiriman paket secara otomatis dengan saling bertukar informasi topologi antar-router. Menggunakan protokol seperti OSPF atau EIGRP, router beradaptasi mandiri jika terjadi perubahan rute atau gangguan tautan.
 :::
 
-* **Analogi:** seperti menggunakan GPS; jika ada jalan yang ditutup, GPS otomatis mencarikan jalan pintas baru untuk Anda..
-* **Karakteristik Utama:**
-    * Scalability (Skalabel dengan jumlah perangkat).
-    * Adaptability (Adaptif dengan kondisi route).
-    
-### 2. Anatomi Header
+- **Analogi:** Seperti menggunakan navigasi GPS waktu nyata; apabila salah satu ruas jalan ditutup, sistem secara otomatis mencarikan jalur alternatif tercepat.
+- **Karakteristik Utama:**
+  - *Scalability* (Mudah diskalakan pada topologi besar dengan banyak perangkat).
+  - *Adaptability* (Mampu melakukan konvergensi otomatis saat kondisi jalur berubah).
+
+### 2. Anatomi Informasi Routing
 
 *Fokus pada bagian penting:*
-1.  **Router ID:** ID Router unik
-2.  **Metric/Cost:** Cost untuk menghitung jalur terpendek
-3.  **Adjecency/Neighbor Table:** Daftar router tetangga yang dapat dihubungi oleh router
 
+1. **Router ID:** Identitas unik setiap router di dalam protokol routing dinamis.
+2. **Metric / Cost:** Nilai bobot untuk menghitung jalur terbaik dan terpendek.
+3. **Adjacency / Neighbor Table:** Daftar router tetangga yang berhasil menjalin komunikasi protokol secara langsung.
 
-### 3. Mekanisme Kerja (Mermaid Diagram)
-Bagaimana dynamic routing mengirim dan menerima data?
+### 3. Mekanisme Kerja
 
+Bagaimana *Dynamic Routing* bertukar pembaruan rute antar-router?
 
 ```mermaid
 graph TD
@@ -35,9 +36,9 @@ graph TD
     R3 <-->|OSPF Hello| R1
 
     subgraph "Saling Bertukar Informasi"
-    R1 -.->|Update Info| R2
-    R2 -.->|Update Info| R3
-    R3 -.->|Update Info| R1
+    R1 -.->|Pembaruan Rute| R2
+    R2 -.->|Pembaruan Rute| R3
+    R3 -.->|Pembaruan Rute| R1
     end
 
     style R1 fill:#4CAF50,stroke:#333,color:#fff
@@ -45,7 +46,11 @@ graph TD
     style R3 fill:#4CAF50,stroke:#333,color:#fff
 ```
 
-### 4. Network Labs: Implementation & Hands-on
+### 4. Praktikum Jaringan: Implementasi
 
-::: tip Multi Vendor Coming soons
-More content coming soon! We are still focusing on Cisco Mastery. Check back later for updates.
+- **Cisco**: [Lab 02: Dasar Dynamic Routing](/ecosystem/cisco/labs/routers/lab-02-dynamic-routing-basic) & [Lab 03: Dynamic Routing Menengah (OSPF Multi-Area)](/ecosystem/cisco/labs/routers/lab-03-dynamic-routing-intermediate)
+- **MikroTik**: [Lab 02: Dasar Dynamic Routing](/ecosystem/mikrotik/labs/routers/lab-02-dynamic-routing-basic)
+
+::: tip Dukungan Multivendor Segera Hadir
+Praktikum tambahan untuk vendor jaringan lainnya sedang disusun secara bertahap. Pantau terus pembaruan materi kami.
+:::

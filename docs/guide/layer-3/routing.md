@@ -2,57 +2,60 @@
 outline: deep
 ---
 
-# Router Concept <Badge type="tip" text="beta" />
+# Konsep Routing <Badge type="tip" text="beta" />
 
 ## Router
 
 ### 1. Konsep & Analogi
+
 ::: info Definisi Singkat
-Router adalah perangkat jaringan yang mengatur lalu lintas jaringan.
+Router adalah perangkat jaringan Layer 3 yang meneruskan paket data antar segmen jaringan yang berbeda berdasarkan tabel routing.
 :::
 
-* **Analogi:** Ibarat lampu lalu lintas, router mengatur lalu lintas.
-* **Karakteristik Utama:**
-    * NAT (Network Address Translation).
-    * Routing (Algoritma penentuan lalu lintas).
-    * Bandwidth Management (Mengatur kecepatan lalu lintas).
-    * Etc.
-    
-### 2. Anatomi Header
+- **Analogi:** Ibarat petugas pengatur lalu lintas di persimpangan besar yang mengarahkan kendaraan menuju jalur kota yang tepat berdasarkan papan petunjuk arah.
+- **Karakteristik Utama:**
+  - *Routing* (Penentuan jalur terbaik antar jaringan menggunakan tabel routing).
+  - *NAT / Network Address Translation* (Translasi alamat IP privat ke publik dan sebaliknya).
+  - *Bandwidth Management* (Pengaturan prioritas dan batasan kapasitas lalu lintas).
+
+### 2. Anatomi Header IPv4
 
 *Fokus pada bagian penting:*
-IPv4
-1.  **Destination Address (32 bit):** Tujuan IP.
-2.  **Source Address (32 bit):** Sumber IP.
 
-### 3. Mekanisme Kerja (Mermaid Diagram)
-Bagaimana router mengatur lalu lintas jaringan?
+1. **Source Address (32 bit):** Alamat IPv4 perangkat pengirim paket.
+2. **Destination Address (32 bit):** Alamat IPv4 tujuan akhir paket yang diperiksa router saat mencari kecocokan rute.
 
+### 3. Mekanisme Kerja
+
+Bagaimana router mengambil keputusan penerusan paket (*packet forwarding*)?
 
 ```mermaid
 graph TD
-    A[Incoming Packet] --> B{Check Destination IP}
-    B --> C[Consult Routing Table]
-    C --> D{Is Route Found?}
-    
-    D -- Yes --> E[Determine Next Hop/Interface]
-    D -- No --> F{Default Route Set?}
-    
-    F -- Yes --> G[Forward to Default Gateway]
-    F -- No --> H[Drop Packet & Send ICMP Error]
-    
-    E --> I[Update TTL & Re-encapsulate]
+    A[Paket Masuk] --> B{Periksa IP Tujuan}
+    B --> C[Cari di Tabel Routing]
+    C --> D{Rute Ditemukan?}
+
+    D -- Ya --> E[Tentukan Next Hop / Interface]
+    D -- Tidak --> F{Ada Default Route?}
+
+    F -- Ya --> G[Teruskan ke Default Gateway]
+    F -- Tidak --> H[Buang Paket & Kirim Error ICMP]
+
+    E --> I[Perbarui TTL & Enkapsulasi Ulang]
     G --> I
-    I --> J[Forward Outbound Interface]
-    
-    subgraph "Internal Processing"
+    I --> J[Kirim via Interface Keluar]
+
+    subgraph "Pemrosesan Internal"
     C
     D
     F
     end
 ```
 
-### 4. Network Labs: Implementation & Hands-on
+### 4. Praktikum Jaringan: Implementasi
 
-::: tip Multi Vendor Coming soons
-More content coming soon! We are still focusing on Cisco Mastery. Check back later for updates.
+- Pelajari rute manual pada [Konsep Static Routing](/guide/layer-3/static-routing) atau pertukaran rute otomatis pada [Konsep Dynamic Routing](/guide/layer-3/dynamic-routing).
+
+::: tip Dukungan Multivendor Segera Hadir
+Praktikum routing terapan tersedia di ekosistem [Cisco](/ecosystem/cisco/labs/routers/lab-01-static-routing) dan [MikroTik](/ecosystem/mikrotik/labs/routers/lab-01-static-routing). Materi vendor tambahan akan terus diperluas.
+:::
