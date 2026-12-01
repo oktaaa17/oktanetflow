@@ -3,79 +3,75 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan lengkap installasi Ubuntu Server Cloud di Proxmox. Pelajari bagaimana menginstall Ubuntu Server di Proxmox."
+      content: "Panduan konfigurasi jaringan iDRAC dan instalasi Proxmox VE melalui Virtual Media pada server Dell PowerEdge R620/R630."
   - - meta
     - name: keywords
-      content: "Ubuntu Server, Installasi Ubuntu Server, Proxmox, Jaringan Komputer, Mikrotik Lab Indonesia, Oktanetflow"
+      content: "Dell R620, Dell R630, iDRAC, Proxmox VE, Bare-Metal Server, Virtual Media, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
-  # Open Graph (Facebook, LinkedIn, Discord)
   - - meta
     - property: "og:title"
-      content: "Installasi Mikrotik RouterOS CHR di Proxmox - Oktanetflow"
+      content: "Lab 01: Pengaturan Jaringan & Proxmox (Dell R620/R630) - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Bagaimana membuat bootable USB OS installer menggunakan rufus."
+      content: "Langkah konfigurasi IP iDRAC dan instalasi Proxmox VE via Virtual Media pada server Dell PowerEdge."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
-      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png" # Ganti dengan URL absolut gambar topologi
-  # Twitter Card
+      content: "https://oktanetflow.vercel.app/oktanetflow.png"
   - - meta
     - name: "twitter:card"
       content: "summary_large_image"
   - - meta
     - name: "twitter:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "Lab 01: Pengaturan Jaringan & Proxmox (Dell R620/R630) - Oktanetflow"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/tools/bootable-usb-os-installer"
+      href: "https://oktanetflow.vercel.app/infra/server/labs/dell-r620-r630/lab-01-quick-setup-network-and-proxmox"
 ---
 
-# Setup idrac server network with proxmox
+# Lab 01: Pengaturan Jaringan iDRAC & Proxmox
 
-# iDRAC + Proxmox Setup Guide
+## 1. Pengaturan Jaringan iDRAC
 
-## 1. iDRAC Network Setup
-
-1. Boot server → press **F2** during POST → enter System Setup
-2. Navigate to **iDRAC Settings › Network › IPv4 Settings**
-3. Assign static IP:
-   ```
+1. Nyalakan server -> tekan **F2** saat POST -> masuk ke *System Setup*.
+2. Buka menu **iDRAC Settings › Network › IPv4 Settings**.
+3. Tetapkan alamat IP statis:
+   ```text
    IP Address  : 192.168.x.x
    Subnet Mask : 255.255.255.0
    Gateway     : 192.168.x.1
    ```
-4. Apply → reboot → access web UI at `https://<idrac-ip>`
+4. Terapkan perubahan (*Apply*) -> mulai ulang (*reboot*) -> akses antarmuka web di `https://<idrac-ip>`.
 
-> Default credentials: `root / calvin` — change after first login.
-
----
-
-## 2. Proxmox Install via iDRAC Virtual Media
-
-1. Open **Virtual Console › Virtual Media › Connect Virtual Media**
-2. Map Proxmox `.iso` via **Map CD/DVD**
-3. Set **Next Boot › Virtual CD/DVD/ISO** (one-shot, not permanent)
-4. Reboot → press **F11** → select **Virtual Optical Drive**
-5. Follow installer → assign management IP, gateway, DNS → reboot
-
-> Use one-shot boot to avoid looping on ISO after install.
+> Kredensial bawaan: `root / calvin` — segera ubah kata sandi setelah login pertama.
 
 ---
 
-## 3. Ubuntu Cloud VM Setup on Proxmox
+## 2. Instalasi Proxmox melalui Virtual Media iDRAC
 
-[Ubuntu Cloud VM Setup](../../../vm/labs/proxmox/lab-02-ubuntu-cloud-on-proxmox.md)
+1. Buka **Virtual Console › Virtual Media › Connect Virtual Media**.
+2. Kaitkan berkas `.iso` Proxmox melalui menu **Map CD/DVD**.
+3. Atur **Next Boot › Virtual CD/DVD/ISO** (mode *one-shot*, bukan permanen).
+4. Mulai ulang server -> tekan **F11** -> pilih **Virtual Optical Drive**.
+5. Ikuti panduan instalasi -> tetapkan IP manajemen, *gateway*, dan DNS -> *reboot*.
+
+> Gunakan mode *one-shot boot* agar server tidak melakukan *boot* ulang ke ISO setelah instalasi selesai.
 
 ---
 
-## 4. Verification
+## 3. Penyiapan VM Ubuntu Cloud di Proxmox
 
-- [ ] iDRAC accessible at `https://<idrac-ip>`
-- [ ] Proxmox web UI reachable at `https://<proxmox-ip>:8006`
-- [ ] VM starts without errors
-- [ ] SSH into Ubuntu server works
+Lanjutkan ke panduan [Setup VM Ubuntu Cloud di Proxmox](/infra/vm/labs/proxmox/lab-02-ubuntu-cloud-on-proxmox).
+
+---
+
+## 4. Verifikasi
+
+- [ ] Antarmuka iDRAC dapat diakses melalui `https://<idrac-ip>`
+- [ ] Antarmuka web Proxmox dapat diakses melalui `https://<proxmox-ip>:8006`
+- [ ] VM dapat berjalan tanpa galat
+- [ ] Koneksi SSH ke server Ubuntu berjalan lancar

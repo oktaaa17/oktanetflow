@@ -3,19 +3,19 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Complete guide to initialize and configure SSD/SATA storage on Dell PowerEdge R620/R630 servers."
+      content: "Panduan lengkap inisialisasi dan konfigurasi Virtual Disk SSD/SATA melalui Dell PERC RAID Utility pada server PowerEdge R620/R630."
   - - meta
     - name: keywords
-      content: "Dell R620, Dell R630, SSD, SATA, Storage, RAID, Proxmox, Linux, Oktanetflow"
+      content: "Dell R620, Dell R630, SSD, SATA, Penyimpanan, RAID, PERC H730, Proxmox, Linux, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
   - - meta
     - property: "og:title"
-      content: "Lab 03: Initialize Storage SSD/SATA - Oktanetflow"
+      content: "Lab 03: Inisialisasi Penyimpanan SSD/SATA - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Complete guide to initialize and configure SSD/SATA storage on Dell PowerEdge R620/R630 servers."
+      content: "Langkah membuat Virtual Disk dan inisialisasi drive fisik pada Dell PowerEdge R620/R630."
   - - meta
     - property: "og:type"
       content: "article"
@@ -27,61 +27,61 @@ head:
       content: "summary_large_image"
   - - meta
     - name: "twitter:title"
-      content: "Lab 03: Initialize Storage SSD/SATA - Oktanetflow"
+      content: "Lab 03: Inisialisasi Penyimpanan SSD/SATA - Oktanetflow"
   - - link
     - rel: canonical
       href: "https://oktanetflow.vercel.app/infra/server/labs/dell-r620-r630/lab-03-initialize-storage-ssd-sata"
 ---
 
-# Lab 03: Initialize Storage SSD/SATA
+# Lab 03: Inisialisasi Penyimpanan SSD/SATA
 
-## 1. Prerequisites
+## 1. Prasyarat
 
-- Dell PowerEdge R620 or R630 server
-- Physical or iDRAC access to the server
-- SSD and/or SATA drives installed in drive bays
-- Proxmox or Debian installed (see Lab 01 and Lab 02)
+- Server Dell PowerEdge R620 atau R630
+- Akses fisik konsol atau antarmuka iDRAC
+- Drive SSD dan/atau SATA telah terpasang pada slot *drive bay*
+- Kesiapan instalasi Proxmox VE atau Debian (lihat Lab 01 dan Lab 02)
 
-## 2. Configuration Virtual Disks 
+## 2. Konfigurasi Virtual Disk
 
-### Step 2.1: System Setup
+### Langkah 2.1: Masuk ke System Setup
 
-```bash
-CTRL+ ALT + DEL
-F2
-System Setup
+```text
+CTRL + ALT + DEL
+Tekan F2
+Pilih System Setup
 ```
 
-### Step 2.2: Access Raid Configuration
+### Langkah 2.2: Akses Utilitas Konfigurasi RAID
 
-```bash
+```text
 Devices Settings
-Dell PERC <PERC H730 Mini> Configuration Utility 
-Go to the "Main Menu" tab
+Dell PERC <PERC H730 Mini> Configuration Utility
+Buka tab "Main Menu"
 ```
 
-### Step 2.3: Create Virtual Disks
+### Langkah 2.3: Buat Virtual Disk Baru
 
-```bash
+```text
 Configuration Management > Create Virtual Disks
-Select Raid 0
-Select "Physical Disks"
+Pilih level RAID (misalnya RAID 0/1/10 sesuai kebutuhan)
+Pilih "Select Physical Disks"
 ```
 
-### Step 2.4: Choose Physical Disks
+### Langkah 2.4: Pilih Drive Fisik
 
-```bash
-Choose Physical Disks > Checklist and Apply Changes
+```text
+Choose Physical Disks > Centang drive target lalu pilih Apply Changes
 ```
 
-### Step 2.5: Format Hardware 
+### Langkah 2.5: Inisialisasi / Format Perangkat Keras
 
-```bash
-Create Virtual Disks > Confirmation > Format Hardware
+```text
+Create Virtual Disks > Confirmation > Format / Initialize Hardware
 ```
 
-## 6. Verification
+## 3. Verifikasi
 
-- **Check 1:** Main Menu > Virtual Disk Management
-- **Check 2:** Ensure virtual disks are listed Ready or Optimal 
-- **Check 3:** Bios (finish / exit) and save changes
+- **Pemeriksaan 1:** Buka `Main Menu > Virtual Disk Management`.
+- **Pemeriksaan 2:** Pastikan seluruh *virtual disk* berstatus **Ready** atau **Optimal**.
+- **Pemeriksaan 3:** Simpan perubahan dan keluar dari menu BIOS/UEFI.

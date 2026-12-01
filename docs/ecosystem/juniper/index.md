@@ -1,3 +1,11 @@
+---
+outline: deep
+---
+
 # Juniper Lab
 
-Laboratory guide for Juniper devices.
+Panduan praktikum untuk perangkat jaringan Juniper Networks (Junos OS).
+
+## Daftar Praktikum
+
+- **VLAN**: [Lab 01: Dasar VLAN & Trunking](/ecosystem/juniper/labs/vlan/lab-01-basic-vlan-trunking)

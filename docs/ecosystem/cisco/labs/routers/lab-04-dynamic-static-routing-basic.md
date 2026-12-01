@@ -3,98 +3,112 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Belajar dasar dynamic routing Cisco: Cara konfigurasi EIGRP  dan verifikasi konektivitas antar router."
+      content: "Lab 04 Cisco: Integrasi Dynamic Routing (OSPF Multi-Area) dengan Static Routing menggunakan default-information originate di Cisco Packet Tracer."
   - - meta
     - name: keywords
-      content: "Cisco Packet Tracer, Dynamic Routing, EIGRP, Networking Lab, Oktanetflow, Belajar Jaringan"
+      content: "Cisco Packet Tracer, Dynamic Static Routing, OSPF, Static Route, default-information originate, Oktanetflow"
+  - - meta
+    - name: author
+      content: "Oktanetflow"
+  - - meta
+    - property: "og:title"
+      content: "Lab 04: Dasar Dynamic-Static Routing Cisco - Oktanetflow"
+  - - meta
+    - property: "og:description"
+      content: "Integrasi routing dinamis OSPF dengan segmen static routing serta penyebaran default route."
+  - - meta
+    - property: "og:type"
+      content: "article"
+  - - meta
+    - property: "og:image"
+      content: "https://oktanetflow.vercel.app/ecosystem/cisco/labs/routers/assets/lab-dynamic-static/DYNAMIC_STATIC_IMAGE.png"
+  - - link
+    - rel: canonical
+      href: "https://oktanetflow.vercel.app/ecosystem/cisco/labs/routers/lab-04-dynamic-static-routing-basic"
 ---
 
-# Lab 05: Dynamic-Static Routing Basic <Badge type="warning" text="WIP"/>
+# Lab 04: Dasar Dynamic-Static Routing
 
-## 1. Concept High-Level
+## 1. Ringkasan Konsep
 
-> **TL;DR:** Dynamic routing enables routers to automatically learn, evaluate, and adapt network paths across interconnected networks using protocols like OSPF or BGP, ensuring efficient packet forwarding without manual static route management. Otherwise, static routing requires manual configuration of routes.
+> **Ringkasan Singkat:** Menggabungkan *Dynamic Routing* (OSPF) dan *Static Routing* dalam satu topologi memungkinkan domain dinamis berkomunikasi dengan domain statis secara efisien melalui *default route* (`default-information originate`).
 
-- **Role:** Layer 3 (Network Layer) Packet Routing & Path Determination
-- **Standard:** Cisco IOS / RFC Standards (OSPF: RFC 2328, BGP: RFC 4271)
-- **Why use it?**
-  - Automatically calculates optimal network paths and adapts to topology changes (failover).
-  - Eliminates manual static route management on complex and growing networks.
-  - Unlike Layer 2 switches (which forward frames within a LAN using MAC addresses), routers forward IP packets across different networks using routing tables.
+- **Peran:** Penerusan Paket & Integrasi Domain Routing Layer 3
+- **Standar:** Cisco IOS / RFC 2328 (OSPF) & RFC 4271 (BGP)
+- **Mengapa digunakan?**
+  - Protokol dinamis menghitung jalur optimal otomatis di jaringan utama (*core*).
+  - Rute statis menjaga kesederhanaan di segmen cabang terisolasi tanpa membebani CPU router kecil.
+  - Menggunakan `default-information originate` lebih ringkas daripada redistribusi penuh apabila seluruh trafik keluar menuju satu gerbang inti.
 
-## 2. Lab Topology
+## 2. Topologi Lab
 
-![lab-dynamic-static](./assets/lab-dynamic-static/DYNAMIC_STATIC_IMAGE.png)
+![Topologi Dynamic-Static Routing](/ecosystem/cisco/labs/routers/assets/lab-dynamic-static/DYNAMIC_STATIC_IMAGE.png)
 
-##### OSPF Routing
+##### Domain Routing OSPF
 
 - ###### Router-Core:
 
-| Device | Interface           | IP Address                                  | Role        |
-| :----- | :------------------ | :------------------------------------------ | :---------- |
-| R-MAIN | se2/0, se3/0, se6/0 | 172.20.3.1/30, 172.20.3.5/30, 172.20.3.9/30 | Core Router |
+| Perangkat | Antarmuka           | Alamat IP                                   | Peran       |
+| :-------- | :------------------ | :------------------------------------------ | :---------- |
+| R-MAIN    | se2/0, se3/0, se6/0 | 172.20.3.1/30, 172.20.3.5/30, 172.20.3.9/30 | Router Inti |
 
 - ###### AREA 1:
 
-| Device | Interface    | IP Address                    | Role         |
-| :----- | :----------- | :---------------------------- | :----------- |
-| R-1    | se2/0, fa0/0 | 172.20.3.6/30, 192.168.1.1/24 | Child Router |
-| PC-1   | fa0/0        | 192.168.1.2                   | Client       |
+| Perangkat | Antarmuka    | Alamat IP                     | Peran         |
+| :-------- | :----------- | :---------------------------- | :------------ |
+| R-1       | se2/0, fa0/0 | 172.20.3.6/30, 192.168.1.1/24 | Router Cabang |
+| PC-1      | fa0/0        | 192.168.1.2                   | Klien         |
 
 - ###### AREA 2:
 
-| Device | Interface    | IP Address                     | Role         |
-| :----- | :----------- | :----------------------------- | :----------- |
-| R-2    | se2/0, fa0/0 | 172.20.3.10/30, 192.168.2.1/24 | Child Router |
-| PC-2   | fa0/0        | 192.168.2.2                    | Client       |
+| Perangkat | Antarmuka    | Alamat IP                      | Peran         |
+| :-------- | :----------- | :----------------------------- | :------------ |
+| R-2       | se2/0, fa0/0 | 172.20.3.10/30, 192.168.2.1/24 | Router Cabang |
+| PC-2      | fa0/0        | 192.168.2.2                    | Klien         |
 
-##### STATIC Routing
+##### Domain Static Routing
 
 - ###### Router-Core:
 
-| Device | Interface           | IP Address                                    | Role        |
-| :----- | :------------------ | :-------------------------------------------- | :---------- |
-| R-MAIN | se2/0, se3/0, se6/0 | 172.20.3.2/30, 172.20.3.13/30, 172.20.3.17/30 | Core Router |
+| Perangkat | Antarmuka           | Alamat IP                                     | Peran       |
+| :-------- | :------------------ | :-------------------------------------------- | :---------- |
+| R-MAIN    | se2/0, se3/0, se6/0 | 172.20.3.2/30, 172.20.3.13/30, 172.20.3.17/30 | Router Inti |
 
 - ###### R-1-Static:
 
-| Device | Interface    | IP Address                     | Role         |
-| :----- | :----------- | :----------------------------- | :----------- |
-| R-1    | se2/0, fa0/0 | 172.20.3.14/30, 192.168.3.1/24 | Child Router |
-| PC-1   | fa0/0        | 192.168.3.2                    | Client       |
+| Perangkat | Antarmuka    | Alamat IP                      | Peran         |
+| :-------- | :----------- | :----------------------------- | :------------ |
+| R-1       | se2/0, fa0/0 | 172.20.3.14/30, 192.168.3.1/24 | Router Cabang |
+| PC-1      | fa0/0        | 192.168.3.2                    | Klien         |
 
 - ###### R-2-Static:
 
-| Device | Interface    | IP Address                     | Role         |
-| :----- | :----------- | :----------------------------- | :----------- |
-| R-2    | se2/0, fa0/0 | 172.20.3.18/30, 192.168.4.1/24 | Child Router |
-| PC-2   | fa0/0        | 192.168.4.2                    | Client       |
+| Perangkat | Antarmuka    | Alamat IP                      | Peran         |
+| :-------- | :----------- | :----------------------------- | :------------ |
+| R-2       | se2/0, fa0/0 | 172.20.3.18/30, 192.168.4.1/24 | Router Cabang |
+| PC-2      | fa0/0        | 192.168.4.2                    | Klien         |
 
-## 3. Configuration Guide
+## 3. Panduan Konfigurasi
 
-### Step 1: Base Config
-
-Open a command prompt and type the following command:
+### Langkah 1: Konfigurasi Dasar PC
 
 ```bash
 PC-1>
 C:\>ipconfig 192.168.1.1 255.255.255.0 192.168.1.1
 PC-2>
 C:\>ipconfig 192.168.2.1 255.255.255.0 192.168.2.1
-etc... (Follow the same pattern with previous table topology)
+# Lanjutkan pola yang sama sesuai tabel topologi di atas
 ```
 
-::: details
-`ipconfig`: Set the IP address, subnet mask, and default gateway for a network interface.
+::: details Penjelasan Perintah
+`ipconfig`: Mengatur alamat IP, *subnet mask*, dan *default gateway* pada antarmuka jaringan PC.
 :::
 
-### Step 2: Protocol Specifics
+### Langkah 2: Konfigurasi Port, OSPF & Static Routing
 
-#### Step 2.1: Router Port Configuration
+#### Langkah 2.1: Konfigurasi Port Router
 
-- ###### OSPF:
-
-- ##### Router Core:
+- ###### Sisi OSPF — Router Core:
 
 ```bash
 R-main>
@@ -103,10 +117,10 @@ R-main#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
 R-main(config)#interface Serial2/0
 R-main(config-if)#ip address 172.20.3.1 255.255.255.252
-R-main(config-if)exit
+R-main(config-if)#exit
 R-main(config)#interface Serial3/0
 R-main(config-if)#ip address 172.20.3.5 255.255.255.252
-etc... (Follow the same pattern with previous table topology)
+# Lanjutkan sesuai tabel topologi
 ```
 
 - ##### AREA-1:
@@ -118,13 +132,12 @@ R-1#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
 R-1(config)#interface Serial2/0
 R-1(config-if)#ip address 172.20.3.6 255.255.255.252
-R-1(config-if)exit
+R-1(config-if)#exit
 R-1(config)#interface Fa0/0
-R-1(config-if)#ip address 192.168.2.1 255.255.255.0
-etc... (Follow the same pattern with previous table topology)
+R-1(config-if)#ip address 192.168.1.1 255.255.255.0
 ```
 
-- ##### AREA-2
+- ##### AREA-2:
 
 ```bash
 R-2>
@@ -133,15 +146,12 @@ R-2#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
 R-2(config)#interface Serial2/0
 R-2(config-if)#ip address 172.20.3.10 255.255.255.252
-R-2(config-if)exit
+R-2(config-if)#exit
 R-2(config)#interface Fa0/0
 R-2(config-if)#ip address 192.168.2.1 255.255.255.0
-etc... (Follow the same pattern with previous table topology)
 ```
 
-- ###### Static Routing:
-
-- ##### Router Core:
+- ###### Sisi Static Routing — Router Core:
 
 ```bash
 R-main>
@@ -150,13 +160,12 @@ R-main#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
 R-main(config)#interface Serial2/0
 R-main(config-if)#ip address 172.20.3.2 255.255.255.252
-R-main(config-if)exit
+R-main(config-if)#exit
 R-main(config)#interface Serial3/0
 R-main(config-if)#ip address 172.20.3.13 255.255.255.252
-etc... (Follow the same pattern with previous table topology)
 ```
 
-- ##### AREA-1:
+- ##### R-1-Static:
 
 ```bash
 R-1>
@@ -165,13 +174,12 @@ R-1#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
 R-1(config)#interface Serial2/0
 R-1(config-if)#ip address 172.20.3.14 255.255.255.252
-R-1(config-if)exit
+R-1(config-if)#exit
 R-1(config)#interface Fa0/0
 R-1(config-if)#ip address 192.168.3.1 255.255.255.0
-etc... (Follow the same pattern with previous table topology)
 ```
 
-- ##### AREA-2
+- ##### R-2-Static:
 
 ```bash
 R-2>
@@ -180,19 +188,16 @@ R-2#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
 R-2(config)#interface Serial2/0
 R-2(config-if)#ip address 172.20.3.18 255.255.255.252
-R-2(config-if)exit
+R-2(config-if)#exit
 R-2(config)#interface Fa0/0
 R-2(config-if)#ip address 192.168.4.1 255.255.255.0
-etc... (Follow the same pattern with previous table topology)
 ```
 
-::: tip
-Configure for each ports.
-
-Note: Use `no shutdown` for each ports after configured ip address, this will prevent the ports from shutting down.
+::: tip Tips Konfigurasi
+Jangan lupa menjalankan `no shutdown` pada setiap port yang telah diberi alamat IP agar antarmuka langsung aktif.
 :::
 
-#### Step 2.2: Dynamic Routing Configuration (OSPF Multi-Area)
+#### Langkah 2.2: Konfigurasi Dynamic Routing (OSPF Multi-Area)
 
 - ##### Router-core OSPF
 
@@ -216,7 +221,7 @@ R-1>en
 R-1#conf t
 R-1(config)#router ospf 1
 R-1(config-router)#network 172.20.3.4 0.0.0.3 area 1
-R-1(config-router)#network 192.168.1.0 0.0.0.255 area 2
+R-1(config-router)#network 192.168.1.0 0.0.0.255 area 1
 R-1(config-router)#passive-interface Fa0/0
 R-1(config-router)#exit
 ```
@@ -228,13 +233,13 @@ R-2>
 R-2>en
 R-2#conf t
 R-2(config)#router ospf 1
-R-2(config-router)#network 172.20.3.8 0.0.0.3 area 1
+R-2(config-router)#network 172.20.3.8 0.0.0.3 area 2
 R-2(config-router)#network 192.168.2.0 0.0.0.255 area 2
 R-2(config-router)#passive-interface Fa0/0
 R-2(config-router)#exit
 ```
 
-#### Step 2.3: Static Routing Configuration
+#### Langkah 2.3: Konfigurasi Static Routing
 
 - ##### Router-core Static
 
@@ -243,57 +248,53 @@ R-main>
 R-main>en
 R-main#conf t
 R-main(config)#ip route 0.0.0.0 0.0.0.0 172.20.3.1
-R-main(config)#ip route 192.168.3.0 0.0.0.255 172.20.3.14
-R-main(config)#ip route 192.168.4.0 0.0.0.255 172.20.3.18
-R-main(config-router)#exit
+R-main(config)#ip route 192.168.3.0 255.255.255.0 172.20.3.14
+R-main(config)#ip route 192.168.4.0 255.255.255.0 172.20.3.18
+R-main(config)#exit
 ```
 
-- ##### AREA-1
+- ##### R-1-Static
 
 ```bash
-R-main>
-R-main>en
-R-main#conf t
-R-main(config)#ip route 0.0.0.0 0.0.0.0 172.20.3.13
-R-main(config-router)#exit
+R-1>
+R-1>en
+R-1#conf t
+R-1(config)#ip route 0.0.0.0 0.0.0.0 172.20.3.13
+R-1(config)#exit
 ```
 
-- ##### AREA-2
+- ##### R-2-Static
 
 ```bash
-R-main>
-R-main>en
-R-main#conf t
-R-main(config)#ip route 0.0.0.0 0.0.0.0 172.20.3.17
-R-main(config-router)#exit
+R-2>
+R-2>en
+R-2#conf t
+R-2(config)#ip route 0.0.0.0 0.0.0.0 172.20.3.17
+R-2(config)#exit
 ```
 
-::: tip
-Configure Dynamic Routing with OSPF.
-
-Note: Use `area <area_number>` for area-based routing, and `network <network_address> <wildcard_mask> area <area_number>` to specify which networks belong to each area and use `passive-interface <interface>` to avoid OSPF adjacency with external routers with area 0 for main area.
-
-default-information originate: Use this to advertise the default route to OSPF neighbors.
+::: tip Catatan Integrasi OSPF & Static
+Perintah `default-information originate` menyebarkan *default route* (`0.0.0.0/0`) ke seluruh router tetangga OSPF sehingga paket tujuan domain statis langsung diteruskan melalui `R-main` tanpa harus mengonfigurasi redistribusi dua arah penuh.
 :::
 
-## 4. Verification & Troubleshooting
+## 4. Verifikasi & Pemecahan Masalah
 
-**Key Command:**
+**Perintah Utama:**
 
-- **Network Test:** `PC1: ping 192.168.1.2`, `PC4 ping 192.168.4.2`
-- **Check 1:** Are ping destination working?
-- **Check 2:** Are ping default gateway working?
+- **Uji Konektivitas Jaringan:** `PC1: ping 192.168.4.2`, `PC4: ping 192.168.1.2`
+- **Pemeriksaan 1:** Apakah pengujian ping lintas domain (OSPF <-> Static) berhasil?
+- **Pemeriksaan 2:** Apakah ping ke *default gateway* tiap segmen berjalan lancar?
 
-## 5. My Personal Notes (The Oktanetflow Touch)
+## 5. Catatan Pribadi (Sentuhan Oktanetflow)
 
-- **Difficulty:** Medium
-- **Mistakes I Made:** first time learned, usually are used redistribution but it was need to be configured the link between routers otherwise used `default-information originate` is more appropriate and reduces hop count.
-- **Related Resources:**
+- **Tingkat Kesulitan:** Menengah
+- **Kesalahan yang Pernah Terjadi:** Awalnya saya mencoba melakukan redistribusi penuh antar domain, padahal mengonfigurasi tautan antar router inti dengan `default-information originate` jauh lebih rapi serta mengurangi beban rute.
+- **Sumber Terkait:**
   - [Dynamic Routing](/guide/layer-3/dynamic-routing)
-  - [Dynamic Routing Basic](/ecosystem/cisco/labs/routers/lab-02-dynamic-routing-basic)
+  - [Lab 02: Dasar Dynamic Routing](/ecosystem/cisco/labs/routers/lab-02-dynamic-routing-basic)
   - [Static Routing](/guide/layer-3/static-routing)
-  - [Static Routing Basic](/ecosystem/cisco/labs/routers/lab-01-static-routing)
-- **Downloads:**
-  <ButtonVue variant="secondary" as="a" class="no-underline!" href="./assets/lab-dynamic-static/lab-dynamic-static-basic-complete.pkt" download>
-  lab-dynamic-static-basic-complete.pkt(Full Config)
+  - [Lab 01: Dasar Static Routing](/ecosystem/cisco/labs/routers/lab-01-static-routing)
+- **Unduhan:**
+  <ButtonVue variant="secondary" as="a" class="no-underline!" href="/ecosystem/cisco/labs/routers/assets/lab-dynamic-static/lab-dynamic-static-basic-complete.pkt" download>
+  lab-dynamic-static-basic-complete.pkt (Konfigurasi Lengkap)
   </ButtonVue>

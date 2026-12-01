@@ -3,35 +3,61 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Belajar dasar switching Cisco Packet Tracer: Cara konfigurasi IP PC, memahami MAC Address Table, dan verifikasi konektivitas antar perangkat."
+      content: "Panduan lengkap Lab 01 Dasar Switch menggunakan Cisco Packet Tracer. Pelajari cara kerja MAC address table, verifikasi ping, dan konfigurasi IP pada PC client."
   - - meta
     - name: keywords
-      content: "Cisco Packet Tracer, Tutorial Switch, Networking Lab, MAC Address Table, Dasar Jaringan, Oktanetflow, Belajar Jaringan"
+      content: "Cisco Packet Tracer, Tutorial Switch, Lab Jaringan, MAC Address Table, Dasar Jaringan, Oktanetflow, Belajar Jaringan"
+  - - meta
+    - name: author
+      content: "Oktanetflow"
+  - - meta
+    - property: "og:title"
+      content: "Lab 01: Dasar Switch Cisco - Oktanetflow"
+  - - meta
+    - property: "og:description"
+      content: "Tutorial praktis konfigurasi switch dasar dan verifikasi MAC Address Table di Cisco Packet Tracer untuk pemula."
+  - - meta
+    - property: "og:type"
+      content: "article"
+  - - meta
+    - property: "og:image"
+      content: "https://oktanetflow.vercel.app/ecosystem/cisco/labs/switch/topology.png"
+  - - meta
+    - name: "twitter:card"
+      content: "summary_large_image"
+  - - meta
+    - name: "twitter:title"
+      content: "Lab 01: Dasar Switch Cisco - Oktanetflow"
+  - - link
+    - rel: canonical
+      href: "https://oktanetflow.vercel.app/ecosystem/cisco/labs/switch/lab-01-basic-switch"
 ---
 
 # Lab 01: Dasar Switch
 
-## 1. Concept High-Level
+## 1. Ringkasan Konsep
 
-> **TL;DR:** A Switch connects multiple devices (PCs, Servers, Printers) within a Local Area Network (LAN) and intelligently directs data only to the specific destination device using MAC addresses.
+> **Ringkasan Singkat:** Switch menghubungkan beberapa perangkat dalam satu jaringan lokal (LAN) dan meneruskan frame Ethernet secara tepat ke port tujuan berdasarkan alamat MAC (*MAC Address*).
 
-- **Role:** Layer 2 Data Forwarding
-- **Standard:** Cisco IOS (Internetwork Operating System)
-- **Why use it?** Efficient, Fast, Scalable and solved the problem of Hubs(Collision Domain)
+- **Peran:** Penerusan Data Layer 2 (*Layer 2 Data Forwarding*)
+- **Standar:** IEEE 802.3 (Ethernet)
+- **Mengapa digunakan?** Efisien, cepat, skalabel, dan mengatasi masalah *collision domain* pada Hub tradisional.
 
-## 2. Lab Topology
+## 2. Topologi Lab
 
-| Device  | Interface    | IP Address  | Role        |
-| :------ | :----------- | :---------- | :---------- |
-| Switch0 | fa0/1, fa1/1 | -           | Core Switch |
-| PC-1    | fa0/1-fa0    | 192.168.1.1 | Access      |
-| PC-2    | fa1/1-fa0    | 192.168.1.2 | Access      |
+![Topologi Dasar Switch](/ecosystem/cisco/labs/switch/topology.png)
 
-## 3. Configuration Guide
+| Perangkat | Antarmuka    | Alamat IP   | Peran       |
+| :-------- | :----------- | :---------- | :---------- |
+| Switch0   | fa0/1, fa1/1 | -           | Switch Inti |
+| PC-1      | fa0/1-fa0    | 192.168.1.1 | Access      |
+| PC-2      | fa1/1-fa0    | 192.168.1.2 | Access      |
 
-### Step 1: Base Config
+## 3. Panduan Konfigurasi
 
-Open a command prompt and type the following command:
+### Langkah 1: Konfigurasi Dasar PC
+
+Buka *Command Prompt* pada masing-masing PC di Cisco Packet Tracer dan masukkan perintah berikut:
 
 ```bash
 PC-1>
@@ -40,16 +66,16 @@ PC-2>
 C:\>ipconfig 192.168.1.2 255.255.255.252 192.168.1.1
 ```
 
-::: details
-`ipconfig`: Set the IP address, subnet mask, and default gateway for a network interface.
+::: details Penjelasan Perintah
+`ipconfig <IP> <Subnet Mask> <Default Gateway>`: Mengatur alamat IP, *subnet mask*, dan *default gateway* pada antarmuka jaringan PC di Packet Tracer.
 :::
 
-## 4. Verification & Troubleshooting
+## 4. Verifikasi & Pemecahan Masalah
 
-**Key Command:**
+**Perintah Utama:**
 
-- **Network Test:** `PC-1: ping 192.168.1.2`, `PC-2: ping 192.168.1.1`
-- **Mac Address Check:**
+- **Uji Konektivitas Jaringan:** Jalankan `ping 192.168.1.2` dari `PC-1` dan `ping 192.168.1.1` dari `PC-2`.
+- **Pemeriksaan Tabel Alamat MAC:**
 
 ```bash
 Switch>en
@@ -64,16 +90,16 @@ Vlan    Mac Address       Type        Ports
    1    00e0.f9d6.d01e    DYNAMIC     Fa1/1
 ```
 
-- **Check 1:** Are neighbors established?
-- **Check 2:** Are MAC addresses showing?
+- **Pemeriksaan 1:** Apakah koneksi ping antar PC berhasil saling terhubung?
+- **Pemeriksaan 2:** Apakah alamat MAC kedua PC muncul dinamis pada port `Fa0/1` dan `Fa1/1`?
 
-## 5. My Personal Notes (The Oktanetflow Touch)
+## 5. Catatan Pribadi (Sentuhan Oktanetflow)
 
-- **Difficulty:** Easy
-- **Mistakes I Made:** Mac Address Learning, make sure to check neighbors first by ping command before show mac address.
-- **Related Resources:**
-  - [Switch Concepts](/guide/layer-2/switch-concept)
-- **Downloads:**
-<ButtonVue variant="secondary" as="a" class="no-underline!" href="./lab-switch-dasar.pkt" download>
-  lab-switch-dasar.pkt(Full Config)
-</ButtonVue>
+- **Tingkat Kesulitan:** Mudah
+- **Kesalahan yang Pernah Terjadi:** Pada mekanisme *MAC Address Learning*, pastikan untuk melakukan uji `ping` terlebih dahulu sebelum menjalankan `show mac-address-table`, karena switch baru mencatat alamat MAC setelah ada paket yang lewat.
+- **Sumber Terkait:**
+  - [Konsep Switch](/guide/layer-2/switch-concept)
+- **Unduhan:**
+  <ButtonVue variant="secondary" as="a" class="no-underline!" href="/ecosystem/cisco/labs/switch/lab-switch-dasar.pkt" download>
+  lab-switch-dasar.pkt (Konfigurasi Lengkap)
+  </ButtonVue>

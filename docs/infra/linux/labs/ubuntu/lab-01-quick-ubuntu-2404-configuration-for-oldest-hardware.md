@@ -3,54 +3,53 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan lengkap installasi Ubuntu Server Cloud di Proxmox. Pelajari bagaimana menginstall Ubuntu Server di Proxmox."
+      content: "Panduan optimasi konfigurasi Ubuntu 24.04 pada perangkat keras lama dengan membatasi intel_idle.max_cstate dan menonaktifkan Wayland pada GDM3."
   - - meta
     - name: keywords
-      content: "Ubuntu Server, Installasi Ubuntu Server, Proxmox, Jaringan Komputer, Mikrotik Lab Indonesia, Oktanetflow"
+      content: "Ubuntu 24.04, Perangkat Keras Lama, GRUB, intel_idle.max_cstate, GDM3, Wayland, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
-  # Open Graph (Facebook, LinkedIn, Discord)
   - - meta
     - property: "og:title"
-      content: "Installasi Mikrotik RouterOS CHR di Proxmox - Oktanetflow"
+      content: "Lab 01: Konfigurasi Ubuntu 24.04 untuk Perangkat Keras Lama - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Bagaimana membuat bootable USB OS installer menggunakan rufus."
+      content: "Cara mengatasi masalah hang atau grafis di Ubuntu 24.04 pada prosesor dan perangkat keras lawas."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
-      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png" # Ganti dengan URL absolut gambar topologi
-  # Twitter Card
-  - - meta
-    - name: "twitter:card"
-      content: "summary_large_image"
-  - - meta
-    - name: "twitter:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "https://oktanetflow.vercel.app/oktanetflow.png"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/tools/bootable-usb-os-installer"
+      href: "https://oktanetflow.vercel.app/infra/linux/labs/ubuntu/lab-01-quick-ubuntu-2404-configuration-for-oldest-hardware"
 ---
 
-# Lab 01: Quick Ubuntu 24.04 Configuration for Oldest Hardware
+# Lab 01: Konfigurasi Cepat Ubuntu 24.04 untuk Perangkat Keras Lama
 
-## 1. Quick Setup for Ubuntu 24.04
+## 1. Penyesuaian Awal untuk Ubuntu 24.04
 
-#### Step 1.1: Quick Setup Ubuntu Desktop for Oldest Hardware 
+### Langkah 1.1: Batasi C-State Kernel pada GRUB & Nonaktifkan Wayland di GDM3
 
-open terminal and run the following command:
+Buka terminal dan terapkan penyesuaian konfigurasi berikut:
+
 ```bash
 sudo nano /etc/default/grub
-Find the line GRUB_CMDLINE_LINUX_DEFAULT and change it to:
+# Ubah baris GRUB_CMDLINE_LINUX_DEFAULT menjadi:
 GRUB_CMDLINE_LINUX_DEFAULT="quiet splash intel_idle.max_cstate=1"
-sudo update-grub
-reboot
 
-# Step 1.2: Disable Wayland for GDM3
+sudo update-grub
+sudo reboot
+```
+
+Jika lingkungan desktop mengalami kendala grafis di Wayland, nonaktifkan Wayland pada GDM3:
+
+```bash
 sudo nano /etc/gdm3/custom.conf
+# Aktifkan baris berikut:
 WaylandEnable=false
+
 sudo systemctl restart gdm3
 ```

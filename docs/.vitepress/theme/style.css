@@ -4,74 +4,74 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: var(--vp-c-bg, #ffffff);
+  --foreground: var(--vp-c-text-1, #3c3c43);
+  --card: var(--vp-c-bg-soft, #f6f6f7);
+  --card-foreground: var(--vp-c-text-1, #3c3c43);
+  --popover: var(--vp-c-bg-elv, #ffffff);
+  --popover-foreground: var(--vp-c-text-1, #3c3c43);
+  --primary: oklch(0.27 0.015 264);
+  --primary-foreground: #ffffff;
+  --secondary: var(--vp-c-gray-3, #ebebef);
+  --secondary-foreground: var(--vp-c-text-1, #3c3c43);
+  --muted: var(--vp-c-gray-3, #ebebef);
+  --muted-foreground: var(--vp-c-text-2, #67676c);
+  --accent: var(--vp-c-gray-2, #e4e4e9);
+  --accent-foreground: var(--vp-c-text-1, #3c3c43);
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --destructive-foreground: #ffffff;
+  --border: var(--vp-c-divider, #e2e2e3);
+  --input: var(--vp-c-border, #c2c2c4);
+  --ring: var(--vp-c-indigo-2, #3a5ccc);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: var(--vp-c-bg-alt, #f6f6f7);
+  --sidebar-foreground: var(--vp-c-text-1, #3c3c43);
+  --sidebar-primary: oklch(0.27 0.015 264);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--vp-c-gray-2, #e4e4e9);
+  --sidebar-accent-foreground: var(--vp-c-text-1, #3c3c43);
+  --sidebar-border: var(--vp-c-divider, #e2e2e3);
+  --sidebar-ring: var(--vp-c-indigo-2, #3a5ccc);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
+  --background: var(--vp-c-bg, #1b1b1f);
+  --foreground: var(--vp-c-text-1, #dfdfd6);
+  --card: var(--vp-c-bg-soft, #202127);
+  --card-foreground: var(--vp-c-text-1, #dfdfd6);
+  --popover: var(--vp-c-bg-elv, #202127);
+  --popover-foreground: var(--vp-c-text-1, #dfdfd6);
+  --primary: var(--vp-c-text-1, #dfdfd6);
+  --primary-foreground: var(--vp-c-bg, #1b1b1f);
+  --secondary: var(--vp-c-gray-3, #32363f);
+  --secondary-foreground: var(--vp-c-text-1, #dfdfd6);
+  --muted: var(--vp-c-gray-3, #32363f);
+  --muted-foreground: var(--vp-c-text-2, #98989f);
+  --accent: var(--vp-c-gray-3, #32363f);
+  --accent-foreground: var(--vp-c-text-1, #dfdfd6);
+  --destructive: oklch(0.55 0.19 25.33);
+  --destructive-foreground: #ffffff;
+  --border: var(--vp-c-border, #3c3f44);
+  --input: var(--vp-c-border, #3c3f44);
+  --ring: var(--vp-c-indigo-1, #a8b1ff);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  --sidebar: var(--vp-c-bg-alt, #161618);
+  --sidebar-foreground: var(--vp-c-text-1, #dfdfd6);
+  --sidebar-primary: var(--vp-c-indigo-1, #a8b1ff);
+  --sidebar-primary-foreground: var(--vp-c-bg, #1b1b1f);
+  --sidebar-accent: var(--vp-c-gray-3, #32363f);
+  --sidebar-accent-foreground: var(--vp-c-text-1, #dfdfd6);
+  --sidebar-border: var(--vp-c-divider, #2e2e32);
+  --sidebar-ring: var(--vp-c-indigo-1, #a8b1ff);
 }
 
 @theme inline {
@@ -125,4 +125,76 @@
   .vp-doc [class*='flex'] {
       @apply border-border;
   }
+}
+
+/* Defeat VitePress unlayered base.css button/input resets inside custom UI components */
+.vp-raw [data-slot='button'] {
+  box-sizing: border-box;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+}
+.vp-raw [data-slot='button'][data-size='sm'] {
+  padding: 0.25rem 0.75rem;
+}
+.vp-raw [data-slot='button'][data-size='lg'] {
+  padding: 0.5rem 1.5rem;
+}
+.vp-raw [data-slot='button'].whitespace-normal {
+  height: auto;
+  min-height: 2rem;
+  white-space: normal;
+}
+.vp-raw [data-slot='button'][data-size='icon'],
+.vp-raw [data-slot='button'][data-size='icon-sm'],
+.vp-raw [data-slot='button'][data-size='icon-lg'] {
+  padding: 0;
+}
+.vp-raw [data-slot='button'][data-variant='default'],
+.vp-raw [data-slot='button']:not([data-variant]) {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+.vp-raw [data-slot='button'][data-variant='default']:hover,
+.vp-raw [data-slot='button']:not([data-variant]):hover {
+  background-color: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+.vp-raw [data-slot='button'][data-variant='secondary'] {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+}
+.vp-raw [data-slot='button'][data-variant='secondary']:hover {
+  background-color: color-mix(in oklab, var(--secondary) 80%, transparent);
+}
+.vp-raw [data-slot='button'][data-variant='outline'] {
+  background-color: var(--background);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+.vp-raw [data-slot='button'][data-variant='outline']:hover {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+.vp-raw [data-slot='button'][data-variant='ghost']:hover {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+.vp-raw [data-slot='button'][data-variant='destructive'] {
+  background-color: var(--destructive);
+  color: #ffffff;
+}
+.vp-raw [data-slot='input'] {
+  background-color: var(--background);
+  border: 1px solid var(--input);
+  color: var(--foreground);
+  padding: 0.25rem 0.75rem;
+}
+.vp-raw [data-slot='card'] {
+  box-sizing: border-box;
+}
+.vp-raw [data-slot='vlsm-tab'] {
+  padding: 0.25rem 0.75rem;
+}
+.vp-raw [data-slot='vlsm-tab'][data-state='active'] {
+  background-color: var(--background);
+  color: var(--foreground);
 }

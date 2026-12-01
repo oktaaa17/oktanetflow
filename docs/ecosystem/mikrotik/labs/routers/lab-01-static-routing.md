@@ -3,64 +3,80 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Belajar dasar static routing Mikrotik: Cara konfigurasi static routing dan verifikasi konektivitas antar router."
+      content: "Belajar dasar static routing MikroTik: konfigurasi IP gateway statis di RouterOS serta verifikasi konektivitas antar-router dan PNETLab."
   - - meta
     - name: keywords
-      content: "Cisco Packet Tracer, Tutorial Switch, Networking Lab, MAC Address Table, Dasar Jaringan, Oktanetflow, Belajar Jaringan"
+      content: "MikroTik, Static Routing, RouterOS, PNETLab, Lab Jaringan, Oktanetflow"
+  - - meta
+    - name: author
+      content: "Oktanetflow"
+  - - meta
+    - property: "og:title"
+      content: "Lab 01: Dasar Static Routing MikroTik - Oktanetflow"
+  - - meta
+    - property: "og:description"
+      content: "Panduan praktis konfigurasi static routing pada MikroTik RouterOS dan unduhan lab PNETLab."
+  - - meta
+    - property: "og:type"
+      content: "article"
+  - - meta
+    - property: "og:image"
+      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/routers/lab-static-route.png"
+  - - link
+    - rel: canonical
+      href: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/routers/lab-01-static-routing"
 ---
 
-# Lab 01: Dasar Static Routing <Badge type="warning" text="WIP"/>
+# Lab 01: Dasar Static Routing <Badge type="warning" text="WIP" />
 
-## 1. Concept High-Level
+## 1. Ringkasan Konsep
 
-> **TL;DR:** -.
+> **Ringkasan Singkat:** *Static Routing* pada MikroTik RouterOS mengarahkan paket jaringan ke *gateway* tertentu secara manual menggunakan perintah `/ip route add`.
 
-- **Role:** -
-- **Standard:** -
-- **Why use it?** -
+- **Peran:** Penerusan Paket Layer 3
+- **Standar:** MikroTik RouterOS Static Route
+- **Mengapa digunakan?** Sederhana, ringan, dan cocok untuk jalur uplink tunggal atau topologi statis.
 
-## 2. Lab Topology
+## 2. Topologi Lab
 
-![alt text](lab-static-route.png)
+![Topologi Static Routing MikroTik](/ecosystem/mikrotik/labs/routers/lab-static-route.png)
 
-| Device | Interface | IP Address      | Role |
-| :----- | :-------- | :-------------- | :--- |
-| R-1    | ETH1      | 192.168.197.147 | NAT  |
-| R-2    | ETH1      | 192.168.197.146 | NAT  |
-| R-3    | ETH1      | 192.168.197.145 | NAT  |
+| Perangkat | Antarmuka | Alamat IP       | Peran |
+| :-------- | :-------- | :-------------- | :---- |
+| R-1       | ETH1      | 192.168.197.147 | NAT   |
+| R-2       | ETH1      | 192.168.197.146 | NAT   |
+| R-3       | ETH1      | 192.168.197.145 | NAT   |
 
-## 3. Configuration Guide
+## 3. Panduan Konfigurasi
 
-### Step 1: Base Config
+### Langkah 1: Konfigurasi Rute Statis Dasar
 
-Open a command prompt and type the following command:
+Buka terminal RouterOS (atau Winbox Terminal) lalu tambahkan rute statis menuju *gateway*:
 
 ```bash
-/ip route add dst-address=0.0.0.0/30 gateway=192.168.197.2
+/ip route add dst-address=0.0.0.0/0 gateway=192.168.197.2
 ```
 
-::: info
-NOTE: Since in pnetlab our used same subnet, we need the static route has been configured by use the universe destination address 0.0.0.0 with same gateway.
-if you want to use different subnet, you need to change the static route to the gateway of your subnet with /30.
+::: info Catatan Subnet di PNETLab
+Apabila seluruh node berada di subnet NAT yang sama pada PNETLab, rute *default* (`0.0.0.0/0`) diarahkan ke alamat gateway subnet tersebut (`192.168.197.2`).
+Jika Anda menggunakan subnet berbeda per segmen, sesuaikan `dst-address` dengan alamat jaringan tujuan (misalnya subnet point-to-point `/30`) dan arahkan ke *gateway* masing-masing.
 :::
 
-## 4. Verification & Troubleshooting
+## 4. Verifikasi & Pemecahan Masalah
 
-**Key Command:**
+**Perintah Utama:**
 
-- **Network Test:** `R1: ping 192.168.197.145`, `R1: ping 192.168.197.2`
-- **Mac Address Check:**
+- **Uji Konektivitas Jaringan:** `R1: ping 192.168.197.145`, `R1: ping 192.168.197.2`
+- **Pemeriksaan 1:** Apakah ping ke router tujuan berhasil?
+- **Pemeriksaan 2:** Apakah ping ke *default gateway* berhasil?
 
-- **Check 1:** Are ping destination working?
-- **Check 2:** Are ping default gateway working?
+## 5. Catatan Pribadi (Sentuhan Oktanetflow)
 
-## 5. My Personal Notes (The Oktanetflow Touch)
-
-- **Difficulty:** Easy
-- **Mistakes I Made:** Mikrotik offer winbox, that's made configuration easier.
-- **Related Resources:**
+- **Tingkat Kesulitan:** Mudah
+- **Kesalahan yang Pernah Terjadi:** MikroTik menyediakan antarmuka Winbox yang sangat membantu pemula memahami tabel routing dibanding konfigurasi CLI murni.
+- **Sumber Terkait:**
   - [Static Routing](/guide/layer-3/static-routing)
-- **Downloads:**
-  <ButtonVue variant="secondary" as="a" class="no-underline!" href="./STATIC_ROUTE.unl" download>
-  lab-static-route.unl(Full Config)
+- **Unduhan:**
+  <ButtonVue variant="secondary" as="a" class="no-underline!" href="/ecosystem/mikrotik/labs/routers/STATIC_ROUTE.unl" download>
+  STATIC_ROUTE.unl (Konfigurasi Lengkap)
   </ButtonVue>

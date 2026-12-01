@@ -2,9 +2,9 @@
 outline: deep
 ---
 
-# About Oktanetflow
+# Tentang Oktanetflow
 
-Oktanetflow adalah platform dokumentasi, panduan praktis, dan ekosistem pembelajaran terbuka yang berfokus pada jaringan komputer dan infrastruktur sistem.
+Oktanetflow adalah platform dokumentasi, panduan praktis, dan ekosistem pembelajaran terbuka yang berfokus pada jaringan komputer serta infrastruktur sistem.
 
 ## Informasi Proyek
 
@@ -16,5 +16,5 @@ Jelajahi halaman informasi berikut untuk mengenal lebih dalam proyek ini:
 - [Tim Pengembang](/about/team)
   Profil inisiator, kontributor, dan pengembang yang membangun serta memelihara basis pengetahuan Oktanetflow.
 
-- [Changelog](/about/changelog)
-  Catatan rilis, pembaruan versi platform, serta riwayat penambahan modul laboratorium terbaru.
+- [Catatan Perubahan](/about/changelog)
+  Catatan rilis, pembaruan versi platform, serta riwayat penambahan modul praktikum terbaru.

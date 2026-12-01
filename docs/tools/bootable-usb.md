@@ -3,92 +3,89 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan lengkap bootable USB OS installer menggunakan Rufus. Pelajari bagaimana membuat bootable USB OS installer menggunakan rufus."
+      content: "Panduan lengkap pembuatan Bootable USB OS Installer menggunakan Rufus beserta pengaturan BIOS dan partisi instalasi Windows."
   - - meta
     - name: keywords
-      content: "Rufus, Tutorial Capstone, Konfigurasi OSPF, Konfigurasi NAT, Konfigurasi DNS, Jaringan Komputer, Mikrotik Lab Indonesia, Oktanetflow"
+      content: "Rufus, Bootable USB, OS Installer, Instalasi Windows, Pengaturan BIOS, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
-  # Open Graph (Facebook, LinkedIn, Discord)
   - - meta
     - property: "og:title"
-      content: "Bootable USB OS Installer - Oktanetflow"
+      content: "Panduan Alat: Bootable USB OS Installer - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Bagaimana membuat bootable USB OS installer menggunakan rufus."
+      content: "Langkah membuat flashdisk bootable menggunakan Rufus dan melakukan instalasi sistem operasi pada perangkat baru."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
-      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png" # Ganti dengan URL absolut gambar topologi
-  # Twitter Card
+      content: "https://oktanetflow.vercel.app/tools/rufus.png"
   - - meta
     - name: "twitter:card"
       content: "summary_large_image"
   - - meta
     - name: "twitter:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "Panduan Alat: Bootable USB OS Installer - Oktanetflow"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/tools/bootable-usb-os-installer"
+      href: "https://oktanetflow.vercel.app/tools/bootable-usb"
 ---
 
-# Tools Guide: Bootable USB OS Installer
+# Panduan Alat: Bootable USB OS Installer
 
-## 1. Prerequisites and Installation
+## 1. Prasyarat dan Persiapan
 
-### Step 1: Prerequisites
+### Langkah 1: Prasyarat
 
-- Ensure you already have [Rufus](https://rufus.ie/id/) installed on your computer.
-- Flasdisk must be supported for installation(USB Recommended 16GB+).
+- Pastikan aplikasi [Rufus](https://rufus.ie/id/) sudah terpasang di komputer Anda.
+- Siapkan flashdisk USB berkapasitas memadai (disarankan minimal 16 GB).
 
-### Step 2: Installation
+### Langkah 2: Persiapan Berkas ISO
 
-- Download [ISO File OS](https://www.nesabamedia.com/download-windows-11-iso/) The file must be `.iso` format.
+- Unduh berkas citra sistem operasi ([ISO Windows 11](https://www.nesabamedia.com/download-windows-11-iso/) atau sumber resmi Microsoft) dan pastikan format berkas berakhiran `.iso`.
 
+#### Langkah 2.1: Membuat Media Bootable dengan Rufus
 
-#### Step 2.1: Bootable with Rufus
+Pastikan konfigurasi perangkat, skema partisi (GPT/UEFI atau MBR/BIOS), dan sistem berkas sesuai gambar di bawah ini sebelum memulai proses penulisan ke flashdisk:
 
-Ensure follow the specs information below:
+![Konfigurasi Rufus](/tools/rufus.png)
 
-![alt text](rufus.png)
+## 2. Konfigurasi pada Perangkat Tujuan
 
+### Langkah 2.1: Pemeriksaan Perangkat Keras
 
-## 3. Configuration into new device
+- Pastikan flashdisk *bootable* sudah terhubung ke port USB perangkat tujuan.
+- Pastikan perangkat tujuan memiliki penyimpanan SSD atau HDD yang siap dipartisi.
 
-### Step 3.1: Get the information about your device
+### Langkah 2.2: Pengaturan Urutan Boot di BIOS
 
-- Ensure bootable USB OS installer has been connected with your device.
-- Ensure your device is have SSD/HDD storage for partition.
-
-### Step 3.2: Configuration BIOS
-
-```bash 
-press F2 key, and choose "BIOS Setup"   
-boot>drive menu(make sure the bootable USB OS installer is the first bootable device)
+```text
+Tekan tombol F2 (atau Del/F10 sesuai vendor) saat menyalakan perangkat, lalu masuk ke "BIOS Setup".
+Buka menu Boot > Drive Order, dan posisikan USB Installer sebagai perangkat boot urutan pertama.
 ```
-::: info
-Note: Some device may directly set bootable USB OS installer as the main.
+
+::: info Catatan
+Beberapa perangkat modern dapat mendeteksi dan melakukan *boot* dari flashdisk *installer* secara otomatis tanpa mengubah urutan BIOS secara permanen (melalui tombol *Boot Menu* seperti `F12` atau `Esc`).
 :::
 
-### Step 3.3: Partition
+### Langkah 2.3: Pengaturan Partisi Disk
 
-![alt text](partition.png)
+![Pengaturan Partisi Instalasi](/tools/partition.png)
 
-::: info
-Note: Just select larger partition, and click apply and next-next.
+::: info Catatan
+Pilih partisi berkapasitas terbesar yang ditujukan untuk sistem operasi, klik **Apply** bila diminta, lalu lanjutkan proses instalasi.
 :::
 
-### Step 3.4: Windows Setup
+### Langkah 2.4: Proses Instalasi Windows
 
-::: info
-Note: Just click next, and click install until the end.
-After screen is closed, unplugged the bootable USB OS installer.
+::: info Catatan
+Ikuti panduan instalasi di layar hingga proses penyalinan selesai.
+Setelah perangkat melakukan *restart* pertama dan layar awal penyiapan muncul, cabut flashdisk *bootable* agar perangkat tidak mengulang *booting* dari USB.
 :::
 
-## 4. Verification 
+## 3. Verifikasi
 
-- **Check 1:** Are Windows able startup?
-- **Check 2:** Are there any error message when install?
+- **Pemeriksaan 1:** Apakah sistem operasi Windows dapat melakukan *startup* secara normal dari SSD/HDD?
+- **Pemeriksaan 2:** Apakah terdapat pesan galat (*error*) selama proses instalasi maupun setelah masuk ke desktop?

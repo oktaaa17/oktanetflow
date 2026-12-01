@@ -3,80 +3,74 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan lengkap installasi Mikrotik RouterOS CHR di Proxmox.Pelajari bagaimana menginstall Mikrotik RouterOS di Proxmox."
+      content: "Panduan lengkap instalasi MikroTik RouterOS CHR (Cloud Hosted Router) di Proxmox VE beserta konfigurasi disk image dan urutan boot."
   - - meta
     - name: keywords
-      content: "Mikrotik RouterOS, Installasi Mikrotik RouterOS, Proxmox, Jaringan Komputer, Mikrotik Lab Indonesia, Oktanetflow"
+      content: "MikroTik RouterOS, CHR, Proxmox VE, Virtual Machine, qm importdisk, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
-  # Open Graph (Facebook, LinkedIn, Discord)
   - - meta
     - property: "og:title"
-      content: "Installasi Mikrotik RouterOS CHR di Proxmox - Oktanetflow"
+      content: "Lab 01: Instalasi MikroTik RouterOS CHR di Proxmox - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Bagaimana membuat bootable USB OS installer menggunakan rufus."
+      content: "Cara mengunduh image CHR, mengimpor disk dengan qm importdisk, dan menjalankan MikroTik RouterOS di Proxmox VE."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
-      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png" # Ganti dengan URL absolut gambar topologi
-  # Twitter Card
-  - - meta
-    - name: "twitter:card"
-      content: "summary_large_image"
-  - - meta
-    - name: "twitter:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "https://oktanetflow.vercel.app/oktanetflow.png"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/tools/bootable-usb-os-installer"
+      href: "https://oktanetflow.vercel.app/infra/vm/labs/proxmox/lab-01-mikrotik-on-proxmox"
 ---
 
-# Installation Mikrotik RouterOS CHR on Proxmox
+# Lab 01: Instalasi MikroTik RouterOS CHR di Proxmox
 
-## 1. Prerequisites and Installation
+## 1. Prasyarat dan Persiapan Image
 
-### Step 1: Prerequisites
+### Langkah 1: Prasyarat
 
-- Ensure you already have [Proxmox](https://www.proxmox.com/en/) installed and running on your server..
+- Pastikan server sudah menjalankan [Proxmox VE](https://www.proxmox.com/en/) dengan akses konsol `root`.
 
-### Step 2: Installation
+### Langkah 2: Unduh & Ekstrak Disk Image CHR
 
-- Copy Link CHR Raw disk image [CHR RouterOS](https://mikrotik.com/download/chr)
+- Salin tautan *Raw disk image* terbaru dari halaman unduhan [MikroTik CHR](https://mikrotik.com/download/chr).
 
-#### Step 2.1: Installation on Proxmox
+#### Langkah 2.1: Impor Disk Image ke Proxmox
 
 ```bash
 root@pve01:~# cd /dev/pve
 root@pve01:/dev/pve# wget https://download.mikrotik.com/routeros/7.22.1/chr-7.22.1.img.zip
 root@pve01:/dev/pve# gunzip -c chr-7.22.1.img.zip > chr-7.22.1.img
-root@pve01:/dev/pve# qm importdisk <vmid> <image name> <storage>
+root@pve01:/dev/pve# qm importdisk <vmid> <nama-image> <storage>
 ```
 
-::: info
-Note: In proxmox, create the VM without disc image.
+::: info Catatan
+Pada antarmuka Proxmox, buat VM baru terlebih dahulu **tanpa disk image** sebelum menjalankan perintah `qm importdisk`.
 :::
 
-## 3. Configuration VM on Proxmox
+## 2. Konfigurasi VM di Proxmox
 
-### Step 3.1: Disc image Asignment
-```bash
-VM>Hardware>Disks>Unused Disk>Assig to VM(local-vmid-disk-id)
+### Langkah 2.1: Penetapan Disk Image
+
+```text
+VM > Hardware > Disks > Unused Disk > Attach ke VM (local-vmid-disk-id)
 ```
 
-### Step 3.2 Boot Order
-```bash
-VM>Options>Boot-order>Order>1>local-vmid-disk-id
+### Langkah 2.2: Urutan Boot (*Boot Order*)
+
+```text
+VM > Options > Boot Order > Order 1 > local-vmid-disk-id
 ```
 
-::: tip
-Note: Make sure the order is the same as the order in step 3.2, and uncheck the bootable checkbox except the first boot order.
+::: tip Tips Konfigurasi
+Pastikan disk hasil impor berada di urutan pertama dan hapus centang *bootable* pada perangkat lain yang tidak dipakai.
 :::
 
-## 4. Verification 
+## 3. Verifikasi
 
-- **Check 1:** Are VMs can start?
-- **Check 2:** Are Mikrotik RouterOS able to connect via winbox?
+- **Pemeriksaan 1:** Apakah VM MikroTik CHR dapat menyala (*start*) tanpa galat?
+- **Pemeriksaan 2:** Apakah RouterOS CHR dapat ditemukan dan diakses melalui Winbox?

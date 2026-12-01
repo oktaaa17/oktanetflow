@@ -3,46 +3,38 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan lengkap Automatisasi VM di Proxmox. Pelajari bagaimana membuat VM otomatisasi di Proxmox."
+      content: "Panduan menarik berkas backup VM/CT terbaru dari server Proxmox VE secara cepat menggunakan pve-pull-backup.sh."
   - - meta
     - name: keywords
-      content: "Ubuntu Server, Installasi Ubuntu Server, Proxmox, Jaringan Komputer, Mikrotik Lab Indonesia, Oktanetflow"
+      content: "Proxmox VE, Pull Backup, Bash Scripting, pve-pull-backup, Migrasi VM, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
-  # Open Graph (Facebook, LinkedIn, Discord)
   - - meta
     - property: "og:title"
-      content: "Installasi Mikrotik RouterOS CHR di Proxmox - Oktanetflow"
+      content: "Lab 02: Pull Backup Proxmox Cepat - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Bagaimana membuat bootable USB OS installer menggunakan rufus."
+      content: "Ambil arsip backup terbaru dari node Proxmox VE dengan cepat untuk keperluan pemulihan maupun migrasi."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
-      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png" # Ganti dengan URL absolut gambar topologi
-  # Twitter Card
-  - - meta
-    - name: "twitter:card"
-      content: "summary_large_image"
-  - - meta
-    - name: "twitter:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "https://oktanetflow.vercel.app/oktanetflow.png"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/tools/bootable-usb-os-installer"
+      href: "https://oktanetflow.vercel.app/infra/linux/labs/bash/proxmox-bash/lab-02-quick-proxmox-pull-backup"
 ---
 
-# Lab 01: Bash Scripting Automation
+# Lab 02: Pull Backup Proxmox Cepat
 
-## 1. Bash Quick Proxmox Pull Backup
+## 1. Jalankan Skrip Pull Backup Proxmox
 
 ```bash
 bash <(curl -fsSL https://oktanetflow.vercel.app/infra/linux/labs/bash/proxmox-bash/pve-pull-backup.sh)
 ```
 
-::: info
-Note: Run in a Proxmox Linux environment with Bash installed. This script will pull the latest backup from your Proxmox server. It helps in quickly retrieving the backup files for restoration or migration purposes.
+::: info Catatan Penggunaan
+Jalankan di lingkungan Proxmox VE berbasis Linux dengan Bash terpasang. Skrip ini membantu mengambil berkas *backup* terbaru dari server Proxmox secara cepat untuk kebutuhan pemulihan (*restore*) atau migrasi node.
 :::

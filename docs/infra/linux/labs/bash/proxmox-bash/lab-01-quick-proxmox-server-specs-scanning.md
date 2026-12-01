@@ -3,41 +3,33 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan lengkap Automatisasi VM di Proxmox. Pelajari bagaimana membuat VM otomatisasi di Proxmox."
+      content: "Panduan pemindaian cepat spesifikasi perangkat keras server Proxmox VE (CPU, memori, penyimpanan, dan jaringan) menggunakan pve-hw-scanner.sh."
   - - meta
     - name: keywords
-      content: "Ubuntu Server, Installasi Ubuntu Server, Proxmox, Jaringan Komputer, Mikrotik Lab Indonesia, Oktanetflow"
+      content: "Proxmox VE, Bash Scripting, Pemindaian Server, pve-hw-scanner, Spesifikasi Hardware, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
-  # Open Graph (Facebook, LinkedIn, Discord)
   - - meta
     - property: "og:title"
-      content: "Installasi Mikrotik RouterOS CHR di Proxmox - Oktanetflow"
+      content: "Lab 01: Pemindaian Spesifikasi Server Proxmox - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Bagaimana membuat bootable USB OS installer menggunakan rufus."
+      content: "Jalankan pve-hw-scanner.sh untuk menginspeksi informasi CPU, RAM, disk, dan antarmuka jaringan host Proxmox VE."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
-      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png" # Ganti dengan URL absolut gambar topologi
-  # Twitter Card
-  - - meta
-    - name: "twitter:card"
-      content: "summary_large_image"
-  - - meta
-    - name: "twitter:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "https://oktanetflow.vercel.app/oktanetflow.png"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/tools/bootable-usb-os-installer"
+      href: "https://oktanetflow.vercel.app/infra/linux/labs/bash/proxmox-bash/lab-01-quick-proxmox-server-specs-scanning"
 ---
 
-# Lab 01: Bash Scripting Automation
+# Lab 01: Pemindaian Spesifikasi Server Proxmox
 
-## 1. Bash Quick Proxmox Server Specs Scanning
+## 1. Jalankan Skrip Pemindai Perangkat Keras Proxmox
 
 ```bash
 pve:
@@ -51,6 +43,6 @@ bash <(curl -fsSL https://oktanetflow.vercel.app/infra/linux/labs/bash/proxmox-b
 
 ```
 
-::: info
-Note: Run in a Linux environment with Bash installed. This script will scan and display the Proxmox server specifications, including CPU, memory, storage, and network information. It helps in quickly assessing the server's hardware capabilities for virtualization tasks.
+::: info Catatan Penggunaan
+Jalankan di lingkungan Linux Proxmox VE yang memiliki Bash terpasang. Skrip ini akan memindai dan menampilkan rincian spesifikasi server Proxmox, meliputi informasi CPU, memori (RAM), kapasitas penyimpanan, serta antarmuka jaringan untuk mempercepat asesmen kapabilitas host virtualisasi.
 :::

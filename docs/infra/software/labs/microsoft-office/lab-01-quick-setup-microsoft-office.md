@@ -3,72 +3,66 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan lengkap installasi Ubuntu Server Cloud di Proxmox. Pelajari bagaimana menginstall Ubuntu Server di Proxmox."
+      content: "Panduan cepat mengunduh dan memasang Microsoft Office LTSC menggunakan Office Deployment Tool (ODT) dan Office Customization Tool."
   - - meta
     - name: keywords
-      content: "Ubuntu Server, Installasi Ubuntu Server, Proxmox, Jaringan Komputer, Mikrotik Lab Indonesia, Oktanetflow"
+      content: "Microsoft Office, Office Deployment Tool, ODT, Office LTSC 2021, configuration.xml, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
-  # Open Graph (Facebook, LinkedIn, Discord)
   - - meta
     - property: "og:title"
-      content: "Installasi Mikrotik RouterOS CHR di Proxmox - Oktanetflow"
+      content: "Lab 01: Instalasi Cepat Microsoft Office - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Bagaimana membuat bootable USB OS installer menggunakan rufus."
+      content: "Cara mengonfigurasi file XML dan memasang paket Microsoft Office melalui Office Deployment Tool."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
-      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png" # Ganti dengan URL absolut gambar topologi
-  # Twitter Card
-  - - meta
-    - name: "twitter:card"
-      content: "summary_large_image"
-  - - meta
-    - name: "twitter:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "https://oktanetflow.vercel.app/oktanetflow.png"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/tools/bootable-usb-os-installer"
+      href: "https://oktanetflow.vercel.app/infra/software/labs/microsoft-office/lab-01-quick-setup-microsoft-office"
 ---
 
-# Lab 01: Quick setup microsoft office
+# Lab 01: Instalasi Cepat Microsoft Office
 
-## 1. Prerequisites and Installation
+## 1. Prasyarat dan Persiapan
 
-### Step 1: Prerequisites
+### Langkah 1: Prasyarat
 
-- Ensure you already have [Office Deployment Tool](https://www.microsoft.com/en-us/download/details.aspx?id=49117#page-top) installed.
-- Ensure you already have folder `C:\install office`.
+- Unduh dan ekstrak [Office Deployment Tool (ODT)](https://www.microsoft.com/en-us/download/details.aspx?id=49117#page-top).
+- Siapkan direktori kerja khusus, misalnya `C:\Install Office`.
 
+### Langkah 2: Buat Konfigurasi Instalasi
 
-### Step 2: Installation
+- Kunjungi [Office Customization Tool](https://config.office.com/deploymentsettings) lalu sesuaikan parameter berikut:
 
-- Visit [Office Customization Tool](https://config.office.com/deploymentsettings)
-```bash
-Architeture: x64bit
-office suite: Office LTSC Professional Plus 2021
-Apps: toggle OFF any programs you don't need
-Primary Language: English United States
-Export: Office Open XML Format
+```text
+Architecture     : 64-bit (x64)
+Office Suite     : Office LTSC Professional Plus 2021
+Apps             : Nonaktifkan aplikasi yang tidak diperlukan
+Primary Language : English (United States) / sesuai kebutuhan
+Export Format    : Office Open XML Format (configuration.xml)
 ```
 
-:::info
-NOTE: make sure configuration.xml and the Deployment Tool .exe) into `C:\install office` 
+::: info Catatan
+Pastikan berkas `configuration.xml` dan berkas `setup.exe` hasil ekstraksi Office Deployment Tool berada di dalam folder yang sama (`C:\Install Office`).
 :::
 
-#### Step 2.1: Running Installer
+#### Langkah 2.1: Menjalankan Pengunduhan & Instalasi
+
+Buka Command Prompt sebagai Administrator lalu jalankan:
 
 ```bash
-cd C:\Install Office
+cd "C:\Install Office"
 setup /download configuration.xml
 setup /configure configuration.xml
 ```
 
-## 4. Verification 
+## 2. Verifikasi
 
-- **Check 1:** Are configuration.xml and the Deployment Tool .exe) in `C:\install office`?
-- **Check 2:** Is the installation successful?
+- **Pemeriksaan 1:** Apakah `configuration.xml` dan `setup.exe` tersimpan bersama di `C:\Install Office`?
+- **Pemeriksaan 2:** Apakah aplikasi Office berhasil terpasang dan dapat dibuka dari Start Menu?
