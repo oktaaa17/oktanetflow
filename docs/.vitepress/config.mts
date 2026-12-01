@@ -393,6 +393,18 @@ export default defineConfig({
                       text: "Lab 02: Quick Proxmox Pull Backup",
                       link: "/infra/linux/labs/bash/proxmox-bash/lab-02-quick-proxmox-pull-backup",
                     },
+                    {
+                      text: "Lab 03: Quick Proxmox Restore",
+                      link: "/infra/linux/labs/bash/proxmox-bash/lab-03-quick-proxmox-restore",
+                    },
+                    {
+                      text: "Lab 04: Quick Proxmox Backup TUI",
+                      link: "/infra/linux/labs/bash/proxmox-bash/lab-04-quick-proxmox-backup-tui",
+                    },
+                    {
+                      text: "Lab 05: Quick Proxmox QPA Inspector",
+                      link: "/infra/linux/labs/bash/proxmox-bash/lab-05-quick-proxmox-qpa-inspector",
+                    },
                   ],
                 },
               ],
