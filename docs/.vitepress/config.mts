@@ -16,6 +16,23 @@ export default defineConfig({
 
   head: [
     ["link", { rel: "icon", type: "image/png", href: "/oktanetflow.png" }],
+    [
+      "script",
+      {},
+      `(() => {
+        try {
+          const raw = localStorage.getItem('oktanetflow:appearance:v1');
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          const root = document.documentElement;
+          if (p.theme) root.setAttribute('data-theme-preset', p.theme);
+          if (p.font) root.setAttribute('data-font-preset', p.font);
+          if (p.mono) root.setAttribute('data-mono-preset', p.mono);
+          const scaleMap = { '95': '0.95', '100': '1', '110': '1.1', '120': '1.2' };
+          if (p.scale && scaleMap[p.scale]) root.style.setProperty('--okt-doc-font-scale', scaleMap[p.scale]);
+        } catch {}
+      })();`,
+    ],
   ],
 
   themeConfig: {
@@ -127,8 +144,11 @@ export default defineConfig({
                 text: "Utilitas",
                 items: [
                   { text: "Kalkulator VLSM", link: "/tools/vlsm" },
+                  { text: "Komparator CLI", link: "/tools/cli-reference" },
+                  { text: "Kamus Pemula", link: "/tools/glossary" },
                   { text: "RDP Wrapper", link: "/tools/rdp-wrapper" },
                   { text: "Bootable USB Installer", link: "/tools/bootable-usb" },
+                  { text: "sshm (SSH Manager)", link: "/tools/sshm" },
                 ],
               },
             ],
@@ -141,6 +161,7 @@ export default defineConfig({
               { text: "Tentang Proyek", link: "/about/project" },
               { text: "Tim Pengembang", link: "/about/team" },
               { text: "Catatan Perubahan", link: "/about/changelog" },
+              { text: "Dukung / Donasi QRIS", link: "/about/support" },
             ],
           },
         ],
@@ -607,8 +628,11 @@ export default defineConfig({
               items: [
                 { text: "Ringkasan", link: "/tools/index" },
                 { text: "Kalkulator VLSM", link: "/tools/vlsm" },
+                { text: "Komparator CLI", link: "/tools/cli-reference" },
+                { text: "Kamus Pemula", link: "/tools/glossary" },
                 { text: "RDP Wrapper", link: "/tools/rdp-wrapper" },
                 { text: "Bootable USB Installer", link: "/tools/bootable-usb" },
+                { text: "sshm (SSH Manager)", link: "/tools/sshm" },
               ],
             },
           ],
@@ -622,6 +646,7 @@ export default defineConfig({
                 { text: "Tentang Proyek", link: "/about/project" },
                 { text: "Tim Pengembang", link: "/about/team" },
                 { text: "Catatan Perubahan", link: "/about/changelog" },
+                { text: "Dukung / Donasi QRIS", link: "/about/support" },
               ],
             },
           ],
@@ -719,11 +744,14 @@ export default defineConfig({
                 text: "Utilities",
                 items: [
                   { text: "VLSM Calculator", link: "/en/tools/vlsm" },
+                  { text: "CLI Comparator", link: "/en/tools/cli-reference" },
+                  { text: "Glossary", link: "/en/tools/glossary" },
                   { text: "RDP Wrapper", link: "/en/tools/rdp-wrapper" },
                   {
                     text: "Bootable USB Installer",
                     link: "/en/tools/bootable-usb",
                   },
+                  { text: "sshm (SSH Manager)", link: "/en/tools/sshm" },
                 ],
               },
             ],
@@ -736,6 +764,7 @@ export default defineConfig({
               { text: "The Project", link: "/en/about/project" },
               { text: "Team", link: "/en/about/team" },
               { text: "Changelog", link: "/en/about/changelog" },
+              { text: "Support / QRIS", link: "/en/about/support" },
             ],
           },
         ],
@@ -1228,8 +1257,11 @@ export default defineConfig({
               items: [
                 { text: "Overview", link: "/en/tools/index" },
                 { text: "VLSM Calculator", link: "/en/tools/vlsm" },
+                { text: "CLI Comparator", link: "/en/tools/cli-reference" },
+                { text: "Glossary", link: "/en/tools/glossary" },
                 { text: "RDP Wrapper", link: "/en/tools/rdp-wrapper" },
                 { text: "Bootable USB Installer", link: "/en/tools/bootable-usb" },
+                { text: "sshm (SSH Manager)", link: "/en/tools/sshm" },
               ],
             },
           ],
@@ -1243,6 +1275,7 @@ export default defineConfig({
                 { text: "The Project", link: "/en/about/project" },
                 { text: "Team", link: "/en/about/team" },
                 { text: "Changelog", link: "/en/about/changelog" },
+                { text: "Support / QRIS", link: "/en/about/support" },
               ],
             },
           ],
