@@ -3,36 +3,43 @@ import type { Theme } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import { useData } from "vitepress";
 import { createMermaidRenderer } from "vitepress-mermaid-renderer";
-import { Button } from './components/ui/button'
-import ImageViewerP from '@davidingplus/vitepress-image-viewer'
-import '@davidingplus/vitepress-image-viewer/style.css'
-import './style.css'
+import { Button } from "./components/ui/button";
+import VlsmCalc from "./components/VlsmCalc.vue";
+import TourLauncher from "./features/tour/components/TourLauncher.vue";
+import TourOverlay from "./features/tour/components/TourOverlay.vue";
+import ImageViewerP from "@davidingplus/vitepress-image-viewer";
+import "@davidingplus/vitepress-image-viewer/style.css";
+import "./style.css";
+
 export default {
-    extends: DefaultTheme,
-    enhanceApp({ app }) {
-    app.component('ButtonVue', Button),
-    ImageViewerP(app)
+  extends: DefaultTheme,
+  enhanceApp({ app }) {
+    app.component("ButtonVue", Button);
+    app.component("VlsmCalc", VlsmCalc);
+    ImageViewerP(app);
   },
-    Layout: () => {
-        const { isDark } = useData();
+  Layout: () => {
+    const { isDark } = useData();
 
-        const initMermaid = () => {
-            const mermaidRenderer = createMermaidRenderer({
-                theme: isDark.value ? "dark" : "forest",
-            });
-        };
+    const initMermaid = () => {
+      createMermaidRenderer({
+        theme: isDark.value ? "dark" : "forest",
+      });
+    };
 
-        // initial mermaid setup
-        nextTick(() => initMermaid());
+    nextTick(() => initMermaid());
 
-        // on theme change, re-render mermaid charts
-        watch(
-            () => isDark.value,
-            () => {
-                initMermaid();
-            },
-        );
+    watch(
+      () => isDark.value,
+      () => {
+        initMermaid();
+      }
+    );
 
-        return h(DefaultTheme.Layout);
-    },
+    return h(DefaultTheme.Layout, null, {
+      "nav-bar-content-after": () => h(TourLauncher, { mode: "navbar" }),
+      "nav-screen-content-after": () => h(TourLauncher, { mode: "mobile-menu" }),
+      "layout-bottom": () => h(TourOverlay),
+    });
+  },
 } satisfies Theme;
