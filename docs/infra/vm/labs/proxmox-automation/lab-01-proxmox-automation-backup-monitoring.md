@@ -3,100 +3,90 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan lengkap monitoring backup Proxmox Automation. Pelajari bagaimana melakukan monitoring backup Proxmox Automation."
+      content: "Panduan konfigurasi Role BackupAudit dan API Token Proxmox VE untuk pemantauan status backup VM secara otomatis."
   - - meta
     - name: keywords
-      content: "Ubuntu Server, Installasi Ubuntu Server, Proxmox, Jaringan Komputer, Mikrotik Lab Indonesia, Oktanetflow"
+      content: "Proxmox VE, Backup Monitoring, API Token, BackupAudit Role, Otomasi Proxmox, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
-  # Open Graph (Facebook, LinkedIn, Discord)
   - - meta
     - property: "og:title"
-      content: "Installasi Mikrotik RouterOS CHR di Proxmox - Oktanetflow"
+      content: "Lab 01: Pemantauan Backup Otomatis Proxmox - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Bagaimana membuat bootable USB OS installer menggunakan rufus."
+      content: "Siapkan Role hak akses minimal dan API Token di Proxmox VE untuk pemantauan daftar backup otomatis."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
-      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png" # Ganti dengan URL absolut gambar topologi
-  # Twitter Card
-  - - meta
-    - name: "twitter:card"
-      content: "summary_large_image"
-  - - meta
-    - name: "twitter:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "https://oktanetflow.vercel.app/oktanetflow.png"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/tools/bootable-usb-os-installer"
+      href: "https://oktanetflow.vercel.app/infra/vm/labs/proxmox-automation/lab-01-proxmox-automation-backup-monitoring"
 ---
 
-# Proxmox Automation Backup Monitoring
+# Lab 01: Pemantauan Backup Otomatis Proxmox
 
-## 1. Prerequisites and Installation
+## 1. Prasyarat dan Persiapan
 
-### Step 1: Prerequisites
+### Langkah 1: Prasyarat
 
-- Ensure you already have [Proxmox](https://www.proxmox.com/en/) installed and running on your server.
-- Ensure you have virtual machine with backup content.
+- Pastikan server sudah menjalankan [Proxmox VE](https://www.proxmox.com/en/).
+- Pastikan sudah tersedia VM dengan data *backup* di penyimpanan target.
 
-### Step 2: Configuration Roles, API-TOKEN, Permissions
+### Langkah 2: Konfigurasi Role, API Token & Hak Akses
 
-- Open the Proxmox web interface.
+- Buka antarmuka web Proxmox VE.
 
-#### Step 2.1: Datacenter > Permissions > Roles
+#### Langkah 2.1: Datacenter > Permissions > Roles
 
-```bash
-Format: <role_name> [privilege1, privilege2, ...]
-create role BackupAudit: datastore.allocate, datastore.audit, sys.audit, vms.audit, vm.backup
+Buat role baru bernama `BackupAudit` dengan daftar hak akses berikut:
+
+```text
+Role Name  : BackupAudit
+Privileges : datastore.allocate, datastore.audit, sys.audit, vms.audit, vm.backup
 ```
 
-::: warning
-Proxmox Virtual Environment 6.4-13, not supported read-only backup-audit.
-
-Provide these parameter in BackupAudit Roles
-BackupAudit: Datastore.Allocate
+::: warning Catatan Versi Proxmox VE 6.4-13
+Pada Proxmox VE 6.4-13, pembacaan daftar isi datastore hanya bersifat *read-only* tidak selalu cukup untuk beberapa endpoint pemantauan backup. Tambahkan hak `Datastore.Allocate` pada role `BackupAudit` apabila dibutuhkan oleh skrip Anda.
 :::
 
-#### Step 2.2: Datacenter > Permissions > API-TOKEN
+#### Langkah 2.2: Datacenter > Permissions > API Tokens
 
-```bash
-Format: <User> <Token-ID> <Privilege Separation>
-Add Token: <root@pam> <BackupAudit> <True>
+```text
+User                 : root@pam
+Token ID             : BackupAudit
+Privilege Separation : True (dicentang)
 ```
 
-#### Step 2.3: Datacenter > Permissions
+#### Langkah 2.3: Datacenter > Permissions
 
-```bash
-Format: <Path> <API-TOKEN> <Role> <Propagate>
-Node:
-Add API Token: </nodes/{node}>  <root@pam> <BackupAudit> <BackupAudit> <False>
-Storage:
-Add API Token: </storage/{storage}>  <root@pam> <BackupAudit> <BackupAudit> <True>
-VM:
-Add API Token: </vms>  <root@pam> <BackupAudit> <BackupAudit> <True>
+Tetapkan hak akses API Token pada jalur (*path*) berikut:
+
+```text
+Path: /nodes/{node}       | User/Token: root@pam!BackupAudit | Role: BackupAudit | Propagate: False
+Path: /storage/{storage} | User/Token: root@pam!BackupAudit | Role: BackupAudit | Propagate: True
+Path: /vms               | User/Token: root@pam!BackupAudit | Role: BackupAudit | Propagate: True
 ```
 
-::: info
-Note: BackupAudit role will be created with the specified privileges. Be sure to assign privileges while creating the role.
+::: info Catatan
+Pastikan seluruh hak akses pada langkah 2.1 sudah terpilih sebelum Anda menetapkan izin ke API Token.
 :::
 
-## 4. Verification
+## 2. Verifikasi & Unduhan
 
-- **Check 1:** Are Backup Connections Established?
-- **Check 2:** Are Role, API-TOKEN, and Permissions Configured Correctly?
-- **Downloads:**
+- **Pemeriksaan 1:** Apakah koneksi API pemantauan *backup* berhasil terhubung?
+- **Pemeriksaan 2:** Apakah Role, API Token, dan cakupan *Permissions* sudah tepat?
+- **Unduhan Skrip Contoh:**
 
-- <ButtonVue variant="secondary" as="a" class="no-underline!" href="./backup-list-cron-demo.sh" download>
-  backup-list-cron-demo.sh(Fetch Backup List Critical Checkup)
-  </ButtonVue>
+  - <ButtonVue variant="secondary" as="a" class="no-underline!" href="/infra/vm/labs/proxmox-automation/backup-list-cron-demo.sh" download>
+    backup-list-cron-demo.sh (Pemeriksaan Daftar Backup Cron)
+    </ButtonVue>
 
-- <ButtonVue variant="secondary" as="a" class="no-underline!" href="./backup-test-connection.sh" download>
-  backup-test-connection.sh(Test Backup Connection)
-  </ButtonVue>
+  - <ButtonVue variant="secondary" as="a" class="no-underline!" href="/infra/vm/labs/proxmox-automation/backup-test-connection.sh" download>
+    backup-test-connection.sh (Uji Koneksi API Backup)
+    </ButtonVue>
 
-- **Documentation:** [Proxmox API Docs](https://pve.proxmox.com/pve-docs/api-viewer/#/access)
+- **Referensi Resmi:** [Dokumentasi API Proxmox VE](https://pve.proxmox.com/pve-docs/api-viewer/#/access)

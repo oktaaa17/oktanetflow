@@ -1,86 +1,79 @@
 ---
-deep: outline
+outline: deep
 ---
 
-# Networking Learning Ecosystem
+# Ekosistem Pembelajaran Jaringan
 
-Welcome to the Oktanetflow Networking Learning Ecosystem! This comprehensive platform is designed to provide structured, hands-on learning experiences for network professionals, students, and enthusiasts. Our ecosystem combines theoretical knowledge with practical labs across multiple networking vendors and advanced topics.
+Selamat datang di Ekosistem Pembelajaran Jaringan Oktanetflow!
+Platform ini dirancang untuk menghadirkan pengalaman belajar terstruktur dan berbasis praktik bagi profesional jaringan, mahasiswa, maupun penggiat teknologi, dengan memadukan konsep teori dan praktikum lintas vendor.
 
-## What is the Learning Ecosystem?
+## Apa Itu Ekosistem Pembelajaran?
 
-The Networking Learning Ecosystem is a curated collection of learning paths, documentation, and interactive labs that cover:
+Ekosistem Pembelajaran Jaringan merupakan koleksi terkurasi jalur belajar, dokumentasi teknis, dan praktikum interaktif yang mencakup:
 
-- **Device-Based Learning**: Vendor-specific training for Cisco, MikroTik, and Juniper devices
-- **Deep Dive Topics**: Advanced concepts in cloud networking and network security
-- **Practical Labs**: Hands-on exercises to reinforce learning
-- **Progressive Learning**: From basics to advanced configurations
+- **Pembelajaran Berbasis Perangkat**: Jalur pelatihan khusus untuk perangkat Cisco, MikroTik, Juniper, dan Ruijie.
+- **Pembahasan Mendalam**: Konsep lanjutan seputar jaringan cloud dan keamanan jaringan.
+- **Lab Praktis**: Latihan konfigurasi langsung untuk memperkuat pemahaman teori.
+- **Alur Belajar Bertahap**: Disusun dari konfigurasi dasar hingga skenario lanjutan.
 
-## Learning Paths
+## Jalur Pembelajaran
 
-### Device-Based Learning
+### Pembelajaran Berbasis Perangkat
 
-Choose your preferred networking vendor and follow structured learning paths:
+Pilih vendor jaringan sesuai kebutuhan Anda dan ikuti jalur belajar yang tersedia:
 
 #### Cisco Mastery
-Learn Cisco networking from fundamentals to advanced routing and switching. Includes:
-- Basic device configuration
-- VLAN and trunking concepts
-- Routing protocols (OSPF, EIGRP)
-- Security implementations (ACLs, NAT)
-- Hands-on labs for each topic
+
+Pelajari jaringan Cisco dari konfigurasi dasar hingga routing dan switching tingkat lanjut:
+
+- Konfigurasi dasar perangkat dan tabel alamat MAC
+- Konsep VLAN dan trunking (IEEE 802.1Q)
+- Protokol routing dinamis (RIP, OSPF) dan static routing
+- Praktikum langsung menggunakan Cisco Packet Tracer
 
 #### MikroTik Essentials
-Master MikroTik RouterOS with comprehensive guides covering:
-- RouterOS basics and interface management
-- Firewall and NAT configurations
-- Wireless networking
-- VPN setups
-- Practical lab exercises
+
+Kuasai MikroTik RouterOS dengan panduan praktis yang meliputi:
+
+- Dasar RouterOS dan pengelolaan antarmuka
+- VLAN, trunking, dan routing dasar
+- Implementasi OSPF, NAT, DNS, serta Simple Queue
+- Latihan praktikum terpadu (*Capstone*)
 
 #### Juniper Lab
-Explore Juniper Networks with focused learning on:
-- Junos OS fundamentals
-- Routing and switching configurations
-- Network automation basics
-- Security policies
-- Lab-based practice sessions
 
-### Deep Dive Sections
+Jelajahi perangkat Juniper Networks dengan fokus pada:
 
-#### Cloud Networking
-Understanding modern network architectures:
-- Cloud service provider networking (AWS, Azure, GCP)
-- SDN and NFV concepts
-- Hybrid cloud networking
-- Network automation and orchestration
+- Dasar-dasar Junos OS
+- Konfigurasi switching dan VLAN trunking
+- Praktikum bertahap berbasis studi kasus
 
-#### Network Security
-Comprehensive security training covering:
-- Threat analysis and mitigation
-- Firewall configurations
-- Intrusion detection systems
-- Secure network design principles
-- Compliance and best practices
+#### Ruijie Lab
 
-## How to Use This Ecosystem
+Pelajari konfigurasi perangkat Ruijie Networks meliputi:
 
-1. **Start with Fundamentals**: Begin with the Guide section for basic networking concepts
-2. **Choose Your Path**: Select a vendor or topic that matches your goals
-3. **Follow the Structure**: Each section includes theory, examples, and labs
-4. **Practice Hands-On**: Use the lab sections to apply what you've learned
-5. **Progress Gradually**: Move from basic to advanced topics as you gain confidence
+- Dasar konfigurasi switch Ruijie
+- Segmentasi VLAN dan port trunking
+- Studi kasus implementasi jaringan kampus
 
-## Learning Objectives
+## Cara Menggunakan Ekosistem Ini
 
-By completing this ecosystem, you will be able to:
-- Configure and troubleshoot network devices from multiple vendors
-- Design secure and scalable network architectures
-- Implement advanced networking concepts in real-world scenarios
-- Understand modern cloud networking paradigms
-- Apply best practices in network security
+1. **Mulai dari Fundamental**: Pelajari bagian [Panduan](/guide/introduction) untuk memahami konsep dasar jaringan.
+2. **Pilih Jalur Vendor**: Pilih perangkat atau topik yang sesuai dengan tujuan belajar Anda.
+3. **Ikuti Struktur Praktikum**: Setiap modul lab menyajikan ringkasan konsep, topologi, konfigurasi, dan verifikasi.
+4. **Praktik Langsung**: Unduh berkas topologi Packet Tracer atau lab yang tersedia untuk dicoba ulang.
+5. **Tingkatkan Secara Bertahap**: Lanjutkan dari skenario dasar ke lab menengah dan integrasi multivendor.
 
-## Getting Started
+## Tujuan Pembelajaran
 
-Navigate to any section using the sidebar or start with the [Guide Introduction](/guide/introduction) to understand the overall structure.
+Setelah menyelesaikan jalur ekosistem ini, Anda diharapkan mampu:
 
-Happy learning! 🚀
+- Mengonfigurasi serta melakukan *troubleshooting* perangkat jaringan dari berbagai vendor.
+- Merancang segmen VLAN, trunking, dan skema pengalamatan IP yang terstruktur.
+- Mengimplementasikan static routing dan dynamic routing sesuai kebutuhan topologi.
+
+## Mulai Belajar
+
+Gunakan bilah sisi (*sidebar*) untuk langsung membuka modul vendor pilihan Anda atau mulai dari [Pengenalan Panduan](/guide/introduction).
+
+Selamat belajar!

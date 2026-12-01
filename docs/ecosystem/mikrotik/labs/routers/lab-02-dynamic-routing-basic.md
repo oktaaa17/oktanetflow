@@ -3,48 +3,65 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Belajar dasar dynamic routing Mikrotik: Cara konfigurasi RIP dan verifikasi konektivitas antar router."
+      content: "Belajar dasar dynamic routing MikroTik: konfigurasi protokol RIP pada RouterOS dan verifikasi konektivitas antar-router."
   - - meta
     - name: keywords
-      content: "Mikrotik, Dynamic Routing, RIP, Networking Lab, Oktanetflow, Belajar Jaringan"
+      content: "MikroTik, Dynamic Routing, RIP, RouterOS, Lab Jaringan, Oktanetflow"
+  - - meta
+    - name: author
+      content: "Oktanetflow"
+  - - meta
+    - property: "og:title"
+      content: "Lab 02: Dasar Dynamic Routing MikroTik (RIP) - Oktanetflow"
+  - - meta
+    - property: "og:description"
+      content: "Panduan praktis konfigurasi RIP dan iklan jaringan otomatis di MikroTik RouterOS."
+  - - meta
+    - property: "og:type"
+      content: "article"
+  - - meta
+    - property: "og:image"
+      content: "https://oktanetflow.vercel.app/oktanetflow.png"
+  - - link
+    - rel: canonical
+      href: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/routers/lab-02-dynamic-routing-basic"
 ---
 
-# Lab 02: Dasar Dynamic Routing <Badge type="warning" text="WIP"/>
+# Lab 02: Dasar Dynamic Routing <Badge type="warning" text="WIP" />
 
-## 1. Concept High-Level
+## 1. Ringkasan Konsep
 
-> **TL;DR:** -.
+> **Ringkasan Singkat:** *Dynamic Routing* dengan RIP pada MikroTik RouterOS memungkinkan router mengumumkan serta mempelajari prefiks jaringan dari router tetangga secara otomatis.
 
-- **Role:** -
-- **Standard:** -
-- **Why use it?** -
+- **Peran:** Pertukaran Rute Layer 3 Otomatis
+- **Standar:** RIP (RFC 2453)
+- **Mengapa digunakan?** Menghilangkan kebutuhan penulisan rute statis manual di setiap router saat jaringan terus bertumbuh.
 
-## 2. Lab Topology
+## 2. Topologi Lab
 
-| Device | Interface | IP Address      | Role |
-| :----- | :-------- | :-------------- | :--- |
-| R-1    | ETH1      | 192.168.197.147 | NAT  |
-| R-2    | ETH1      | 192.168.197.146 | NAT  |
-| R-3    | ETH1      | 192.168.197.145 | NAT  |
+| Perangkat | Antarmuka | Alamat IP       | Peran |
+| :-------- | :-------- | :-------------- | :---- |
+| R-1       | ETH1      | 192.168.197.147 | NAT   |
+| R-2       | ETH1      | 192.168.197.146 | NAT   |
+| R-3       | ETH1      | 192.168.197.145 | NAT   |
 
-## 3. Configuration Guide
+## 3. Panduan Konfigurasi
 
-### Step 1: Base Config
+### Langkah 1: Konfigurasi Dasar Rute Gateway
 
-Open a command prompt and type the following command:
+Tambahkan rute *gateway* dasar apabila router berada pada topologi lab bersama:
 
 ```bash
-/ip route add dst-address=0.0.0.0/30 gateway=192.168.197.2
+/ip route add dst-address=0.0.0.0/0 gateway=192.168.197.2
 ```
 
-::: info
-NOTE: Since in pnetlab our used same subnet, we need the static route has been configured by use the universe destination address 0.0.0.0 with same gateway.
-if you want to use different subnet, you need to change the static route to the gateway of your subnet with /30.
+::: info Catatan Topologi PNETLab
+Apabila menggunakan subnet lab yang berbeda per link, sesuaikan alamat tujuan dan *gateway* menggunakan prefix `/30` untuk masing-masing tautan antar-router.
 :::
 
-### Step 2: Protocol Specifics
+### Langkah 2: Konfigurasi Dynamic Routing (RIP)
 
-#### Step 2.1: Dynamic Routing Configuration (RIP)
+#### Langkah 2.1: Aktifkan Antarmuka & Jaringan RIP
 
 ```bash
 /routing rip add interface=ether1
@@ -52,25 +69,21 @@ if you want to use different subnet, you need to change the static route to the 
 /routing rip network add network=192.168.197.0/24
 ```
 
-::: tip
-Configure Dynamic Routing with RIP.
-
-Note: Enable RIP on the interface and define the network to advertise.
+::: tip Tips Konfigurasi RIP
+Aktifkan RIP pada antarmuka yang terhubung ke router tetangga dan pastikan seluruh blok jaringan yang ingin dibagikan sudah terdaftar di `/routing rip network`.
 :::
 
-## 4. Verification & Troubleshooting
+## 4. Verifikasi & Pemecahan Masalah
 
-**Key Command:**
+**Perintah Utama:**
 
-- **Network Test:** `R1: ping 192.168.197.145`, `R1: ping 192.168.197.2`
-- **Mac Address Check:**
+- **Uji Konektivitas Jaringan:** `R1: ping 192.168.197.145`, `R1: ping 192.168.197.2`
+- **Pemeriksaan 1:** Apakah pengujian ping menuju router tujuan berhasil?
+- **Pemeriksaan 2:** Apakah pengujian ping menuju *default gateway* berhasil?
 
-- **Check 1:** Are ping destination working?
-- **Check 2:** Are ping default gateway working?
+## 5. Catatan Pribadi (Sentuhan Oktanetflow)
 
-## 5. My Personal Notes (The Oktanetflow Touch)
-
-- **Difficulty:** Medium
-- **Mistakes I Made:** Dynamic routing requires proper network advertisement to ensure all routers learn routes correctly.
-- **Related Resources:**
+- **Tingkat Kesulitan:** Menengah
+- **Kesalahan yang Pernah Terjadi:** *Dynamic Routing* memerlukan deklarasi *network* yang tepat di setiap router agar pertukaran informasi rute berjalan lancar.
+- **Sumber Terkait:**
   - [Dynamic Routing](/guide/layer-3/dynamic-routing)

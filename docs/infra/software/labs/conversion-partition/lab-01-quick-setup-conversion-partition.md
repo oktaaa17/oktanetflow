@@ -3,64 +3,57 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan lengkap installasi Ubuntu Server Cloud di Proxmox. Pelajari bagaimana menginstall Ubuntu Server di Proxmox."
+      content: "Panduan cepat konversi partisi disk MBR ke GPT menggunakan utility diskpart sebelum instalasi Windows."
   - - meta
     - name: keywords
-      content: "Ubuntu Server, Installasi Ubuntu Server, Proxmox, Jaringan Komputer, Mikrotik Lab Indonesia, Oktanetflow"
+      content: "Diskpart, Konversi GPT, MBR ke GPT, Instalasi Windows, Partisi Disk, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
-  # Open Graph (Facebook, LinkedIn, Discord)
   - - meta
     - property: "og:title"
-      content: "Installasi Mikrotik RouterOS CHR di Proxmox - Oktanetflow"
+      content: "Lab 01: Konversi Partisi Disk ke GPT - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Bagaimana membuat bootable USB OS installer menggunakan rufus."
+      content: "Langkah mengonversi disk ke tabel partisi GPT menggunakan diskpart pada saat setup Windows."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
-      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png" # Ganti dengan URL absolut gambar topologi
-  # Twitter Card
-  - - meta
-    - name: "twitter:card"
-      content: "summary_large_image"
-  - - meta
-    - name: "twitter:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "https://oktanetflow.vercel.app/oktanetflow.png"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/tools/bootable-usb-os-installer"
+      href: "https://oktanetflow.vercel.app/infra/software/labs/conversion-partition/lab-01-quick-setup-conversion-partition"
 ---
 
-# Lab 01: Quick setup Conversion Partition
+# Lab 01: Konversi Partisi Disk ke GPT
 
-## 1. Quick Setup
+## 1. Pengaturan Cepat
 
-#### Step 1.1: Conversion Partition 
+### Langkah 1.1: Konversi Disk via `diskpart`
 
-:::warning
-This will erase all data on Disk 0. Since it looks like a fresh drive, this shouldn't be an issue.
+::: warning Peringatan Penghapusan Data
+Langkah berikut akan menghapus seluruh data dan tabel partisi pada **Disk 0**. Pastikan Anda memilih disk target yang kosong atau sudah dicadangkan.
 :::
 
-```bash
-Convert Disk to GPT via CMD
+Buka Command Prompt saat berada di layar instalasi Windows (`Shift + F10`), lalu jalankan perintah berikut:
 
+```bash
 diskpart
 
-list disk (Identify which disk is your main drive—it should be Disk 0).
+# Tampilkan daftar disk yang terdeteksi untuk memastikan nomor disk target
+list disk
 
 select disk 0
 
-clean (This wipes the partition table).
+# Menghapus tabel partisi lama secara menyeluruh
+clean
 
+# Mengonversi skema partisi menjadi GPT (UEFI)
 convert gpt
 
 exit
-
-Back on the installation screen, click Refresh.
-
-Select the "Unallocated Space" on Disk 0 and click Next. Windows will automatically create the necessary partitions and start the installation.
 ```
+
+Setelah selesai, kembali ke layar pemilihan partisi Windows dan klik **Refresh**. Pilih **Unallocated Space** pada Disk 0 lalu klik **Next** agar Windows membuat partisi EFI dan sistem secara otomatis.

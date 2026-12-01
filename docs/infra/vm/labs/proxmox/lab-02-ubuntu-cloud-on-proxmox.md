@@ -3,97 +3,96 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan lengkap installasi Ubuntu Server Cloud di Proxmox. Pelajari bagaimana menginstall Ubuntu Server di Proxmox."
+      content: "Panduan lengkap instalasi Ubuntu Server Cloud Image di Proxmox VE termasuk konfigurasi Cloud-Init dan perluasan ukuran partisi root (growpart & resize2fs)."
   - - meta
     - name: keywords
-      content: "Ubuntu Server, Installasi Ubuntu Server, Proxmox, Jaringan Komputer, Mikrotik Lab Indonesia, Oktanetflow"
+      content: "Ubuntu Cloud Image, Proxmox VE, Cloud-Init, growpart, resize2fs, VM Template, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
-  # Open Graph (Facebook, LinkedIn, Discord)
   - - meta
     - property: "og:title"
-      content: "Installasi Mikrotik RouterOS CHR di Proxmox - Oktanetflow"
+      content: "Lab 02: Instalasi Ubuntu Cloud di Proxmox - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Bagaimana membuat bootable USB OS installer menggunakan rufus."
+      content: "Cara mengimpor Ubuntu Cloud qcow2 di Proxmox, menyetel Cloud-Init, dan memperluas partisi disk."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
-      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png" # Ganti dengan URL absolut gambar topologi
-  # Twitter Card
-  - - meta
-    - name: "twitter:card"
-      content: "summary_large_image"
-  - - meta
-    - name: "twitter:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "https://oktanetflow.vercel.app/oktanetflow.png"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/tools/bootable-usb-os-installer"
+      href: "https://oktanetflow.vercel.app/infra/vm/labs/proxmox/lab-02-ubuntu-cloud-on-proxmox"
 ---
 
-# Installation Ubuntu Server Cloud on Proxmox
+# Lab 02: Instalasi Ubuntu Server Cloud di Proxmox
 
-## 1. Prerequisites and Installation
+## 1. Prasyarat dan Persiapan Image
 
-### Step 1: Prerequisites
+### Langkah 1: Prasyarat
 
-- Ensure you already have [Proxmox](https://www.proxmox.com/en/) installed and running on your server..
+- Pastikan [Proxmox VE](https://www.proxmox.com/en/) sudah terpasang dan berjalan di server Anda.
 
-### Step 2: Installation
+### Langkah 2: Unduh Disk Image QCOW2
 
-- Copy Link Qcow2 disk image [Ubuntu Server](https://cloud-images.ubuntu.com/noble/current/)
+- Salin tautan citra disk QCOW2 dari repositori resmi [Ubuntu Cloud Images](https://cloud-images.ubuntu.com/noble/current/).
 
-#### Step 2.1: Installation on Proxmox
+#### Langkah 2.1: Impor Disk Image ke Proxmox
 
 ```bash
 root@pve01:~# cd /dev/pve
 root@pve01:/dev/pve# wget https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
-root@pve01:/dev/pve# qm importdisk <vmid> <image name> <storage>
+root@pve01:/dev/pve# qm importdisk <vmid> <nama-image> <storage>
 ```
 
-::: info
-Note: In proxmox, create the VM without disc image.
+::: info Catatan
+Di antarmuka web Proxmox, buat VM baru terlebih dahulu tanpa disk sebelum menjalankan `qm importdisk`.
 :::
 
-## 3. Configuration VM on Proxmox
+## 2. Konfigurasi VM di Proxmox
 
-### Step 3.1: Disc image Asignment
-```bash
-VM>Hardware>Disks>Unused Disk>Assig to VM(local-vmid-disk-id)
+### Langkah 2.1: Penetapan Disk Image
+
+```text
+VM > Hardware > Disks > Unused Disk > Attach ke VM (local-vmid-disk-id)
 ```
 
-### Step 3.2 Boot Order
-```bash
-VM>Options>Boot-order>Order>1>local-vmid-disk-id
+### Langkah 2.2: Urutan Boot (*Boot Order*)
+
+```text
+VM > Options > Boot Order > Order 1 > local-vmid-disk-id
 ```
 
-::: tip
-Note: Make sure the order is the same as the order in step 3.2, and uncheck the bootable checkbox except the first boot order.
+::: tip Tips Konfigurasi
+Pastikan disk hasil impor berada di urutan pertama dan nonaktifkan centang *bootable* pada perangkat lain.
 :::
 
-### Step 3.3 Hardware Configuration
-```bash
-VM>Hardware>Processors>x86-64-v2
-VM>Hardware>Add>Serial Port
-VM>Hardware>Add>Cloud Init
+### Langkah 2.3: Konfigurasi Perangkat Keras & Cloud-Init
+
+```text
+VM > Hardware > Processors > x86-64-v2
+VM > Hardware > Add > Serial Port
+VM > Hardware > Add > CloudInit Drive
 ```
 
-### Step 3.4 Cloud Init Configuration
-```bash
-VM>Cloud Init>Add>password
-VM>Cloud Init>IP-config>assign static ip address
-VM>Cloud Init>Regenerate Image
+### Langkah 2.4: Pengaturan Cloud-Init
+
+```text
+VM > Cloud-Init > Add > User & Password
+VM > Cloud-Init > IP Config > Tetapkan alamat IP statis
+VM > Cloud-Init > Regenerate Image
 ```
 
-::: info
-Note: Just ping random ip address range base on your network to know your ip address is available for ubuntu server.
+::: info Catatan
+Lakukan `ping` ke kandidat IP di jaringan Anda terlebih dahulu untuk memastikan alamat IP statis belum dipakai perangkat lain.
 :::
 
-### Step 3.4 Disc Reconfiguration
+### Langkah 2.5: Perluasan Partisi Disk di Dalam Guest
+
+Setelah memperbesar kapasitas disk dari `VM > Hardware > Hard Disk > Disk Action > Resize`, jalankan `growpart` dan `resize2fs` di dalam VM Ubuntu:
+
 ```bash
 root@ubuntu-server24:~# lsblk
 NAME    MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
@@ -114,18 +113,9 @@ tmpfs           5.0M     0  5.0M   0% /run/lock
 /dev/sda16      881M  117M  703M  15% /boot
 /dev/sda15      105M  6.2M   99M   6% /boot/efi
 tmpfs           197M   12K  197M   1% /run/user/0
+
 root@ubuntu-server24:~# growpart /dev/sda 1
 CHANGED: partition=1 start=2099200 old: size=5240799 end=7339998 new: size=9435103 end=11534302
-
-root@ubuntu-server24:~# df -h
-Filesystem      Size  Used Avail Use% Mounted on
-tmpfs           197M  1.1M  196M   1% /run
-/dev/sda1       2.4G  2.3G  115M  96% /
-tmpfs           984M     0  984M   0% /dev/shm
-tmpfs           5.0M     0  5.0M   0% /run/lock
-/dev/sda16      881M  117M  703M  15% /boot
-/dev/sda15      105M  6.2M   99M   6% /boot/efi
-tmpfs           197M   12K  197M   1% /run/user/0
 
 root@ubuntu-server24:~# resize2fs /dev/sda1
 resize2fs 1.47.0 (5-Feb-2023)
@@ -137,20 +127,13 @@ root@ubuntu-server24:~# df -h
 Filesystem      Size  Used Avail Use% Mounted on
 tmpfs           197M  1.1M  196M   1% /run
 /dev/sda1       4.3G  2.3G  2.1G  53% /
-tmpfs           984M     0  984M   0% /dev/shm
-tmpfs           5.0M     0  5.0M   0% /run/lock
-/dev/sda16      881M  117M  703M  15% /boot
-/dev/sda15      105M  6.2M   99M   6% /boot/efi
-tmpfs           197M   12K  197M   1% /run/user/0
-
 ```
 
-::: info
-Note: VM>Hardware>Harddisk>Action>Resize
-Snapshots first before performing change 
+::: info Catatan Keamanan
+Selalu buat *Snapshot* VM (`VM > Snapshots > Take Snapshot`) sebelum mengubah ukuran disk atau partisi sistem.
 :::
 
-## 4. Verification 
+## 3. Verifikasi
 
-- **Check 1:** Are VMs can start?
-- **Check 2:** Are Ubuntu Server able to connect via SSH?
+- **Pemeriksaan 1:** Apakah VM dapat menyala (*boot*) tanpa galat?
+- **Pemeriksaan 2:** Apakah server Ubuntu dapat dihubungi melalui SSH?

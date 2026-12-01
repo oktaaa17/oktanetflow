@@ -3,46 +3,40 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan lengkap Automatisasi VM di Proxmox. Pelajari bagaimana membuat VM otomatisasi di Proxmox."
+      content: "Panduan penggunaan skrip Bash Web Latency Profiler untuk mengukur waktu respons dan mengisolasi latensi jaringan maupun hosting."
   - - meta
     - name: keywords
-      content: "Ubuntu Server, Installasi Ubuntu Server, Proxmox, Jaringan Komputer, Mikrotik Lab Indonesia, Oktanetflow"
+      content: "Bash Scripting, Web Latency Profiler, curl, TTFB, Network Diagnostics, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
-  # Open Graph (Facebook, LinkedIn, Discord)
   - - meta
     - property: "og:title"
-      content: "Installasi Mikrotik RouterOS CHR di Proxmox - Oktanetflow"
+      content: "Lab 02: Profiler Latensi Web dengan Bash - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Bagaimana membuat bootable USB OS installer menggunakan rufus."
+      content: "Jalankan profiler latensi web berbasis Bash untuk memetakan bottleneck antara aplikasi dan hosting."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
-      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png" # Ganti dengan URL absolut gambar topologi
-  # Twitter Card
-  - - meta
-    - name: "twitter:card"
-      content: "summary_large_image"
-  - - meta
-    - name: "twitter:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "https://oktanetflow.vercel.app/oktanetflow.png"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/tools/bootable-usb-os-installer"
+      href: "https://oktanetflow.vercel.app/infra/linux/labs/bash/lab-02-bash-scripting-web-latency-profiler"
 ---
 
-# Lab 01: Bash Scripting Automation
+# Lab 02: Profiler Latensi Web dengan Bash
 
-## 1. Bash with Web Latency Profiler
+## 1. Jalankan Web Latency Profiler
+
+Jalankan perintah berikut di terminal Linux untuk melakukan pengukuran latensi pada target URL:
 
 ```bash
 bash <(curl -fsSL https://oktanetflow.vercel.app/infra/linux/labs/bash/web-latency-profiler.sh | tr -d '\r')
 ```
 
-::: info
-Note: Run in a Linux environment with Bash installed. This script will profile web latency for specified URLs and output the results in a structured format to prove problems from codebase or hosting.
+::: info Catatan Penggunaan
+Jalankan pada lingkungan Linux yang memiliki `bash` dan `curl`. Skrip ini mengukur rincian latensi permintaan HTTP untuk berbagai URL target dan menampilkan hasil terstruktur guna membantu membedakan apakah hambatan berasal dari kode aplikasi atau jaringan/hosting.
 :::

@@ -3,171 +3,166 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan lengkap Lab 01 Dasar Capstone menggunakan Mikrotik RouterOS. Pelajari OSPF, NAT, DNS, dan simple queue."
+      content: "Panduan lengkap Lab 01 Dasar Capstone menggunakan MikroTik RouterOS. Pelajari OSPF, NAT, DNS, dan Simple Queue melalui Winbox 4.0."
   - - meta
     - name: keywords
-      content: "Mikrotik RouterOS, Tutorial Capstone, Konfigurasi OSPF, Konfigurasi NAT, Konfigurasi DNS, Jaringan Komputer, Mikrotik Lab Indonesia, Oktanetflow"
+      content: "MikroTik RouterOS, Tutorial Capstone, Konfigurasi OSPF, Konfigurasi NAT, Konfigurasi DNS, Jaringan Komputer, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
-  # Open Graph (Facebook, LinkedIn, Discord)
   - - meta
     - property: "og:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "Lab 01: MikroTik Dasar Capstone - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Tutorial praktis konfigurasi Capstone di Mikrotik RouterOS untuk pemula."
+      content: "Tutorial praktis konfigurasi OSPF, NAT, dan DNS di MikroTik RouterOS untuk pemula."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
-      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png" # Ganti dengan URL absolut gambar topologi
-  # Twitter Card
+      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png"
   - - meta
     - name: "twitter:card"
       content: "summary_large_image"
   - - meta
     - name: "twitter:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "Lab 01: MikroTik Dasar Capstone - Oktanetflow"
   - - link
     - rel: canonical
       href: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/lab-01-basic-capstone"
 ---
 
-# Lab 01: Mikrotik Dasar Capstone(OSPF, NAT, DNS) via Winbox 4.0<Badge type="warning" text="wip" />
+# Lab 01: MikroTik Dasar Capstone (OSPF, NAT, DNS) via Winbox 4.0 <Badge type="warning" text="wip" />
 
-## 1. Concept High-Level
+## 1. Ringkasan Konsep
 
-> **TL;DR:** Mikrotik RouterOS with OSPF, NAT, DNS, Simple Queue.
+> **Ringkasan Singkat:** Integrasi MikroTik RouterOS menggunakan OSPF, NAT, DNS, dan Simple Queue dalam satu skenario jaringan terpadu.
 
-- **Role:** Layer 3 Routing Protocol
-- **Standard:** OSPF
-- **Why use it?** For Layer 3 Routing Protocol, OSPF is the best choice for single AS(Autonomous System).
+- **Peran:** Protokol Routing Layer 3 & Layanan Jaringan Gateway
+- **Standar:** OSPF (RFC 2328)
+- **Mengapa digunakan?** Untuk pertukaran rute otomatis di dalam satu *Autonomous System* (AS), OSPF menjadi pilihan paling stabil dan skalabel dibanding rute statis.
 
-## 2. Lab Topology
+## 2. Topologi Lab
 
-![Mikrotik Capstone Topology](./MIKROTIK_DASAR_TOPOLOGY.png)
+![Topologi MikroTik Capstone](/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png)
 
-::: warning
-This topology is for **Mikrotik RouterOS** may not be effective, but it's to force MAC address are appear at Winbox.
+::: warning Catatan Topologi
+Topologi untuk **MikroTik RouterOS** ini dirancang sedemikian rupa pada simulator agar alamat MAC setiap node dapat terdeteksi langsung di Winbox.
 :::
 
 ##### R-MAIN:
 
-| Device | Interface | IP Address         | Role                  |
-| :----- | :-------- | :----------------- | :-------------------- |
-| R-MAIN | eth1-eth5 | 192.168.197.141/24 | Backbone-Core         |
-|        | eth2      | 172.16.1.1/30      | OSPF Bridge Interface |
-|        | eth3      | 172.16.2.1/30      | OSPF Bridge Interface |
-|        | eth4      | 172.16.3.1/30      | OSPF Bridge Interface |
-|        | eth5      | 172.16.4.1/30      | OSPF Bridge Interface |
+| Perangkat | Antarmuka | Alamat IP          | Peran                   |
+| :-------- | :-------- | :----------------- | :---------------------- |
+| R-MAIN    | eth1      | 192.168.197.141/24 | Backbone-Core / Uplink  |
+|           | eth2      | 172.16.1.1/30      | Antarmuka Bridge OSPF   |
+|           | eth3      | 172.16.2.1/30      | Antarmuka Bridge OSPF   |
+|           | eth4      | 172.16.3.1/30      | Antarmuka Bridge OSPF   |
+|           | eth5      | 172.16.4.1/30      | Antarmuka Bridge OSPF   |
 
 ##### NET-B:
 
-| Device | Interface | IP Address    | Role   |
-| :----- | :-------- | :------------ | :----- |
-| NET-B  | eth1      | 172.16.1.2/30 | AREA 0 |
+| Perangkat | Antarmuka | Alamat IP     | Peran  |
+| :-------- | :-------- | :------------ | :----- |
+| NET-B     | eth1      | 172.16.1.2/30 | AREA 0 |
 
 ##### NET-C:
 
-| Device | Interface | IP Address    | Role   |
-| :----- | :-------- | :------------ | :----- |
-| NET-C  | eth2      | 172.16.4.2/30 | AREA 0 |
+| Perangkat | Antarmuka | Alamat IP     | Peran  |
+| :-------- | :-------- | :------------ | :----- |
+| NET-C     | eth2      | 172.16.4.2/30 | AREA 0 |
 
 ##### NET-E:
 
-| Device | Interface | IP Address    | Role   |
-| :----- | :-------- | :------------ | :----- |
-| NET-E  | eth1      | 172.16.2.2/30 | AREA 0 |
+| Perangkat | Antarmuka | Alamat IP     | Peran  |
+| :-------- | :-------- | :------------ | :----- |
+| NET-E     | eth1      | 172.16.2.2/30 | AREA 0 |
 
 ##### NET-G:
 
-| Device | Interface | IP Address    | Role   |
-| :----- | :-------- | :------------ | :----- |
-| NET-G  | eth1      | 172.16.3.2/30 | AREA 0 |
+| Perangkat | Antarmuka | Alamat IP     | Peran  |
+| :-------- | :-------- | :------------ | :----- |
+| NET-G     | eth1      | 172.16.3.2/30 | AREA 0 |
 
-::: info
-NOTE: OSPF Use to configure.
-Example: `/24 255.255.255.0  will be stand for 0.0.0.255`
+::: info Catatan OSPF
+Pada OSPF, mask jaringan sering dipadankan dengan *wildcard mask*. Contoh: prefix `/24` (`255.255.255.0`) setara dengan *wildcard mask* `0.0.0.255`.
 :::
 
-## 3. Configuration Guide
+## 3. Panduan Konfigurasi
 
-### Step 1: Base Config
+### Langkah 1: Pengaturan Identitas Dasar
 
-Open a winbox and type the following command:
+Buka Winbox dan ubah nama identitas masing-masing router sesuai tabel topologi:
 
-```bash
-System>Identity>Identity><R-MAIN>
-etc... (Follow the same with previous table topology Router Hostname)
+```text
+System > Identity > Name: R-MAIN
+# Ulangi untuk NET-B, NET-C, NET-E, dan NET-G sesuai tabel topologi
 ```
 
-::: details
-`CLI>`: /System identity set name=R-MAIN;
+::: details Setara Perintah CLI
+`/system identity set name=R-MAIN`
 :::
 
-### Step 2: Protocol Specifics
+### Langkah 2: Konfigurasi Layanan & OSPF
 
-#### Step 2.1: R-MAIN Firewall NAT & DNS Configuration Via Winbox
+#### Langkah 2.1: Konfigurasi Firewall NAT & DNS pada R-MAIN via Winbox
 
-```bash
-IP>FIREWALL>NAT
-
+```text
+IP > FIREWALL > NAT
 CHAIN=srcnat
 ACTION=masquerade
 OUT-INTERFACE=eth1
 
-IP>DNS>SETTINGS
+IP > DNS > SETTINGS
 SERVERS=8.8.8.8
 ALLOW-REMOTE-REQUESTS=yes
 ```
 
-#### Step 2.2: IP Interface Configuration
+#### Langkah 2.2: Konfigurasi Alamat IP Antarmuka
 
-```bash
-IP>ADDRESSES>ADDRESS 
+```text
+IP > ADDRESSES > ADDRESS
 R-MAIN eth2 172.16.1.1/30
 R-MAIN eth3 172.16.2.1/30
 R-MAIN eth4 172.16.3.1/30
 R-MAIN eth5 172.16.4.1/30
 
 NET-B eth1 172.16.1.2/30
-etc... (Follow the same pattern for previous table topology)
+# Lanjutkan pola yang sama untuk NET-C, NET-E, dan NET-G
 ```
 
-#### Step 2.3: OSPF Configuration
+#### Langkah 2.3: Konfigurasi OSPF
 
 ```bash
-R-MAIN
+# R-MAIN
 /routing ospf instance add name=default-v2 version=2 originate-default=if-installed
 /routing ospf area add instance=default-v2 name=backbone area-id=0.0.0.0
 /routing ospf interface-template add area=backbone interfaces=eth2
-etc... (Follow the same pattern for previous table topology from eth2 until eth5)
+# Lanjutkan untuk eth3, eth4, dan eth5 pada R-MAIN
 
-NET-B
-/routing ospf instance add name=default-v2 version=2 
+# NET-B
+/routing ospf instance add name=default-v2 version=2
 /routing ospf area add instance=default-v2 name=backbone area-id=0.0.0.0
 /routing ospf interface-template add area=backbone interfaces=eth1
-etc... (Follow the same pattern for previous table topology from eth1)
+# Terapkan pola yang sama pada NET-C, NET-E, dan NET-G
 ```
 
-## 4. Verification & Troubleshooting
+## 4. Verifikasi & Pemecahan Masalah
 
-**Key Command:**
+**Perintah & Pemeriksaan Utama:**
 
-- **Network Test:**
-  - `Routing > OSPF > Neighbor` status **Full**
-  - `ping 8.8.8.8` (Google DNS Server) each device router
-  - `ping 172.16.1.2` (NET-B) from R-MAIN and each device router
+- **Uji Konektivitas Jaringan:**
+  - Pastikan status pada `Routing > OSPF > Neighbor` adalah **Full**.
+  - Jalankan `ping 8.8.8.8` (Server DNS Google) dari setiap router.
+  - Jalankan `ping 172.16.1.2` (`NET-B`) dari `R-MAIN` maupun antar-router lainnya.
+- **Pemeriksaan 1:** Apakah status neighbor OSPF sudah **Full**?
+- **Pemeriksaan 2:** Apakah seluruh router dapat melakukan ping ke DNS Google (`8.8.8.8`)?
+- **Pemeriksaan 3:** Apakah seluruh router dapat saling terhubung satu sama lain?
 
-- **Check 1:** OSPF status is **Full**
-- **Check 2:** Are all devices able to ping Google DNS Server?
-- **Check 3:** Are all devices able to ping each other?
+## 5. Catatan Pribadi (Sentuhan Oktanetflow)
 
-## 5. My Personal Notes (The Oktanetflow Touch)
-
-- **Difficulty:** Easy
-- **Mistakes I Made:** The configuration is simple, but difficult to implement with pnet because can't open HTML Console to activate Romon.
-- **Related Resources:**
-- **Downloads:**
+- **Tingkat Kesulitan:** Mudah
+- **Kesalahan yang Pernah Terjadi:** Konfigurasinya cukup ringkas, tetapi sempat terkendala saat dijalankan di PNETLab karena konsol HTML tidak bisa langsung dipakai untuk mengaktifkan RoMON.
+- **Sumber Terkait:**
+  - [Dynamic Routing](/guide/layer-3/dynamic-routing)

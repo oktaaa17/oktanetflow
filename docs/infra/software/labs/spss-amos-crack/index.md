@@ -3,16 +3,16 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan praktis instalasi dan konfigurasi SPSS serta AMOS."
+      content: "Panduan praktis instalasi dan konfigurasi perangkat lunak statistik SPSS serta AMOS di Windows."
   - - meta
     - name: keywords
-      content: "SPSS, AMOS, Instalasi, Statistik, Oktanetflow"
+      content: "SPSS, AMOS, Instalasi, Statistik, Windows, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
   - - meta
     - property: "og:title"
-      content: "SPSS & AMOS - Oktanetflow"
+      content: "Ringkasan SPSS & AMOS - Oktanetflow"
   - - meta
     - property: "og:description"
       content: "Kumpulan panduan praktis untuk instalasi dan konfigurasi SPSS serta AMOS."
@@ -22,17 +22,15 @@ head:
   - - meta
     - property: "og:image"
       content: "https://oktanetflow.vercel.app/oktanetflow.png"
-  - - meta
-    - name: "twitter:card"
-      content: "summary_large_image"
-  - - meta
-    - name: "twitter:title"
-      content: "SPSS & AMOS - Oktanetflow"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/infra/software/labs/spss-amos-crack/"
+      href: "https://oktanetflow.vercel.app/infra/software/labs/spss-amos-crack/index"
 ---
 
 # SPSS & AMOS
 
-Kumpulan panduan praktis untuk instalasi dan konfigurasi SPSS serta AMOS.
+Kumpulan panduan praktis untuk instalasi dan konfigurasi IBM SPSS Statistics serta IBM SPSS AMOS.
+
+## Daftar Praktikum
+
+- [Lab 01: Instalasi Cepat SPSS & AMOS](/infra/software/labs/spss-amos-crack/lab-01-quick-setup-spss-amos)

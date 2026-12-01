@@ -3,63 +3,59 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan lengkap installasi SSH di Linux.Pelajari bagaimana menginstall SSH di Linux."
+      content: "Panduan praktis konfigurasi kunci SSH Ed25519 dan pengamanan layanan OpenSSH di Linux."
   - - meta
     - name: keywords
-      content: "SSH, Installasi SSH, Linux, Jaringan Komputer, Mikrotik Lab Indonesia, Oktanetflow"
+      content: "SSH, Ed25519, authorized_keys, Linux, OpenSSH, Pengamanan Server, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
-  # Open Graph (Facebook, LinkedIn, Discord)
   - - meta
     - property: "og:title"
-      content: "SSH Setup - Oktanetflow"
+      content: "Pengaturan SSH di Linux - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Tutorial praktis konfigurasi SSH di Linux untuk pemula."
+      content: "Cara membuat keypair SSH Ed25519, mengatur izin authorized_keys, dan mengamankan sshd_config."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
-      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png" # Ganti dengan URL absolut gambar topologi
-  # Twitter Card
-  - - meta
-    - name: "twitter:card"
-      content: "summary_large_image"
-  - - meta
-    - name: "twitter:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "https://oktanetflow.vercel.app/oktanetflow.png"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/tools/bootable-usb-os-installer"
+      href: "https://oktanetflow.vercel.app/infra/linux/labs/ssh/index"
 ---
 
-# SSH Setup
+# Pengaturan SSH
 
-## 1. Installation
+## 1. Instalasi & Konfigurasi Kunci SSH
 
-#### Step 1.1: Installation 
+### Langkah 1.1: Buat Pasangan Kunci Ed25519 & Daftarkan ke `authorized_keys`
 
 ```bash
-ssh-keygen -t ed25519 -C "your_email@example.com"
+ssh-keygen -t ed25519 -C "email-anda@example.com"
 cat ~/.ssh/id_ed25519.pub
-# Ensure the folder exists
+
+# Pastikan direktori ~/.ssh tersedia
 mkdir -p ~/.ssh
 
-# Open the file for editing (easiest way to paste)
+# Buka berkas authorized_keys lalu tempelkan kunci publik (.pub)
 nano ~/.ssh/authorized_keys
 
+# Tetapkan izin akses ketat agar SSH menerima kunci publik
 chmod 700 ~/.ssh
 chmod 600 ~/.ssh/authorized_keys
 
-systemctl restart ssh
+sudo systemctl restart ssh
 ```
 
-::: info
+::: info Pengamanan Tambahan di `sshd_config`
+Periksa direktori konfigurasi `/etc/ssh/sshd_config.d/*.conf` atau sunting berkas utama `/etc/ssh/sshd_config`:
+
 ```bash
-/etc/ssh/sshd_config.d/*.conf
 sudo nano /etc/ssh/sshd_config
 ```
-Note: disable password authentication
+
+Disarankan untuk menonaktifkan autentikasi kata sandi (`PasswordAuthentication no`) setelah memastikan login menggunakan kunci SSH berjalan lancar.
 :::
