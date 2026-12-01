@@ -18,3 +18,6 @@ Explore the following pages to learn more about this project:
 
 - [Changelog](/en/about/changelog)
   Release notes, platform updates, and history of newly added laboratory modules.
+
+- [Support Oktanetflow (QRIS & Donations)](/en/about/support)
+  Voluntarily support open lab maintenance via QRIS, Saweria, Trakteer, Ko-fi, or GitHub contributions.

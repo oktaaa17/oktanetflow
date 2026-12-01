@@ -18,3 +18,6 @@ Jelajahi halaman informasi berikut untuk mengenal lebih dalam proyek ini:
 
 - [Catatan Perubahan](/about/changelog)
   Catatan rilis, pembaruan versi platform, serta riwayat penambahan modul praktikum terbaru.
+
+- [Dukung Oktanetflow (QRIS & Donasi)](/about/support)
+  Salurkan dukungan sukarela via QRIS, Saweria, Trakteer, atau kontribusi terbuka di GitHub.
