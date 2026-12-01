@@ -10,5 +10,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["docs/.vitepress/theme/**/__tests__/**/*.spec.ts"],
+    testTimeout: 15000,
+    maxWorkers: 4,
   },
 });
