@@ -177,6 +177,26 @@ export const TOUR_STEPS: TourStepDef[] = [
     },
   },
   {
+    id: "site-study-studio",
+    track: "site",
+    selectors: ["[data-tour='study-studio-btn']", ".VPNavBarHamburger"],
+    fixedHeader: true,
+    copy: {
+      id: {
+        badge: "Studio Belajar",
+        title: "Tema Gradien, Font Baca, Lo-Fi & TTS",
+        description:
+          "Buka Studio Belajar untuk memilih tema gradien/klasik, mengganti font bacaan, memutar musik Lo-Fi dengan timer fokus, atau mendengarkan artikel.",
+      },
+      en: {
+        badge: "Study Studio",
+        title: "Gradient Themes, Fonts, Lo-Fi & TTS",
+        description:
+          "Open Study Studio to switch modern/classic themes, adjust reading typography, play lo-fi focus music with a Pomodoro timer, or configure article speech.",
+      },
+    },
+  },
+  {
     id: "site-vlsm-cta",
     track: "site",
     routeScope: "non-vlsm",
@@ -416,6 +436,46 @@ export const TOUR_STEPS: TourStepDef[] = [
         title: "Download Lab Configs & Scripts",
         description:
           "Download ready-to-run Packet Tracer (.pkt), PNETLab (.unl), or shell archive files directly from this button.",
+      },
+    },
+  },
+  {
+    id: "page-tts-bar",
+    track: "page",
+    routeScope: "non-vlsm",
+    selectors: ["[data-tour='tts-reader-bar']"],
+    copy: {
+      id: {
+        badge: "Suara Teks",
+        title: "Dengarkan Materi Artikel (TTS)",
+        description:
+          "Putar pembacaan suara otomatis berbahasa Indonesia atau Inggris lengkap dengan highlight paragraf aktif dan pengatur kecepatan.",
+      },
+      en: {
+        badge: "Voice Reader",
+        title: "Listen to Article Aloud (TTS)",
+        description:
+          "Play bilingual text-to-voice narration across the current guide with active paragraph highlighting and adjustable speed.",
+      },
+    },
+  },
+  {
+    id: "page-video-cards",
+    track: "page",
+    routeScope: "non-vlsm",
+    selectors: ["[data-tour='video-guide-cards']"],
+    copy: {
+      id: {
+        badge: "Video Panduan",
+        title: "Kartu YouTube Pembelajaran & Lab",
+        description:
+          "Tonton ringkasan video atau tempel URL YouTube langsung di kartu ringkasan kategori dan modul praktikum.",
+      },
+      en: {
+        badge: "Video Guides",
+        title: "Embedded YouTube Learning Cards",
+        description:
+          "Watch overview video walkthroughs or paste a YouTube URL straight inside category and lab guide cards.",
       },
     },
   },
