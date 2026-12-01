@@ -62,3 +62,5 @@ graph TD
 ::: tip Dukungan Multivendor Segera Hadir
 Materi praktikum STP untuk Cisco dan vendor lainnya sedang dalam penyusunan. Pantau terus pembaruan berkala di Oktanetflow.
 :::
+
+<QuickQuiz topic="stp" />

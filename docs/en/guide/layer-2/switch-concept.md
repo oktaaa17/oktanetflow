@@ -75,3 +75,5 @@ graph TD
 ::: tip Multi-Vendor Support Coming Soon
 Additional vendor switch labs are on the roadmap while we expand Cisco Mastery first. Check back later for updates.
 :::
+
+<QuickQuiz topic="switch-concept" />

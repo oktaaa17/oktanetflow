@@ -54,3 +54,5 @@ graph TD
 ::: tip Multi-Vendor Labs Expanding
 Additional dynamic routing labs across more vendors are being added regularly. Explore the Cisco and MikroTik labs above to get started.
 :::
+
+<QuickQuiz topic="dynamic-routing" />

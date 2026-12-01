@@ -54,3 +54,5 @@ graph TD
 ::: tip Dukungan Multivendor Segera Hadir
 Praktikum tambahan untuk vendor jaringan lainnya sedang disusun secara bertahap. Pantau terus pembaruan materi kami.
 :::
+
+<QuickQuiz topic="dynamic-routing" />

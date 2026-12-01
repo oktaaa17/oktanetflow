@@ -73,3 +73,5 @@ sequenceDiagram
     Web-server-->>+Client: Respons (Response)
     Web-server-->>+Client: Respons (Response)
 ```
+
+<QuickQuiz topic="tcp-udp" />

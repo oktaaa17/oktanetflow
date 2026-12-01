@@ -75,3 +75,5 @@ graph TD
 ::: tip Dukungan Multivendor Segera Hadir
 Materi praktikum switch untuk vendor tambahan sedang disiapkan. Saat ini fokus utama berada pada jalur Cisco Mastery.
 :::
+
+<QuickQuiz topic="switch-concept" />

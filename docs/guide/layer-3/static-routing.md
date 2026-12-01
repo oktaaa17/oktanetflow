@@ -59,3 +59,5 @@ graph LR
 ::: tip Dukungan Multivendor Segera Hadir
 Praktikum tambahan untuk vendor lain sedang dalam tahap penyusunan. Gunakan tautan Cisco dan MikroTik di atas untuk mulai berlatih.
 :::
+
+<QuickQuiz topic="static-routing" />

@@ -59,3 +59,5 @@ graph LR
 ::: tip Multi-Vendor Labs Expanding
 Additional vendor labs are being prepared. Start practicing today with the Cisco and MikroTik labs linked above.
 :::
+
+<QuickQuiz topic="static-routing" />

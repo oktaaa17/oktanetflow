@@ -62,3 +62,5 @@ graph TD
 ::: tip Multi-Vendor Labs Coming Soon
 Dedicated STP implementation labs across Cisco and additional vendors are currently being authored. Check back soon for updates.
 :::
+
+<QuickQuiz topic="stp" />

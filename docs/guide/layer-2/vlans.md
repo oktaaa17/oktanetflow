@@ -85,3 +85,5 @@ graph LR
 ::: tip Dukungan Lab Lanjutan Segera Hadir
 Skenario VLAN lanjutan (seperti VTP, QinQ, dan Private VLAN) akan ditambahkan secara bertahap. Pantau terus pembaruan materi kami.
 :::
+
+<QuickQuiz topic="vlans" />

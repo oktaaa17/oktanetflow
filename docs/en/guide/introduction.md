@@ -30,3 +30,7 @@ Use the left sidebar to browse categories across the platform:
 ::: tip Beta Version
 **Notice:** This documentation is under active development. Content may evolve as new labs and interactive tools are added.
 :::
+
+<BeginnerPathCard />
+
+<VideoGrid track="guide-intro" />

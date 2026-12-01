@@ -59,3 +59,5 @@ graph TD
 ::: tip Dukungan Multivendor Segera Hadir
 Praktikum routing terapan tersedia di ekosistem [Cisco](/ecosystem/cisco/labs/routers/lab-01-static-routing) dan [MikroTik](/ecosystem/mikrotik/labs/routers/lab-01-static-routing). Materi vendor tambahan akan terus diperluas.
 :::
+
+<QuickQuiz topic="routing" />

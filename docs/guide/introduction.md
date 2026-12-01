@@ -30,3 +30,7 @@ Gunakan sidebar di sebelah kiri untuk menavigasi kategori pembelajaran. Kami mem
 ::: tip Versi Beta
 **Peringatan:** Dokumentasi ini masih terus dikembangkan secara aktif. Konten dapat diperbarui sewaktu-waktu seiring penambahan materi dan praktikum baru.
 :::
+
+<BeginnerPathCard />
+
+<VideoGrid track="guide-intro" />

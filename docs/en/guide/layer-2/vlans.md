@@ -85,3 +85,5 @@ graph LR
 ::: tip Multi-Vendor Labs Expanding
 Additional advanced VLAN labs (such as VTP, QinQ, and Private VLANs) are being added progressively. Check back soon for updates.
 :::
+
+<QuickQuiz topic="vlans" />

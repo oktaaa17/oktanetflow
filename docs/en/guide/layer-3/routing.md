@@ -59,3 +59,5 @@ graph TD
 ::: tip Multi-Vendor Labs Expanding
 Hands-on routing labs are already live under [Cisco Mastery](/en/ecosystem/cisco/labs/routers/lab-01-static-routing) and [MikroTik Essentials](/en/ecosystem/mikrotik/labs/routers/lab-01-static-routing), with more vendors on the way.
 :::
+
+<QuickQuiz topic="routing" />
