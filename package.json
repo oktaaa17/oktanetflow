@@ -1,11 +1,13 @@
 {
   "devDependencies": {
-    "vitepress": "2.0.0-alpha.15"
+    "vitepress": "2.0.0-alpha.15",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "test": "vitest run --config docs/.vitepress/vitest.config.ts"
   },
   "dependencies": {
     "@davidingplus/vitepress-image-viewer": "^1.1.5",

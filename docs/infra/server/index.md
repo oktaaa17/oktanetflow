@@ -1,15 +1,19 @@
-# Server Overview
+---
+outline: deep
+---
 
-This section covers server administration, configuration, and deployment strategies.
+# Ringkasan Manajemen Server
 
-## Topics Covered
+Bagian ini membahas administrasi server fisik (*bare-metal*), konfigurasi *out-of-band management*, dan strategi instalasi sistem operasi maupun virtualisasi.
 
-- Server setup and configuration
-- Server management and maintenance
-- Performance optimization
-- Security hardening
-- Deployment best practices
+## Topik yang Dibahas
 
-## Labs
+- Penyiapan awal jaringan manajemen iDRAC dan instalasi Proxmox VE
+- Pemasangan citra ISO Debian melalui media virtual
+- Inisialisasi *virtual disk* SSD/SATA pada controller Dell PERC RAID
 
-Coming soon...
+## Daftar Praktikum
+
+- [Lab 01: Pengaturan Jaringan & Proxmox (Dell R620/R630)](/infra/server/labs/dell-r620-r630/lab-01-quick-setup-network-and-proxmox)
+- [Lab 02: Persiapan ISO Debian (Dell R620/R630)](/infra/server/labs/dell-r620-r630/lab-02-quick-setup-debian-iso)
+- [Lab 03: Inisialisasi Penyimpanan SSD/SATA](/infra/server/labs/dell-r620-r630/lab-03-initialize-storage-ssd-sata)

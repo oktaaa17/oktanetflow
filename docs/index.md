@@ -1,17 +1,16 @@
 ---
-# https://vitepress.dev/reference/default-theme-home-page
 layout: home
 
 hero:
   name: "Oktanetflow"
-  text: "Learning network together"
-  tagline: Personal knowledge of networking
+  text: "Belajar jaringan bersama"
+  tagline: Ringkasan pengetahuan jaringan komputer dan infrastruktur
   image:
     src: /oktanetflow.png
     alt: "Oktanetflow"
   actions:
     - theme: brand
-      text: Get Started
+      text: Mulai Belajar
       link: /guide/introduction
     - theme: alt
       text: GitHub
@@ -19,12 +18,12 @@ hero:
 
 features:
   - icon: 🧠
-    title: Personal Knowledge Summary
-    details: Mengubah tumpukan informasi mentah menjadi ringkasan yang terstruktur dan mudah dipahami.
+    title: Ringkasan Pengetahuan Terstruktur
+    details: Mengubah tumpukan informasi teknis menjadi ringkasan yang terstruktur, praktis, dan mudah dipahami.
   - icon: ✍️
-    title: Human-Written Content
-    details: Prioritas pada kualitas narasi manusia yang otentik dengan kedalaman konteks personal.
+    title: Ditulis Secara Autentik
+    details: Mengutamakan kualitas narasi yang ditulis langsung berdasarkan pengalaman praktik dan konteks nyata di lapangan.
   - icon: 🕸️
-    title: Interactive Tech Visualizer
-    details: Alat visualisasi cerdas seperti VLSM Calculator dan diagram jaringan otomatis.
+    title: Alat & Visualisasi Interaktif
+    details: Dilengkapi alat bantu interaktif seperti Kalkulator Detail VLSM dan diagram topologi jaringan otomatis.
 ---

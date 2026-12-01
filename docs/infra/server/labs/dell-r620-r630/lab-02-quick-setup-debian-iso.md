@@ -3,83 +3,81 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan lengkap installasi Ubuntu Server Cloud di Debian. Pelajari bagaimana menginstall Ubuntu Server di D ebian."
+      content: "Panduan cepat instalasi sistem operasi Debian melalui iDRAC Virtual Media serta konfigurasi repositori APT pada server Dell PowerEdge R620/R630."
   - - meta
     - name: keywords
-      content: "Ubuntu Server, Installasi Ubuntu Server, D ebian, Jaringan Komputer, Mikrotik Lab Indonesia, Oktanetflow"
+      content: "Dell R620, Dell R630, Debian ISO, iDRAC Virtual Media, APT Sources List, OpenSSH, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
-  # Open Graph (Facebook, LinkedIn, Discord)
   - - meta
     - property: "og:title"
-      content: "Installasi Mikrotik RouterOS CHR di D  ebian - Oktanetflow"
+      content: "Lab 02: Persiapan ISO Debian (Dell R620/R630) - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Bagaimana membuat bootable USB OS installer menggunakan rufus."
+      content: "Instalasi Debian via iDRAC Virtual Media dan penyiapan sources.list serta layanan SSH."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
-      content: "https://oktanetflow.vercel.app/ecosystem/mikrotik/labs/capstone/MIKROTIK_DASAR_TOPOLOGY.png" # Ganti dengan URL absolut gambar topologi
-  # Twitter Card
+      content: "https://oktanetflow.vercel.app/oktanetflow.png"
   - - meta
     - name: "twitter:card"
       content: "summary_large_image"
   - - meta
     - name: "twitter:title"
-      content: "Lab 01: Mikrotik Dasar Capstone - Oktanetflow"
+      content: "Lab 02: Persiapan ISO Debian (Dell R620/R630) - Oktanetflow"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/tools/bootable-usb-os-installer"
+      href: "https://oktanetflow.vercel.app/infra/server/labs/dell-r620-r630/lab-02-quick-setup-debian-iso"
 ---
 
-# Setup idrac server with debian
+# Lab 02: Persiapan & Instalasi ISO Debian via iDRAC
 
-# iDRAC + Debian Setup Guide
+## 1. Pengaturan Jaringan iDRAC
 
-## 1. iDRAC Network Setup
-
-1. Boot server → press **F2** during POST → enter System Setup
-2. Navigate to **iDRAC Settings › Network › IPv4 Settings**
-3. Assign static IP:
-   ```
+1. Nyalakan server -> tekan **F2** saat POST -> masuk ke *System Setup*.
+2. Buka menu **iDRAC Settings › Network › IPv4 Settings**.
+3. Tetapkan alamat IP statis:
+   ```text
    IP Address  : 192.168.x.x
    Subnet Mask : 255.255.255.0
    Gateway     : 192.168.x.1
    ```
-4. Apply → reboot → access web UI at `https://<idrac-ip>`
+4. Terapkan perubahan (*Apply*) -> mulai ulang (*reboot*) -> akses antarmuka web di `https://<idrac-ip>`.
 
-> Default credentials: `root / calvin` — change after first login.
+> Kredensial bawaan: `root / calvin` — segera ubah setelah login pertama.
 
 ---
 
-## 2. Debian Install via iDRAC Virtual Media
+## 2. Instalasi Debian melalui Virtual Media iDRAC
 
-1. Open **Virtual Console › Virtual Media › Connect Virtual Media**
-2. Map D   ebian `.iso` via **Map CD/DVD**
-3. Set **Next Boot › Virtual CD/DVD/ISO** (one-shot, not permanent)
-4. Reboot → press **F11** → select **Virtual Optical Drive**
-5. Follow installer → assign management IP, gateway, DNS → reboot
+1. Buka **Virtual Console › Virtual Media › Connect Virtual Media**.
+2. Kaitkan berkas `.iso` Debian melalui **Map CD/DVD**.
+3. Atur **Next Boot › Virtual CD/DVD/ISO** (mode *one-shot*, bukan permanen).
+4. Mulai ulang server -> tekan **F11** -> pilih **Virtual Optical Drive**.
+5. Ikuti panduan instalasi Debian -> tetapkan IP manajemen, *gateway*, dan DNS -> *reboot*.
 
-> Use one-shot boot to avoid looping on ISO after install.
+> Gunakan mode *one-shot boot* agar server tidak mengulang *boot* dari ISO setelah instalasi selesai.
 
-## 3. Configuring Debian source list
+## 3. Konfigurasi Daftar Sumber APT Debian
+
+Sesuaikan `/etc/apt/sources.list` berdasarkan versi Debian yang dipasang, lalu pasang OpenSSH Server:
+
 ```bash
-echo "deb http://deb.debian.org/debian bookworm main" > /etc/apt/sources.list #v12
+# Debian 12 (Bookworm)
+echo "deb http://deb.debian.org/debian bookworm main" > /etc/apt/sources.list
 
-echo "deb http://deb.debian.org/debian trixie main" > /etc/apt/sources.list #v13
+# Atau Debian 13 (Trixie)
+echo "deb http://deb.debian.org/debian trixie main" > /etc/apt/sources.list
 
 apt update
 apt install openssh-server -y
 ```
 
-> Use one-shot boot to avoid looping on ISO after install.
+## 4. Verifikasi
 
-## 4. Verification
-
-- [ ] iDRAC accessible at `https://<idrac-ip>`
-- [ ] Debian web UI reachable at `https://<Debian-ip>:8006`
-- [ ] VM starts without errors
-- [ ] SSH into debian server works
+- [ ] Antarmuka web iDRAC dapat diakses melalui `https://<idrac-ip>`
+- [ ] Layanan SSH pada server Debian aktif dan dapat dihubungi melalui port `22`
+- [ ] Pembaruan repositori `apt update` berjalan tanpa galat

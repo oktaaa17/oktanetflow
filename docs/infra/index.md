@@ -2,30 +2,30 @@
 outline: deep
 ---
 
-# Infrastructure Overview
+# Ringkasan Infrastruktur
 
-Selamat datang di modul Infrastructure Oktanetflow.
-Bagian ini dirancang untuk memberikan panduan praktis, konfigurasi sistem, dan implementasi infrastruktur mulai dari administrasi server bare-metal hingga virtualisasi modern dan shell scripting.
+Selamat datang di modul **Infrastruktur Oktanetflow**.
+Bagian ini menyajikan panduan praktis, konfigurasi sistem, dan implementasi infrastruktur mulai dari administrasi server *bare-metal* hingga virtualisasi modern dan skrip otomasi *shell*.
 
 ## Kategori Infrastruktur
 
-Pilih modul pembelajaran infrastruktur sesuai kebutuhan:
+Pilih modul pembelajaran infrastruktur sesuai kebutuhan Anda:
 
 - [Linux & Shell](/infra/linux/index)
-  Panduan administrasi Linux, scripting Bash, otomasi Proxmox, konfigurasi SSH, dan setup Ubuntu Server.
+  Panduan administrasi Linux, skrip Bash, otomasi Proxmox, konfigurasi SSH, dan penyiapan Ubuntu Server.
 
 - [Virtualisasi & Cloud](/infra/vm/index)
-  Panduan praktis virtualisasi berbasis Proxmox VE, konfigurasi MikroTik CHR, Ubuntu Cloud image, dan otomatisasi backup.
+  Panduan praktis virtualisasi berbasis Proxmox VE, konfigurasi MikroTik CHR, citra Ubuntu Cloud, serta otomatisasi *backup*.
 
-- [Server Management](/infra/server/index)
-  Panduan konfigurasi bare-metal server (Dell PowerEdge R620/R630), setup iDRAC, inisialisasi storage SSD/SATA, dan instalasi OS.
+- [Manajemen Server](/infra/server/index)
+  Panduan konfigurasi server *bare-metal* (Dell PowerEdge R620/R630), pengaturan iDRAC, inisialisasi penyimpanan SSD/SATA, dan instalasi sistem operasi.
 
-- [Hardware](/infra/hardware/index)
-  Dokumentasi spesifikasi perangkat keras, pemeliharaan fisik, dan konfigurasi interface jaringan.
+- [Perangkat Keras](/infra/hardware/index)
+  Dokumentasi spesifikasi perangkat keras, pemeliharaan fisik, serta konfigurasi antarmuka jaringan.
 
-- [Software](/infra/software/index)
-  Panduan instalasi software esensial pendukung laboratorium, OpenVPN client, partisi data, dan aplikasi teknis.
+- [Perangkat Lunak & Utilitas](/infra/software/index)
+  Panduan instalasi perangkat lunak pendukung laboratorium, klien OpenVPN, konversi partisi disk, dan aplikasi teknis lainnya.
 
 ## Memulai Praktik
 
-Gunakan navigasi sidebar untuk menjelajahi lab spesifik pada setiap kategori atau mulai dari [Linux Overview](/infra/linux/index).
+Gunakan navigasi bilah sisi (*sidebar*) untuk menjelajahi praktikum pada setiap kategori atau mulai langsung dari [Ringkasan Linux](/infra/linux/index).

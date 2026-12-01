@@ -3,7 +3,7 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Panduan cepat instalasi dan konfigurasi SPSS serta AMOS pada Windows."
+      content: "Panduan cepat instalasi dan konfigurasi perangkat lunak IBM SPSS Statistics serta AMOS pada Windows."
   - - meta
     - name: keywords
       content: "SPSS, AMOS, Instalasi, Windows, Setup, Oktanetflow"
@@ -12,60 +12,54 @@ head:
       content: "Oktanetflow"
   - - meta
     - property: "og:title"
-      content: "Lab 01: Quick Setup SPSS & AMOS - Oktanetflow"
+      content: "Lab 01: Instalasi Cepat SPSS & AMOS - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Panduan cepat instalasi dan konfigurasi SPSS serta AMOS pada Windows."
+      content: "Langkah instalasi dan konfigurasi file lisensi SPSS serta AMOS di sistem operasi Windows."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
       content: "https://oktanetflow.vercel.app/oktanetflow.png"
-  - - meta
-    - name: "twitter:card"
-      content: "summary_large_image"
-  - - meta
-    - name: "twitter:title"
-      content: "Lab 01: Quick Setup SPSS & AMOS - Oktanetflow"
   - - link
     - rel: canonical
       href: "https://oktanetflow.vercel.app/infra/software/labs/spss-amos-crack/lab-01-quick-setup-spss-amos"
 ---
 
-# Lab 01: Quick Setup SPSS & AMOS
+# Lab 01: Instalasi Cepat SPSS & AMOS
 
-## 1. Prerequisite
+## 1. Prasyarat
 
-- Windows 10/11 Operating System.
-- SPSS and AMOS installer packages (including crack/fix files).
-- Administrator privileges on the target machine.
+- Sistem Operasi Windows 10/11.
+- Berkas paket instalasi SPSS dan AMOS beserta berkas konfigurasi lisensinya.
+- Hak akses Administrator pada komputer tujuan.
 
-## 2. Configuration
+## 2. Konfigurasi & Instalasi
 
-### 2.1 SPSS & AMOS Software Installation
+### 2.1 Instalasi Perangkat Lunak SPSS & AMOS
 
-1. **Extract Files:** Fully extract the downloaded software package zip/rar archive before executing.
-2. **Run Installer:** Right-click the primary `setup.exe` or installer file within the software folder and select **Run as Administrator**.
-3. **Follow Installation Wizard:** Proceed through the standard setup prompts. Accept the terms and click **Next** until the installation phase finishes.
-4. **Do Not Launch:** Uncheck any options to automatically launch or start the software application immediately upon completion. Click **Finish**.
-                  
-### 2.2 License Bypass (Crack Integration)
+1. **Ekstrak Berkas:** Ekstrak seluruh arsip `.zip` atau `.rar` paket instalasi terlebih dahulu sebelum menjalankan program.
+2. **Jalankan Installer:** Klik kanan berkas `setup.exe` di dalam folder hasil ekstraksi, lalu pilih **Run as Administrator**.
+3. **Ikuti Panduan Setup:** Setujui ketentuan instalasi dan klik **Next** hingga proses pemasangan selesai.
+4. **Jangan Jalankan Aplikasi Terlebih Dahulu:** Hapus centang opsi untuk langsung membuka aplikasi saat selesai, lalu klik **Finish**.
 
-To activate the software without an official license authorization key, perform the manual file replacement workflow below:
+### 2.2 Penempatan Berkas Aktivasi Lisensi
 
-1. **Locate Patch Files:** Navigate back to the extracted setup directory and open the folder named `Crack`, `Fix`, or `Patch`.
-2. **Copy Activation File:** Locate the target license override file (commonly named `lservrc` or a custom `.dll` file), right-click, and select **Copy**.
-3. **Open Destination Directory:** Navigate to the core installation paths on your root drive:
-   - **SPSS Statistics:** `C:\Program Files\IBM\SPSS\Statistics\[Version]\`
-   - **AMOS Graphics:** `C:\Program Files (x86)\IBM\SPSS\Amos\[Version]\`
-4. **Execute Replacement:** Paste the copied activation file directly inside the target directory. When prompted by Windows User Account Control, select **Replace the file in the destination**.
+Untuk menerapkan berkas aktivasi lisensi secara manual ke direktori instalasi:
 
-## 4. Verification & Troubleshooting
+1. **Temukan Berkas Lisensi:** Buka kembali folder hasil ekstraksi dan masuk ke direktori `Crack`, `Fix`, atau `Patch`.
+2. **Salin Berkas:** Cari berkas aktivasi target (umumnya bernama `lservrc` atau berkas `.dll` khusus), klik kanan lalu pilih **Copy**.
+3. **Buka Direktori Tujuan:** Arahkan ke folder instalasi utama pada drive sistem Anda:
+   - **SPSS Statistics:** `C:\Program Files\IBM\SPSS\Statistics\[Versi]\`
+   - **AMOS Graphics:** `C:\Program Files (x86)\IBM\SPSS\Amos\[Versi]\`
+4. **Timpa Berkas:** Tempelkan berkas ke direktori tujuan. Saat jendela konfirmasi Windows UAC muncul, pilih **Replace the file in the destination**.
 
-- Ensure that the software applications are properly installed and accessible from the start menu.
+## 3. Verifikasi & Pemecahan Masalah
 
-## 5. Sources
+- Pastikan aplikasi SPSS Statistics dan AMOS Graphics terpasang sempurna serta dapat dijalankan dari Start Menu.
+
+## 4. Sumber Referensi
 
 - [SPSS Statistics](https://github.com/mluqmanbukhori/SPSS.Statistic.Full)
 - [AMOS Graphics](https://id.scribd.com/document/623910293/Cara-Download-Dan-Instal-Spss-Amos?v=0.869)

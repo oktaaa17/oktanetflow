@@ -6,13 +6,17 @@ import { Primitive } from "reka-ui"
 import { cn } from '@/.vitepress/theme/utils'
 import { buttonVariants } from "."
 
-interface Props extends /* @vue-ignore */ PrimitiveProps {
+interface Props {
+  as?: PrimitiveProps["as"];
+  asChild?: PrimitiveProps["asChild"];
   variant?: ButtonVariants["variant"];
   size?: ButtonVariants["size"];
+  class?: HTMLAttributes["class"];
 }
 
 const props = withDefaults(defineProps<Props>(), {
   as: "button",
+  asChild: false,
 })
 </script>
 

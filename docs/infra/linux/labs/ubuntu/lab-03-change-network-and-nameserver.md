@@ -3,87 +3,88 @@ outline: deep
 head:
   - - meta
     - name: description
-      content: "Complete guide to initialize and configure SSD/SATA storage on Dell PowerEdge R620/R630 servers."
+      content: "Panduan praktis konfigurasi antarmuka jaringan statis (bridge vmbr0) dan DNS nameserver di Linux melalui /etc/network/interfaces dan /etc/resolv.conf."
   - - meta
     - name: keywords
-      content: "Dell R620, Dell R630, SSD, SATA, Storage, RAID, Proxmox, Linux, Oktanetflow"
+      content: "Linux Networking, Network Interfaces, Bridge vmbr0, Nameserver, resolv.conf, Oktanetflow"
   - - meta
     - name: author
       content: "Oktanetflow"
   - - meta
     - property: "og:title"
-      content: "Lab 03: Initialize Storage SSD/SATA - Oktanetflow"
+      content: "Lab 03: Ubah Jaringan & Nameserver - Oktanetflow"
   - - meta
     - property: "og:description"
-      content: "Complete guide to initialize and configure SSD/SATA storage on Dell PowerEdge R620/R630 servers."
+      content: "Cara mengonfigurasi IP statis bridge dan DNS nameserver pada server Linux berbasis Debian/Ubuntu."
   - - meta
     - property: "og:type"
       content: "article"
   - - meta
     - property: "og:image"
       content: "https://oktanetflow.vercel.app/oktanetflow.png"
-  - - meta
-    - name: "twitter:card"
-      content: "summary_large_image"
-  - - meta
-    - name: "twitter:title"
-      content: "Lab 03: Initialize Storage SSD/SATA - Oktanetflow"
   - - link
     - rel: canonical
-      href: "https://oktanetflow.vercel.app/infra/server/labs/dell-r620-r630/lab-03-initialize-storage-ssd-sata"
+      href: "https://oktanetflow.vercel.app/infra/linux/labs/ubuntu/lab-03-change-network-and-nameserver"
 ---
 
-# Lab 03: Change Network and Nameserver
+# Lab 03: Ubah Jaringan & Nameserver
 
-## 1. Prerequisites
+## 1. Prasyarat
 
-* Root access or a user with sudo privileges.
-* An active network interface (e.g., `ens160`, `eth0`, or `enp0s3`).
+- Akses `root` atau akun pengguna dengan hak `sudo`.
+- Antarmuka jaringan aktif (misalnya `eno1`, `ens160`, `eth0`, atau `enp0s3`).
 
-## 2. Configuration Network and Nameserver
+## 2. Konfigurasi Jaringan dan Nameserver
 
-### 2.1 Identify Network Interfaces
+### 2.1 Identifikasi Nama Antarmuka Jaringan
 
-Check the available interface names:
+Periksa daftar nama antarmuka yang tersedia pada sistem:
 
 ```bash
 ip link show
-# or
+# atau
 ip addr show
 ```
-### 2.2 Configure Network Interfaces
+
+### 2.2 Konfigurasi Antarmuka Jaringan (`/etc/network/interfaces`)
 
 ```bash
-nano /etc/network/interfaces
+sudo nano /etc/network/interfaces
+```
 
+Sesuaikan entri konfigurasi berikut (contoh antarmuka fisik `eno1` dengan *bridge* `vmbr0`):
+
+```text
 auto lo
 iface lo inet loopback
 
-iface eno1 inet manual  # Adjust the interface port based on used interface
+iface eno1 inet manual  # Sesuaikan dengan nama port fisik yang digunakan
 
 auto vmbr0
 iface vmbr0 inet static
         address 172.20.0.210/24
-        gateway 172.20.0.1  # Gateway IP address
+        gateway 172.20.0.1
         bridge-ports eno1
         bridge-stp off
         bridge-fd 0
-
-
 ```
 
-### 2.3 Configure Nameserver
+### 2.3 Konfigurasi Nameserver (`/etc/resolv.conf`)
 
 ```bash
-nano /etc/resolv.conf
+sudo nano /etc/resolv.conf
+```
 
+Tambahkan alamat DNS resolver:
+
+```text
 search local
 nameserver 8.8.8.8
 nameserver 8.8.4.4
 ```
 
-## 3. Verification and Testing
+## 3. Verifikasi dan Pengujian
 
-**Key Command:**
+**Perintah Utama:**
 
-- **Network && Nameserver Verification:** `cat /etc/resolv.conf && cat /etc/network/interfaces`
+- **Verifikasi Jaringan & Nameserver:** `cat /etc/resolv.conf && cat /etc/network/interfaces`
