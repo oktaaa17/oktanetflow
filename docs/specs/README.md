@@ -1,39 +1,30 @@
 # Oktanetflow Sprint Specifications Index
 
-> **Workflow Status:** `SPEC-01`, `SPEC-02`, and `SPEC-03` Completed & Verified.
+> **Workflow Status:** `SPEC-01` – `SPEC-08` Completed & Verified.
 
 This directory contains the living specifications, technical plans, and sprint task breakdowns for Oktanetflow, authored under `/spec-driven-development` and aligned with [`AGENTS.md`](../../AGENTS.md).
 
 ---
 
-## Specifications in This Sprint
+## Specifications Overview
 
 | ID | Spec File | Focus Area | Status |
 |---|---|---|---|
 | **SPEC-01** | [`spec-01-i18n-language-switch.md`](./spec-01-i18n-language-switch.md) | VitePress Language Switch & Full ID/EN Content Standardization | Completed |
 | **SPEC-02** | [`spec-02-vlsm-details-calculator.md`](./spec-02-vlsm-details-calculator.md) | VLSM Details Calculator (Modular Vue + shadcn-vue) & `docs/tools/vlsm.md` | Completed |
 | **SPEC-03** | [`spec-03-tour-guide.md`](./spec-03-tour-guide.md) | Interactive Context-Aware Site & Feature Tour Guide (`id` / `en`) | Completed |
+| **SPEC-04** | [`spec-04-themes-typography-home-fx.md`](./spec-04-themes-typography-home-fx.md) | Multi-Theme Gradient Engine (`classic` Default), Reading Typography & Home Animations | Completed |
+| **SPEC-05** | [`spec-05-study-studio-audio-tts.md`](./spec-05-study-studio-audio-tts.md) | Unified Study Studio Dock — Lo-Fi Study Music Player & Text-to-Voice Article Reader | Completed |
+| **SPEC-06** | [`spec-06-youtube-cards-power-tools.md`](./spec-06-youtube-cards-power-tools.md) | YouTube Guide Embed Cards, Lab Progress Tracker, Multi-Vendor CLI Tool & Quick Quizzes | Completed |
+| **SPEC-07** | [`spec-07-rj45-companion-donations.md`](./spec-07-rj45-companion-donations.md) | Desktop-Only Bottom RJ-45 Companion Pet & Open Donations / QRIS Support Hub | Completed |
+| **SPEC-08** | [`spec-08-peaceful-beginner-space.md`](./spec-08-peaceful-beginner-space.md) | Peaceful Self-Paced Beginner Learning Space (Zen Mode, Glossary, Resume, Study Notes & Break Chime) | Completed |
 
 ---
 
-## Sprint Sequencing Overview
+## Next Phase Sequencing (`SPEC-07` → `SPEC-08`)
 
-1. **Sprint Track A — Foundation & Tooling (`SPEC-02` Core + `SPEC-01` Config)**:
-   - Approve dependency addition (`vitest`, `@vue/test-utils` if component unit tests are desired, or `vitest` alone for pure TS + composable tests).
-   - Implement `SPEC-02` VLSM domain math utilities, composables, bilingual (`id`/`en`) dictionary, UI primitives, and `<VlsmCalc />` component registered in `docs/.vitepress/theme/index.ts`.
-   - Upgrade `docs/tools/vlsm.md` (Indonesian) and create `docs/en/tools/vlsm.md` (English).
-   - Restructure `docs/.vitepress/config.mts` so `locales.root` (`id`) and `locales.en` (`en`) own isolated `themeConfig` (`nav`, `sidebar`, `footer`, `lastUpdated`, UI labels).
-2. **Sprint Track B — Full Dual-Locale Content Standardization (`SPEC-01`)**:
-   - Standardize all 67 root pages (`docs/`) into pure Indonesian prose (preserving standard networking terms like `VLAN`, `Subnet Mask`, `Default Gateway`, `OSPF` with Indonesian explanations).
-   - Create complete 1:1 mirrored English documentation under `docs/en/` (67 pages) with `/en/` links and shared/resolved static assets.
-   - Audit and fix copy-pasted SEO `head` metadata (`og:title`, `og:description`, `og:image`, `canonical`) and broken Markdown syntax (`<Badge ...>` typos, `deep: outline` -> `outline: deep`).
-3. **Sprint Track C — Interactive Site & Feature Tour Guide (`SPEC-03`)**:
-   - Build zero-dependency custom Vue 3 Tour Engine under `docs/.vitepress/theme/features/tour/` (`tourPlanner`, `spotlightGeometry`, `tourStorage`, `useTourGuide`, `useTourI18n`, `TourLauncher`, `TourOverlay`, `TourPopover`).
-   - Add `data-tour` anchors to VLSM components and mount Tour slots inside `DefaultTheme.Layout` (`#nav-bar-content-after`, `#nav-screen-content-after`, `#layout-bottom`).
-   - Verify first-visit auto-launch (`localStorage`), full ID/EN copy, responsive mobile skipping/clamping, and zero SSR/browser errors.
-4. **Sprint Verification Gate**:
-   - All Vitest VLSM, Tour, and i18n parity tests pass (`pnpm test`).
-   - `pnpm docs:build` passes with `ignoreDeadLinks: false` and zero SSR/build errors.
+1. **Phase 1 — Companion & Open Support (`SPEC-07`):** Build the desktop-only (`>= 1024px`) bottom-sticky RJ-45 walking animation + Study Studio toggle, and launch `/about/support` & `/en/about/support` with configurable QRIS frame (`/qris-oktanetflow.png`) and Saweria/Trakteer/Ko-fi/GitHub cards.
+2. **Phase 2 — Peaceful Beginner Experience (`SPEC-08`):** Build Zen Reading Mode, 15m/25m hydration break prompt, Beginner 5-Step Roadmap + Resume Last Lesson banner, `/tools/glossary` + Quick Glossary Studio lookup, and per-page private Study Notes / Comfort Pacing cards.
 
 ---
 
