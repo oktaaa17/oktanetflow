@@ -456,6 +456,23 @@ normalize_disk_size() {
     fi
 }
 
+validate_ipv4() {
+    local ip="$1"
+    [[ "${ip}" =~ ^([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})$ ]] || return 1
+    local o1="${BASH_REMATCH[1]}" o2="${BASH_REMATCH[2]}" o3="${BASH_REMATCH[3]}" o4="${BASH_REMATCH[4]}"
+    (( 10#${o1} <= 255 && 10#${o2} <= 255 && 10#${o3} <= 255 && 10#${o4} <= 255 ))
+}
+
+validate_ipv4_cidr() {
+    local cidr="$1"
+    [[ "${cidr}" == */* ]] || return 1
+    local ip="${cidr%/*}"
+    local mask="${cidr#*/}"
+    [[ "${mask}" =~ ^[0-9]{1,2}$ ]] || return 1
+    (( 10#${mask} >= 0 && 10#${mask} <= 32 )) || return 1
+    validate_ipv4 "${ip}"
+}
+
 # ==============================================================================
 # TUI ENGINE (whiptail / dialog / pure-Bash fallback, /dev/tty safe)
 # ==============================================================================
@@ -956,23 +973,61 @@ step_network_and_cloudinit() {
             NET_BRIDGE="${bchoice}"
         fi
 
-        NET_VLAN=$(tui_inputbox "VLAN Tag (Optional)" \
-            "Enter VLAN tag (1-4094), or leave blank for untagged traffic:" \
-            "") || exit 0
-        NET_VLAN="${NET_VLAN// /}"
+        while true; do
+            NET_VLAN=$(tui_inputbox "VLAN Tag (Optional)" \
+                "Enter VLAN tag (1-4094), or leave blank for untagged traffic:" \
+                "${NET_VLAN}") || exit 0
+            NET_VLAN="${NET_VLAN// /}"
+            if [[ -z "${NET_VLAN}" ]]; then
+                break
+            elif [[ "${NET_VLAN}" =~ ^[0-9]+$ ]] && (( 10#${NET_VLAN} >= 1 && 10#${NET_VLAN} <= 4094 )); then
+                break
+            else
+                tui_msgbox "Invalid VLAN Tag" "VLAN tag must be an integer between 1 and 4094 (or blank)."
+            fi
+        done
 
         if [[ "${PROFILE}" != "desktop-iso" ]]; then
-            IP_CONFIG=$(tui_inputbox "Cloud-Init IPv4 Configuration" \
-                "Enter 'dhcp' or static CIDR (e.g., 10.20.0.51/24):" \
-                "dhcp") || exit 0
-            IP_CONFIG="${IP_CONFIG// /}"
-            [[ -z "${IP_CONFIG}" ]] && IP_CONFIG="dhcp"
+            while true; do
+                IP_CONFIG=$(tui_inputbox "Cloud-Init IPv4 Configuration" \
+                    "Enter 'dhcp' or static IPv4 WITH CIDR subnet mask (e.g., 192.0.2.50/24):" \
+                    "${IP_CONFIG:-dhcp}") || exit 0
+                IP_CONFIG="${IP_CONFIG// /}"
+                [[ -z "${IP_CONFIG}" ]] && IP_CONFIG="dhcp"
+
+                if [[ "${IP_CONFIG,,}" == "dhcp" ]]; then
+                    IP_CONFIG="dhcp"
+                    break
+                elif validate_ipv4_cidr "${IP_CONFIG}"; then
+                    break
+                elif validate_ipv4 "${IP_CONFIG}"; then
+                    if tui_yesno "Missing Subnet Mask (CIDR)" \
+                        "Proxmox Cloud-Init requires a CIDR prefix mask (e.g., /24).\nYou entered '${IP_CONFIG}' without a subnet mask.\n\nUse '${IP_CONFIG}/24' instead? (Select No to enter a custom prefix)"; then
+                        IP_CONFIG="${IP_CONFIG}/24"
+                        break
+                    fi
+                else
+                    tui_msgbox "Invalid IPv4 / CIDR Format" \
+                        "Invalid value: '${IP_CONFIG}'\n\nEnter 'dhcp' or a valid IPv4/CIDR address such as:\n  192.0.2.50/24"
+                fi
+            done
 
             if [[ "${IP_CONFIG,,}" != "dhcp" ]]; then
-                IP_GATEWAY=$(tui_inputbox "IPv4 Default Gateway" \
-                    "Enter default gateway IP for ${IP_CONFIG} (e.g., 10.20.0.1):" \
-                    "") || exit 0
-                IP_GATEWAY="${IP_GATEWAY// /}"
+                while true; do
+                    IP_GATEWAY=$(tui_inputbox "IPv4 Default Gateway" \
+                        "Enter default gateway IPv4 for ${IP_CONFIG} (without /prefix, e.g., 192.0.2.1):" \
+                        "${IP_GATEWAY}") || exit 0
+                    IP_GATEWAY="${IP_GATEWAY// /}"
+                    if [[ -z "${IP_GATEWAY}" ]] || validate_ipv4 "${IP_GATEWAY}"; then
+                        break
+                    elif validate_ipv4_cidr "${IP_GATEWAY}"; then
+                        IP_GATEWAY="${IP_GATEWAY%/*}"
+                        break
+                    else
+                        tui_msgbox "Invalid Gateway IP" \
+                            "Invalid IPv4 gateway: '${IP_GATEWAY}'\nEnter a bare IPv4 address (e.g., 192.0.2.1) or leave blank."
+                    fi
+                done
             fi
 
             DNS_SERVERS=$(tui_inputbox "DNS Nameservers (Optional)" \
@@ -981,6 +1036,27 @@ step_network_and_cloudinit() {
         fi
     fi
     [[ -z "${NET_BRIDGE}" ]] && NET_BRIDGE="${BRIDGES[0]:-vmbr0}"
+
+    # Pre-flight validation for CLI-supplied network arguments (fails fast before download/qm create!)
+    if [[ -n "${NET_VLAN}" ]] && ! ( [[ "${NET_VLAN}" =~ ^[0-9]+$ ]] && (( 10#${NET_VLAN} >= 1 && 10#${NET_VLAN} <= 4094 )) ); then
+        echo -e "${RED}[ERROR] Invalid --vlan '${NET_VLAN}': must be between 1 and 4094.${NC}" >&2
+        exit 2
+    fi
+    if [[ "${PROFILE}" != "desktop-iso" && "${IP_CONFIG,,}" != "dhcp" ]]; then
+        if ! validate_ipv4_cidr "${IP_CONFIG}"; then
+            echo -e "${RED}[ERROR] Invalid --ip '${IP_CONFIG}': Proxmox Cloud-Init requires CIDR notation with subnet mask (e.g., ${IP_CONFIG}/24) or 'dhcp'.${NC}" >&2
+            exit 2
+        fi
+        if [[ -n "${IP_GATEWAY}" ]]; then
+            # Strip accidental /prefix if valid CIDR was passed to --gw
+            if validate_ipv4_cidr "${IP_GATEWAY}"; then
+                IP_GATEWAY="${IP_GATEWAY%/*}"
+            elif ! validate_ipv4 "${IP_GATEWAY}"; then
+                echo -e "${RED}[ERROR] Invalid --gw '${IP_GATEWAY}': must be a valid IPv4 address (e.g., 192.0.2.1).${NC}" >&2
+                exit 2
+            fi
+        fi
+    fi
 
     # Step 7: Cloud-Init Credentials & Post-Creation Action
     if [[ "${PROFILE}" != "desktop-iso" && "${CLI_CI_SET}" -eq 0 && "${AUTO_YES}" -eq 0 ]]; then
