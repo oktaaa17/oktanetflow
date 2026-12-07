@@ -32,7 +32,7 @@ head:
 ## 1. Run the Proxmox Pull Backup Script
 
 ```bash
-bash <(curl -fsSL https://oktanetflow.vercel.app/infra/linux/labs/bash/proxmox-bash/pve-pull-backup.sh)
+bash <(curl -fsSL https://oktanetflow.vercel.app/infra/linux/labs/bash/proxmox-bash/pve-pull-backup.sh | tr -d '\r')
 ```
 
 ::: info Usage Note
