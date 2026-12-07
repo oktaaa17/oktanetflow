@@ -438,6 +438,10 @@ export default defineConfig({
                           text: "Lab 05: Inspektor QPA Proxmox",
                           link: "/infra/linux/labs/bash/proxmox-bash/lab-05-quick-proxmox-qpa-inspector",
                         },
+                        {
+                          text: "Lab 06: Pembuat VM Proxmox TUI",
+                          link: "/infra/linux/labs/bash/proxmox-bash/lab-06-quick-proxmox-vm-creator-tui",
+                        },
                       ],
                     },
                   ],
@@ -1066,6 +1070,10 @@ export default defineConfig({
                         {
                           text: "Lab 05: Quick Proxmox QPA Inspector",
                           link: "/en/infra/linux/labs/bash/proxmox-bash/lab-05-quick-proxmox-qpa-inspector",
+                        },
+                        {
+                          text: "Lab 06: Quick Proxmox VM Creator TUI",
+                          link: "/en/infra/linux/labs/bash/proxmox-bash/lab-06-quick-proxmox-vm-creator-tui",
                         },
                       ],
                     },

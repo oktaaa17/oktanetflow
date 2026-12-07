@@ -13,3 +13,4 @@ Kumpulan skrip *Bash* dan antarmuka TUI interaktif untuk mempercepat manajemen n
 - [Lab 03: Restore Proxmox Cepat (TUI)](/infra/linux/labs/bash/proxmox-bash/lab-03-quick-proxmox-restore)
 - [Lab 04: Proxmox Backup TUI](/infra/linux/labs/bash/proxmox-bash/lab-04-quick-proxmox-backup-tui)
 - [Lab 05: Inspektor QPA Proxmox](/infra/linux/labs/bash/proxmox-bash/lab-05-quick-proxmox-qpa-inspector)
+- [Lab 06: Pembuat VM Proxmox TUI](/infra/linux/labs/bash/proxmox-bash/lab-06-quick-proxmox-vm-creator-tui)
