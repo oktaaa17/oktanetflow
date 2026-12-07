@@ -34,6 +34,10 @@ readonly TUI_BACKTITLE="Oktanetflow Proxmox VE Production VM Creator TUI v${SCRI
 
 # Persistent Image Cache Directory (avoids redundant 500-700MB downloads)
 IMAGE_CACHE_DIR="${IMAGE_CACHE_DIR:-/var/lib/vz/template/cache}"
+CLI_CACHE_DIR_SET=0
+CLEANUP_DOWNLOADED_IMAGE=0
+DOWNLOADED_IN_THIS_RUN=0
+REMOTE_IMAGE_BYTES=0
 
 # Default VM Configuration (Approved Spec Defaults)
 PROFILE="server"                  # server | desktop-cloudinit | desktop-iso
@@ -180,7 +184,7 @@ declare -A OS_CATALOG_LABEL=(
 )
 
 declare -A OS_CATALOG_URL=(
-    ["ubuntu-2604"]="https://cloud-images.ubuntu.com/releases/26.04/release/ubuntu-26.04-server-cloudimg-amd64.img"
+    ["ubuntu-2604"]="https://cloud-images.ubuntu.com/resolute/current/resolute-server-cloudimg-amd64.img"
     ["ubuntu-2404"]="https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img"
     ["ubuntu-2204"]="https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img"
     ["debian-13"]="https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-amd64.qcow2"
@@ -194,7 +198,7 @@ declare -A OS_CATALOG_URL=(
 )
 
 declare -A OS_CATALOG_FILE=(
-    ["ubuntu-2604"]="ubuntu-26.04-server-cloudimg-amd64.img"
+    ["ubuntu-2604"]="resolute-server-cloudimg-amd64.img"
     ["ubuntu-2404"]="noble-server-cloudimg-amd64.img"
     ["ubuntu-2204"]="jammy-server-cloudimg-amd64.img"
     ["debian-13"]="debian-13-genericcloud-amd64.qcow2"
@@ -253,6 +257,8 @@ Network & Cloud-Init:
       --ssh-key <PATH>       Path to SSH public key file
 
 Execution & Performance:
+      --cache-dir <PATH>     Override cloud image cache dir (default: /var/lib/vz/template/cache)
+      --no-cache             Delete downloaded cloud image after disk import (saves root space)
       --template             Convert VM to reusable Proxmox Cloud-Init template
       --start                Start VM immediately after creation
       --offline-cache        Use existing local cached image without remote ETag check
@@ -349,6 +355,11 @@ parse_args() {
             --ssh-key)
                 [[ $# -lt 2 ]] && { echo "[ERROR] Missing value for $1" >&2; exit 2; }
                 CI_SSH_KEY_FILE="$2"; CLI_CI_SET=1; shift 2 ;;
+            --cache-dir)
+                [[ $# -lt 2 ]] && { echo "[ERROR] Missing value for $1" >&2; exit 2; }
+                IMAGE_CACHE_DIR="${2%/}"; CLI_CACHE_DIR_SET=1; shift 2 ;;
+            --no-cache)
+                CLEANUP_DOWNLOADED_IMAGE=1; shift ;;
             --template)
                 CONVERT_TEMPLATE=1; START_AFTER=0; CLI_ACTION_SET=1; shift ;;
             --start)
@@ -1197,8 +1208,103 @@ generate_vendor_snippet() {
 }
 
 # ==============================================================================
-# CACHED CLOUD IMAGE DOWNLOADER (HTTP Conditional GET -z / Zero Re-Download)
+# CACHED CLOUD IMAGE DOWNLOADER (URL Validation, Disk-Space Pre-Flight & Fallback)
 # ==============================================================================
+get_dir_free_bytes() {
+    local check_dir="$1"
+    while [[ ! -d "${check_dir}" && "${check_dir}" != "/" && -n "${check_dir}" ]]; do
+        check_dir="${check_dir%/*}"
+        [[ -z "${check_dir}" ]] && check_dir="/"
+    done
+    df -PB1 "${check_dir}" 2>/dev/null | awk 'NR==2 && $4 ~ /^[0-9]+$/ { print $4; exit }' || echo "0"
+}
+
+# Validate upstream HTTP 200 status and Content-Length via lightweight HEAD request
+probe_remote_image() {
+    local url="$1"
+    REMOTE_IMAGE_BYTES=0
+    local hdrs http_code clen
+
+    hdrs=$(curl -sSLI --retry 2 --connect-timeout 10 --max-time 20 "${url}" 2>/dev/null || true)
+    if [[ -z "${hdrs}" ]]; then
+        return 1
+    fi
+
+    http_code=$(awk '/^HTTP\// { code = $2 } END { print code }' <<< "${hdrs}")
+    clen=$(awk 'tolower($1) == "content-length:" { gsub(/\r/, "", $2); len = $2 } END { print len }' <<< "${hdrs}")
+
+    if [[ "${http_code}" != "200" ]]; then
+        log_msg "${RED}[ERROR] Upstream image URL returned HTTP ${http_code:-ERR}: ${url}${NC}"
+        return 2
+    fi
+
+    [[ "${clen}" =~ ^[0-9]+$ ]] && REMOTE_IMAGE_BYTES="${clen}"
+    return 0
+}
+
+# Ensure cache directory is writable and has enough free space (prevents curl exit 23 ENOSPC)
+select_writable_cache_dir() {
+    local required_bytes="$1"
+    local margin_bytes=134217728 # 128 MiB safety headroom
+    local needed=$(( required_bytes + margin_bytes ))
+
+    local avail_primary
+    avail_primary=$(get_dir_free_bytes "${IMAGE_CACHE_DIR}")
+    if (( avail_primary >= needed )) && mkdir -p "${IMAGE_CACHE_DIR}" 2>/dev/null && [[ -w "${IMAGE_CACHE_DIR}" ]]; then
+        return 0
+    fi
+
+    local req_fmt avail_fmt
+    req_fmt=$(format_bytes "${needed}")
+    avail_fmt=$(format_bytes "${avail_primary}")
+
+    # If user explicitly passed --cache-dir and it's full, abort with exact diagnostics
+    if (( CLI_CACHE_DIR_SET == 1 )); then
+        log_msg "${RED}[ERROR] Insufficient disk space in --cache-dir '${IMAGE_CACHE_DIR}'!${NC}"
+        log_msg "  Required : ${req_fmt} (Image: $(format_bytes "${required_bytes}") + 128 MiB headroom)"
+        log_msg "  Available: ${avail_fmt}"
+        return 1
+    fi
+
+    log_msg "${YELLOW}[WARN] Low disk space in default cache '${IMAGE_CACHE_DIR}' (Available: ${avail_fmt}, Needed: ${req_fmt}). Searching alternate Proxmox storage/tmp paths...${NC}"
+
+    # Build candidate fallback paths: active Proxmox dir/nfs/cifs storages, /var/tmp, /tmp
+    local -a candidates=()
+    local sid spath
+    for sid in "${!STORAGE_PATH[@]}"; do
+        spath="${STORAGE_PATH["${sid}"]}"
+        [[ -n "${spath}" && -d "${spath}" ]] && candidates+=("${spath}/template/cache")
+    done
+    candidates+=("/var/tmp/pve-cloud-cache" "/tmp/pve-cloud-cache")
+
+    local best_dir="" best_avail=0 cand c_avail
+    for cand in "${candidates[@]}"; do
+        [[ "${cand}" == "${IMAGE_CACHE_DIR}" ]] && continue
+        c_avail=$(get_dir_free_bytes "${cand}")
+        if (( c_avail >= needed && c_avail > best_avail )); then
+            if mkdir -p "${cand}" 2>/dev/null && [[ -w "${cand}" ]]; then
+                best_dir="${cand}"
+                best_avail="${c_avail}"
+            fi
+        fi
+    done
+
+    if [[ -n "${best_dir}" ]]; then
+        IMAGE_CACHE_DIR="${best_dir}"
+        if [[ "${best_dir}" == /tmp/* ]]; then
+            CLEANUP_DOWNLOADED_IMAGE=1
+        fi
+        log_msg "${GREEN}[CACHE FALLBACK]${NC} Switched image cache to '${IMAGE_CACHE_DIR}' ($(format_bytes "${best_avail}") free$( (( CLEANUP_DOWNLOADED_IMAGE == 1 )) && echo '; auto-cleanup after import' ))."
+        return 0
+    fi
+
+    log_msg "${RED}[ERROR] No writable directory on this node has enough free space to download the cloud image!${NC}"
+    log_msg "  Image Size : $(format_bytes "${required_bytes}") | Required (with headroom): ${req_fmt}"
+    log_msg "  Default Dir: ${IMAGE_CACHE_DIR} (Available: ${avail_fmt})"
+    log_msg "  Fix Hint   : Free up space on '/' (check 'df -h /var/lib/vz') or pass '--cache-dir /path/with/space --no-cache'."
+    return 1
+}
+
 prepare_cloud_image() {
     local t0="${SECONDS}"
 
@@ -1234,8 +1340,6 @@ prepare_cloud_image() {
         return 0
     fi
 
-    mkdir -p "${IMAGE_CACHE_DIR}"
-
     if [[ -f "${RESOLVED_IMAGE_PATH}" && "${SKIP_CACHE_REFRESH}" -eq 1 ]]; then
         IMAGE_CACHE_STATUS="OFFLINE_CACHE_HIT"
         log_msg "[$(date '+%H:%M:%S')] ${GREEN}[CACHE HIT]${NC} Using local cached image: ${RESOLVED_IMAGE_PATH}"
@@ -1257,16 +1361,47 @@ prepare_cloud_image() {
             log_msg "[$(date '+%H:%M:%S')] ${YELLOW}[WARN] Upstream check failed; continuing with existing cached image.${NC}"
         fi
     else
-        local tmp_dl="${RESOLVED_IMAGE_PATH}.part.$$"
-        log_msg "[$(date '+%H:%M:%S')] ${CYAN}[DOWNLOAD]${NC} Fetching official cloud image: ${OS_IMAGE_URL}"
-        if ! curl -fSL --retry 3 --connect-timeout 15 --progress-bar -o "${tmp_dl}" "${OS_IMAGE_URL}"; then
-            rm -f "${tmp_dl}"
-            log_msg "${RED}[ERROR] Failed to download cloud image from ${OS_IMAGE_URL}${NC}"
+        # Pre-flight URL validation & Content-Length probe before allocating disk space
+        log_msg "[$(date '+%H:%M:%S')] ${CYAN}[PRE-FLIGHT]${NC} Validating image URL & checking free space..."
+        local probe_rc=0
+        probe_remote_image "${OS_IMAGE_URL}" || probe_rc=$?
+        if (( probe_rc == 2 )); then
             return 1
         fi
-        mv -f "${tmp_dl}" "${RESOLVED_IMAGE_PATH}"
-        IMAGE_CACHE_STATUS="DOWNLOADED"
-        log_msg "[$(date '+%H:%M:%S')] ${GREEN}[CACHED]${NC} Saved to ${RESOLVED_IMAGE_PATH}"
+        local est_bytes="${REMOTE_IMAGE_BYTES}"
+        (( est_bytes <= 0 )) && est_bytes=1073741824 # 1 GiB conservative fallback if no Content-Length
+
+        if ! select_writable_cache_dir "${est_bytes}"; then
+            return 1
+        fi
+
+        # Recompute path in case select_writable_cache_dir switched to a fallback directory
+        RESOLVED_IMAGE_PATH="${IMAGE_CACHE_DIR}/${fname}"
+        if [[ -f "${RESOLVED_IMAGE_PATH}" ]]; then
+            IMAGE_CACHE_STATUS="CACHE_HIT (Fallback Dir)"
+            log_msg "[$(date '+%H:%M:%S')] ${GREEN}[CACHE HIT]${NC} Found existing cached image at ${RESOLVED_IMAGE_PATH}"
+        else
+            local tmp_dl="${RESOLVED_IMAGE_PATH}.part.$$"
+            log_msg "[$(date '+%H:%M:%S')] ${CYAN}[DOWNLOAD]${NC} Fetching official cloud image ($(format_bytes "${est_bytes}")): ${OS_IMAGE_URL}"
+            log_msg "  Cache Target : ${RESOLVED_IMAGE_PATH}"
+            local curl_rc=0
+            curl -fSL --retry 3 --connect-timeout 15 --progress-bar -o "${tmp_dl}" "${OS_IMAGE_URL}" || curl_rc=$?
+            if (( curl_rc != 0 )); then
+                rm -f "${tmp_dl}"
+                if (( curl_rc == 23 )); then
+                    log_msg "${RED}[ERROR] curl exit 23 (Write Error — Disk Full / Quota / Read-Only FS) writing to '${IMAGE_CACHE_DIR}'!${NC}"
+                    log_msg "$(df -h "${IMAGE_CACHE_DIR}" 2>/dev/null || true)"
+                    log_msg "${YELLOW}[HINT] Re-run with '--cache-dir <PATH_WITH_SPACE> --no-cache' or free space on '${IMAGE_CACHE_DIR}'.${NC}"
+                else
+                    log_msg "${RED}[ERROR] Failed to download cloud image (curl exit ${curl_rc}): ${OS_IMAGE_URL}${NC}"
+                fi
+                return 1
+            fi
+            mv -f "${tmp_dl}" "${RESOLVED_IMAGE_PATH}"
+            DOWNLOADED_IN_THIS_RUN=1
+            IMAGE_CACHE_STATUS="DOWNLOADED"
+            log_msg "[$(date '+%H:%M:%S')] ${GREEN}[CACHED]${NC} Saved to ${RESOLVED_IMAGE_PATH}"
+        fi
     fi
 
     # Optional integrity check with qemu-img if present
@@ -1595,8 +1730,16 @@ main() {
     fi
 
     if ! provision_vm; then
+        if (( CLEANUP_DOWNLOADED_IMAGE == 1 && DOWNLOADED_IN_THIS_RUN == 1 )) && [[ -n "${RESOLVED_IMAGE_PATH:-}" ]]; then
+            rm -f "${RESOLVED_IMAGE_PATH}" 2>/dev/null || true
+        fi
         print_footer "VM provisioning failed (rollback executed if applicable)."
         exit 1
+    fi
+
+    if (( CLEANUP_DOWNLOADED_IMAGE == 1 && DOWNLOADED_IN_THIS_RUN == 1 )) && [[ -n "${RESOLVED_IMAGE_PATH:-}" ]]; then
+        rm -f "${RESOLVED_IMAGE_PATH}" 2>/dev/null || true
+        log_msg "${DIM}[CLEANUP] Removed temporary downloaded image (${RESOLVED_IMAGE_PATH}) to preserve host disk space.${NC}"
     fi
 
     local total_elapsed=$(( SECONDS - total_start ))
