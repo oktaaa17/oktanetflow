@@ -3,7 +3,9 @@ import { computed } from "vue";
 import { useData } from "vitepress";
 import { Check, Cable, EyeOff, Palette, RotateCcw, Type } from "lucide-vue-next";
 import { Button } from "@/.vitepress/theme/components/ui/button";
+import CompanionSprite from "../../companion/components/CompanionSprite.vue";
 import { useCompanion } from "../../companion/composables/useCompanion";
+import { COMPANION_PETS } from "../../companion/data/companionPets";
 import { useAppearancePrefs } from "../composables/useAppearancePrefs";
 import {
   FONT_PRESETS,
@@ -29,6 +31,7 @@ const {
   prefs: companionPrefs,
   toggleEnabled: toggleCompanion,
   setShowBubbles,
+  setPet,
 } = useCompanion();
 </script>
 
@@ -206,7 +209,7 @@ const {
           <span class="flex min-w-0 items-center gap-2">
             <Cable class="size-3.5 shrink-0 text-primary" />
             <span class="truncate text-xs font-medium text-foreground">
-              {{ isEn ? "RJ-45 Desktop Buddy" : "Teman RJ-45 (Desktop)" }}
+              {{ isEn ? "Network Desktop Buddy" : "Teman Jaringan (Desktop)" }}
             </span>
           </span>
           <span class="border-l border-border/70 pl-2.5">
@@ -223,18 +226,48 @@ const {
           </span>
         </button>
 
-        <label
+        <div
           v-if="companionPrefs.enabled"
-          class="hidden min-[960px]:flex cursor-pointer items-center gap-2 px-1 pt-0.5 text-[11px] text-muted-foreground"
+          class="hidden min-[960px]:block space-y-2 pt-0.5"
         >
-          <input
-            type="checkbox"
-            :checked="companionPrefs.showBubbles"
-            class="size-3.5 rounded border-border accent-primary"
-            @change="setShowBubbles(!companionPrefs.showBubbles)"
-          />
-          <span>{{ isEn ? "Show RJ-45 study quotes" : "Tampilkan pesan sapaan RJ-45" }}</span>
-        </label>
+          <div
+            role="group"
+            :aria-label="isEn ? 'Choose network pet' : 'Pilih pet jaringan'"
+            class="grid grid-cols-2 gap-1.5"
+          >
+            <button
+              v-for="pet in COMPANION_PETS"
+              :key="pet.id"
+              type="button"
+              data-slot="okt-choice"
+              :data-testid="`companion-pet-${pet.id}`"
+              :data-active="companionPrefs.pet === pet.id"
+              :aria-pressed="companionPrefs.pet === pet.id"
+              class="flex min-w-0 items-center gap-2 rounded-lg text-left transition-colors"
+              @click="setPet(pet.id)"
+            >
+              <CompanionSprite :pet="pet.id" mood="resting" preview />
+              <span class="min-w-0 flex-1">
+                <span class="block truncate text-[11px] font-medium text-foreground">
+                  {{ isEn ? pet.name.en : pet.name.id }}
+                </span>
+                <span class="block truncate text-[10px] text-muted-foreground">
+                  {{ isEn ? pet.role.en : pet.role.id }}
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <label class="flex cursor-pointer items-center gap-2 px-1 text-[11px] text-muted-foreground">
+            <input
+              type="checkbox"
+              :checked="companionPrefs.showBubbles"
+              class="size-3.5 rounded border-border accent-primary"
+              @change="setShowBubbles(!companionPrefs.showBubbles)"
+            />
+            <span>{{ isEn ? "Show buddy study quotes" : "Tampilkan pesan sapaan pet" }}</span>
+          </label>
+        </div>
       </div>
     </div>
   </div>
