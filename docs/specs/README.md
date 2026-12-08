@@ -1,6 +1,6 @@
 # Oktanetflow Sprint Specifications Index
 
-> **Workflow Status:** `SPEC-01` – `SPEC-10` Completed & Verified.
+> **Workflow Status:** `SPEC-01` – `SPEC-11` Completed & Verified.
 
 This directory contains the living specifications, technical plans, and sprint task breakdowns for Oktanetflow, authored under `/spec-driven-development` and aligned with [`AGENTS.md`](../../AGENTS.md).
 
@@ -20,6 +20,7 @@ This directory contains the living specifications, technical plans, and sprint t
 | **SPEC-08** | [`spec-08-peaceful-beginner-space.md`](./spec-08-peaceful-beginner-space.md) | Peaceful Self-Paced Beginner Learning Space (Zen Mode, Glossary, Resume, Study Notes & Break Chime) | Completed |
 | **SPEC-09** | [`spec-09-proxmox-vm-creator-tui.md`](./spec-09-proxmox-vm-creator-tui.md) | Proxmox VM Creator TUI Bilingual Lab (`lab-06`) & `config.mts` Sidebar Registration | Completed |
 | **SPEC-10** | [`spec-10-v2-multi-subdomain-migration.md`](./spec-10-v2-multi-subdomain-migration.md) | Oktaflow v2.0.0 Multi-Subdomain Ecosystem Migration (`oktaflow.web.id`) & Dynamic Binding | Completed |
+| **SPEC-11** | [`spec-11-active-grind-and-field-isolation.md`](./spec-11-active-grind-and-field-isolation.md) | Active Grind Content (`net` Junos, `sys`, `host`, `fit`) & Field Isolation Polish | Completed |
 
 ---
 
