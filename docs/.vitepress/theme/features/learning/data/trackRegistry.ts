@@ -1,3 +1,9 @@
+import {
+  getCurrentSubdomain,
+  resolveFieldContent,
+} from "@/.vitepress/shared/contentResolver";
+import type { SubdomainKey } from "@/.vitepress/shared/subdomains";
+
 export type LearningTrackId =
   | "cisco"
   | "mikrotik"
@@ -14,7 +20,7 @@ export interface TrackDefinition {
   labs: string[];
 }
 
-export const LEARNING_TRACKS: Record<LearningTrackId, TrackDefinition> = {
+const NET_LEARNING_TRACKS: Record<LearningTrackId, TrackDefinition> = {
   cisco: {
     id: "cisco",
     title: { id: "Cisco Mastery", en: "Cisco Mastery" },
@@ -95,6 +101,21 @@ export const LEARNING_TRACKS: Record<LearningTrackId, TrackDefinition> = {
   },
 };
 
+export const LEARNING_TRACKS_BY_FIELD: Partial<
+  Record<SubdomainKey, Record<LearningTrackId, TrackDefinition>>
+> & { net: Record<LearningTrackId, TrackDefinition> } = {
+  net: NET_LEARNING_TRACKS,
+};
+
+export function getLearningTracks(
+  site: SubdomainKey = getCurrentSubdomain()
+): Record<LearningTrackId, TrackDefinition> {
+  return resolveFieldContent(LEARNING_TRACKS_BY_FIELD, site);
+}
+
+export const LEARNING_TRACKS: Record<LearningTrackId, TrackDefinition> =
+  getLearningTracks();
+
 export function findAllLabRoutes(): string[] {
-  return Object.values(LEARNING_TRACKS).flatMap((t) => t.labs);
+  return Object.values(getLearningTracks()).flatMap((t) => t.labs);
 }

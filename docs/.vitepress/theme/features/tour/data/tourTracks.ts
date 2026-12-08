@@ -1,8 +1,14 @@
+import {
+  getCurrentSubdomain,
+  resolveFieldContent,
+} from "@/.vitepress/shared/contentResolver";
+import type { SubdomainKey } from "@/.vitepress/shared/subdomains";
 import type { TourStepDef } from "../types";
 
-export const TOUR_STEPS: TourStepDef[] = [
-  // ─── TRACK A: GLOBAL SITE TOUR ───────────────────────────────────────────────
-  {
+const FIELD_WELCOME_STEP: Partial<Record<SubdomainKey, TourStepDef>> & {
+  net: TourStepDef;
+} = {
+  net: {
     id: "site-welcome",
     track: "site",
     copy: {
@@ -20,6 +26,147 @@ export const TOUR_STEPS: TourStepDef[] = [
       },
     },
   },
+  root: {
+    id: "site-welcome",
+    track: "site",
+    copy: {
+      id: {
+        badge: "Portal v2",
+        title: "Selamat Datang di Portal Oktaflow",
+        description:
+          "Portal utama ekosistem Oktaflow v2.0.0 — berpindah antar subdomain bidang (net, sys, host, data, edit, fit) dengan satu antarmuka belajar terpadu.",
+      },
+      en: {
+        badge: "Portal v2",
+        title: "Welcome to Oktaflow Portal",
+        description:
+          "Main hub for Oktaflow Ecosystem v2.0.0 — switch seamlessly across field subdomains (net, sys, host, data, edit, fit) inside one unified workspace.",
+      },
+    },
+  },
+  sys: {
+    id: "site-welcome",
+    track: "site",
+    copy: {
+      id: {
+        badge: "Tur Sysadmin",
+        title: "Selamat Datang di Oktaflow Sys",
+        description:
+          "Jelajahi catatan Linux (RHEL/Ubuntu/Debian), playbook Ansible, Bash scripting, dan komparator CLI Sysadmin lengkap dengan Study Studio.",
+      },
+      en: {
+        badge: "Sysadmin Tour",
+        title: "Welcome to Oktaflow Sys",
+        description:
+          "Explore Linux administration (RHEL/Ubuntu/Debian), Ansible playbooks, Bash scripting, and the Sysadmin CLI Comparator with Study Studio.",
+      },
+    },
+  },
+  host: {
+    id: "site-welcome",
+    track: "site",
+    copy: {
+      id: {
+        badge: "Tur Hosting",
+        title: "Selamat Datang di Oktaflow Host",
+        description:
+          "Ruang dokumentasi Proxmox VE, storage ZFS/RAID, manajemen DNS & panel server, serta catatan post-mortem insiden.",
+      },
+      en: {
+        badge: "Hosting Tour",
+        title: "Welcome to Oktaflow Host",
+        description:
+          "Dedicated workspace for Proxmox VE, ZFS/RAID storage, DNS & server operations, and incident post-mortems.",
+      },
+    },
+  },
+  data: {
+    id: "site-welcome",
+    track: "site",
+    copy: {
+      id: {
+        badge: "Tur Data",
+        title: "Selamat Datang di Oktaflow Data",
+        description:
+          "Wadah arsip jalur Data Engineering (ETL/ELT, SQL, Polars, dbt) yang berbagi antarmuka belajar dan kamus terpadu.",
+      },
+      en: {
+        badge: "Data Tour",
+        title: "Welcome to Oktaflow Data",
+        description:
+          "Archive workspace for Data Engineering (ETL/ELT, SQL, Polars, dbt) sharing the unified learning studio and glossary.",
+      },
+    },
+  },
+  edit: {
+    id: "site-welcome",
+    track: "site",
+    copy: {
+      id: {
+        badge: "Motion Lab",
+        title: "Selamat Datang di Oktaflow Edit",
+        description:
+          "Sandbox kreatif untuk catatan keyframe, pacing visual, color grading, dan eksperimen animasi diagram teknis.",
+      },
+      en: {
+        badge: "Motion Lab",
+        title: "Welcome to Oktaflow Edit",
+        description:
+          "Creative sandbox for keyframe notes, visual pacing, color grading, and technical diagram animation experiments.",
+      },
+    },
+  },
+  fit: {
+    id: "site-welcome",
+    track: "site",
+    copy: {
+      id: {
+        badge: "Tur Fitness",
+        title: "Selamat Datang di Oktaflow Fit",
+        description:
+          "Log latihan hypertrophy, jadwal split mingguan, progressive overload, dan ringkasan meal prep dengan Study Studio terpadu.",
+      },
+      en: {
+        badge: "Fitness Tour",
+        title: "Welcome to Oktaflow Fit",
+        description:
+          "Hypertrophy training logs, weekly splits, progressive overload tracking, and meal prep notes in one calm workspace.",
+      },
+    },
+  },
+};
+
+export function getTourSteps(
+  site: SubdomainKey = getCurrentSubdomain()
+): TourStepDef[] {
+  const welcomeStep = resolveFieldContent(FIELD_WELCOME_STEP, site);
+  return [
+    welcomeStep,
+    {
+      id: "site-subdomain-switcher",
+      track: "site",
+      selectors: ["[data-tour='subdomain-switcher']"],
+      fixedHeader: true,
+      copy: {
+        id: {
+          badge: "Pindah Bidang",
+          title: "Pengalih Subdomain Ekosistem (v2)",
+          description:
+            "Ganti bidang pembelajaran kapan saja (net, sys, host, data, edit, fit, atau portal utama) langsung dari dropdown ini tanpa mengubah tata letak UI.",
+        },
+        en: {
+          badge: "Switch Field",
+          title: "Ecosystem Subdomain Switcher (v2)",
+          description:
+            "Jump between learning hubs anytime (net, sys, host, data, edit, fit, or main portal) straight from this dropdown while keeping the same UI.",
+        },
+      },
+    },
+    ...SHARED_TOUR_STEPS_TAIL,
+  ];
+}
+
+const SHARED_TOUR_STEPS_TAIL: TourStepDef[] = [
   {
     id: "site-search",
     track: "site",
@@ -500,3 +647,5 @@ export const TOUR_STEPS: TourStepDef[] = [
     },
   },
 ];
+
+export const TOUR_STEPS: TourStepDef[] = getTourSteps();

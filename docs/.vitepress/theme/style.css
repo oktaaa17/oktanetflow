@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@source "./**/*.vue";
+@source "./**/*.ts";
+@source "../../**/*.md";
+@source "../../../sites/**/*.md";
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -530,5 +535,18 @@ html.dark[data-theme-preset='nordic-paper'] {
     max-width: 54rem;
     margin-left: auto;
     margin-right: auto;
+  }
+}
+
+/* ─── Multi-Subdomain Navbar Spacing Guard (SPEC-10) ───────────────────────── */
+.VPNavBar:not(.has-sidebar) .container {
+  gap: 0.75rem;
+}
+
+@media (min-width: 960px) and (max-width: 1480px) {
+  .VPNavBar .VPNavBarMenu .VPNavBarMenuLink,
+  .VPNavBar .VPNavBarMenu .VPNavBarMenuGroup .button {
+    padding-left: 9px;
+    padding-right: 9px;
   }
 }

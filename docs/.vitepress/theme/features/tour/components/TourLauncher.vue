@@ -99,7 +99,7 @@ onBeforeUnmount(() => {
       @click="menuOpen = !menuOpen"
     >
       <Compass class="size-3.5 text-primary" />
-      <span class="hidden lg:inline">{{ ui.launcherButton }}</span>
+      <span class="hidden xl:inline">{{ ui.launcherButton }}</span>
     </Button>
 
     <div

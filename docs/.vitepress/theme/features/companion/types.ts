@@ -1,4 +1,28 @@
-export type CompanionPetId = "rj45" | "router" | "packet" | "switch";
+export type NetPetId = "rj45" | "router" | "packet" | "switch";
+export type FieldPetId =
+  | "compass"
+  | "terminal"
+  | "tux"
+  | "ansible"
+  | "daemon"
+  | "rack"
+  | "hypervisor"
+  | "disk"
+  | "shield"
+  | "pipeline"
+  | "cube"
+  | "sql"
+  | "spark"
+  | "keyframe"
+  | "timeline"
+  | "lens"
+  | "palette"
+  | "dumbbell"
+  | "kettlebell"
+  | "timer"
+  | "shaker";
+
+export type CompanionPetId = NetPetId | FieldPetId;
 
 export interface CompanionPrefs {
   enabled: boolean;

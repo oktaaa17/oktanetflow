@@ -1,6 +1,11 @@
+import {
+  getCurrentSubdomain,
+  resolveFieldContent,
+} from "@/.vitepress/shared/contentResolver";
+import type { SubdomainKey } from "@/.vitepress/shared/subdomains";
 import type { VideoEntry, VideoTrackKey } from "../types";
 
-export const VIDEO_CATALOG: Record<VideoTrackKey, VideoEntry[]> = {
+const NET_VIDEO_CATALOG: Record<VideoTrackKey, VideoEntry[]> = {
   "guide-intro": [
     {
       id: "guide-network-basics",
@@ -236,3 +241,133 @@ export const VIDEO_CATALOG: Record<VideoTrackKey, VideoEntry[]> = {
     },
   ],
 };
+
+export const VIDEO_CATALOG_BY_FIELD: Partial<
+  Record<SubdomainKey, Partial<Record<VideoTrackKey, VideoEntry[]>>>
+> & { net: Record<VideoTrackKey, VideoEntry[]> } = {
+  net: NET_VIDEO_CATALOG,
+  root: {
+    "guide-intro": [
+      {
+        id: "root-hub-overview",
+        externalUrl: "https://www.youtube.com/results?search_query=homelab+proxmox+networking+ansible+overview",
+        level: { id: "Portal", en: "Portal" },
+        durationLabel: "Hubs",
+        title: {
+          id: "Ekosistem Oktaflow: Networking, Sysadmin & Hosting",
+          en: "Oktaflow Ecosystem: Networking, Sysadmin & Hosting",
+        },
+        summary: {
+          id: "Jelajahi setiap bidang dokumentasi terpisah dengan antarmuka belajar terpadu.",
+          en: "Explore each dedicated technical hub sharing one unified learning workspace.",
+        },
+      },
+    ],
+  },
+  sys: {
+    "guide-intro": [
+      {
+        id: "sys-linux-ansible",
+        externalUrl: "https://www.youtube.com/results?search_query=linux+systemd+ansible+automation+tutorial",
+        level: { id: "Sysadmin", en: "Sysadmin" },
+        durationLabel: "Playlist",
+        title: {
+          id: "Administrasi Linux, Systemd & Ansible Playbooks",
+          en: "Linux Administration, Systemd & Ansible Playbooks",
+        },
+        summary: {
+          id: "Referensi konsep manajemen proses Linux, SSH hardening, dan otomasi YAML idempoten.",
+          en: "Core concepts for Linux service management, SSH hardening, and idempotent YAML automation.",
+        },
+      },
+    ],
+  },
+  host: {
+    "guide-intro": [
+      {
+        id: "host-proxmox-zfs",
+        externalUrl: "https://www.youtube.com/results?search_query=proxmox+ve+zfs+raid+dns+hosting+tutorial",
+        level: { id: "Server Ops", en: "Server Ops" },
+        durationLabel: "Playlist",
+        title: {
+          id: "Proxmox VE, Storage ZFS/RAID & DNS Ops",
+          en: "Proxmox VE, ZFS/RAID Storage & DNS Ops",
+        },
+        summary: {
+          id: "Panduan visual virtualisasi hypervisor, redundancy disk, dan manajemen DNS produksi.",
+          en: "Visual guide to hypervisor virtualization, storage redundancy, and production DNS management.",
+        },
+      },
+    ],
+  },
+  data: {
+    "guide-intro": [
+      {
+        id: "data-etl-dbt",
+        externalUrl: "https://www.youtube.com/results?search_query=data+engineering+etl+star+schema+dbt+polars",
+        level: { id: "Data", en: "Data" },
+        durationLabel: "Backlog",
+        title: {
+          id: "ETL/ELT Pipeline, Star Schema & Polars/dbt",
+          en: "ETL/ELT Pipelines, Star Schema & Polars/dbt",
+        },
+        summary: {
+          id: "Materi referensi jalur data engineering selama fase parked.",
+          en: "Reference playlist for the data engineering track while parked.",
+        },
+      },
+    ],
+  },
+  edit: {
+    "guide-intro": [
+      {
+        id: "edit-motion-curves",
+        externalUrl: "https://www.youtube.com/results?search_query=motion+graphics+keyframe+easing+pacing+tutorial",
+        level: { id: "Motion Lab", en: "Motion Lab" },
+        durationLabel: "Sandbox",
+        title: {
+          id: "Keyframe Easing, Pacing & Animasi Diagram Teknis",
+          en: "Keyframe Easing, Pacing & Technical Diagram Animation",
+        },
+        summary: {
+          id: "Eksperimen animasi diagram jaringan dan teknik pacing visual.",
+          en: "Experiments in technical diagram animation and visual pacing.",
+        },
+      },
+    ],
+  },
+  fit: {
+    "guide-intro": [
+      {
+        id: "fit-hypertrophy",
+        externalUrl: "https://www.youtube.com/results?search_query=science+based+hypertrophy+progressive+overload",
+        level: { id: "Hypertrophy", en: "Hypertrophy" },
+        durationLabel: "Panduan",
+        title: {
+          id: "Prinsip Progressive Overload & Teknik Dasar Gym",
+          en: "Progressive Overload Principles & Core Lifting Mechanics",
+        },
+        summary: {
+          id: "Ringkasan konsep mekanisme hipertrofi, volume mingguan, dan pemulihan.",
+          en: "Summary of hypertrophy mechanics, weekly set volume, and recovery.",
+        },
+      },
+    ],
+  },
+};
+
+export function getVideoCatalog(
+  site: SubdomainKey = getCurrentSubdomain()
+): Record<VideoTrackKey, VideoEntry[]> {
+  const override = VIDEO_CATALOG_BY_FIELD[site];
+  if (!override || site === "net") {
+    return NET_VIDEO_CATALOG;
+  }
+  return {
+    ...NET_VIDEO_CATALOG,
+    ...override,
+  };
+}
+
+export const VIDEO_CATALOG: Record<VideoTrackKey, VideoEntry[]> =
+  getVideoCatalog();

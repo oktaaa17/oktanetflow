@@ -657,7 +657,7 @@ export default defineConfig({
         },
 
         footer: {
-          message: "Versi Beta",
+          message: "Oktanetflow v2.0.0 · net.oktaflow.web.id",
           copyright: `Hak Cipta © ${new Date().getFullYear()} Oktanetflow`,
         },
       },
@@ -1290,7 +1290,7 @@ export default defineConfig({
         },
 
         footer: {
-          message: "Beta Version",
+          message: "Oktanetflow v2.0.0 · net.oktaflow.web.id",
           copyright: `Copyright © ${new Date().getFullYear()} Oktanetflow`,
         },
       },
@@ -1301,6 +1301,9 @@ export default defineConfig({
     plugins: [tailwindcss()],
     resolve: {
       alias: { "@": fileURLToPath(new URL("../", import.meta.url)) },
+    },
+    define: {
+      __CURRENT_SUBDOMAIN__: JSON.stringify("net"),
     },
   },
 });

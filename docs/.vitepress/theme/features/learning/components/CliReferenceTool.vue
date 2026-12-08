@@ -7,25 +7,26 @@ import { Button } from "@/.vitepress/theme/components/ui/button";
 import { Card } from "@/.vitepress/theme/components/ui/card";
 import { Input } from "@/.vitepress/theme/components/ui/input";
 import {
-  CLI_MATRIX_TASKS,
-  CLI_VENDORS,
   DEFAULT_CLI_PARAMS,
+  getCliFieldPack,
   renderCliCommand,
-  type CliVendorId,
 } from "../data/cliMatrix";
 
 const { lang } = useData();
 const isEn = computed(() => lang.value.toLowerCase().startsWith("en"));
+const pack = getCliFieldPack();
+const activeVendors = pack.vendors;
+const activeTasks = pack.tasks;
 
 const searchQuery = ref("");
-const activeCategory = ref<"all" | "vlan" | "routing" | "ops">("all");
-const enabledVendors = ref<CliVendorId[]>(["cisco", "mikrotik", "juniper", "ruijie", "linux"]);
+const activeCategory = ref<string>("all");
+const enabledVendors = ref<string[]>(activeVendors.map((v) => v.id));
 const params = reactive({ ...DEFAULT_CLI_PARAMS });
 const copiedKey = ref<string | null>(null);
 
 const filteredTasks = computed(() => {
   const q = searchQuery.value.trim().toLowerCase();
-  return CLI_MATRIX_TASKS.filter((task) => {
+  return activeTasks.filter((task) => {
     if (activeCategory.value !== "all" && task.category !== activeCategory.value) {
       return false;
     }
@@ -37,7 +38,7 @@ const filteredTasks = computed(() => {
   });
 });
 
-function toggleVendor(vendor: CliVendorId) {
+function toggleVendor(vendor: string) {
   if (enabledVendors.value.includes(vendor)) {
     if (enabledVendors.value.length > 1) {
       enabledVendors.value = enabledVendors.value.filter((v) => v !== vendor);
@@ -92,14 +93,14 @@ async function copySnippet(key: string, text: string) {
           </div>
         </div>
 
-        <Button variant="outline" size="sm" type="button" class="gap-1.5" @click="resetParams">
+        <Button v-if="pack.showNetworkParams" variant="outline" size="sm" type="button" class="gap-1.5" @click="resetParams">
           <RotateCcw class="size-3.5" />
           {{ isEn ? "Reset Params" : "Reset Parameter" }}
         </Button>
       </div>
 
-      <!-- Parameters Grid -->
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <!-- Parameters Grid (Network CLI only) -->
+      <div v-if="pack.showNetworkParams" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <label class="space-y-1 text-xs">
           <span class="font-medium text-muted-foreground">VLAN ID</span>
           <Input v-model="params.vlanId" type="text" />
@@ -140,23 +141,15 @@ async function copySnippet(key: string, text: string) {
 
         <div class="flex flex-wrap items-center gap-1 rounded-lg border border-border bg-muted/40 p-1">
           <button
-            v-for="cat in (['all', 'vlan', 'routing', 'ops'] as const)"
-            :key="cat"
+            v-for="cat in pack.categories"
+            :key="cat.id"
             type="button"
             data-slot="okt-tab"
-            :data-active="activeCategory === cat"
+            :data-active="activeCategory === cat.id"
             class="rounded-md text-xs font-medium"
-            @click="activeCategory = cat"
+            @click="activeCategory = cat.id"
           >
-            {{
-              cat === "all"
-                ? (isEn ? "All" : "Semua")
-                : cat === "vlan"
-                  ? "VLAN / L2"
-                  : cat === "routing"
-                    ? "Routing / L3"
-                    : (isEn ? "Verify" : "Verifikasi")
-            }}
+            {{ isEn ? cat.label.en : cat.label.id }}
           </button>
         </div>
       </div>
@@ -164,7 +157,7 @@ async function copySnippet(key: string, text: string) {
       <!-- Vendor Pills -->
       <div class="flex flex-wrap items-center gap-1.5">
         <button
-          v-for="vendor in CLI_VENDORS"
+          v-for="vendor in activeVendors"
           :key="vendor.id"
           type="button"
           data-slot="okt-choice"
@@ -200,7 +193,7 @@ async function copySnippet(key: string, text: string) {
 
         <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div
-            v-for="vendor in CLI_VENDORS.filter((v) => enabledVendors.includes(v.id))"
+            v-for="vendor in activeVendors.filter((v) => enabledVendors.includes(v.id))"
             :key="vendor.id"
             class="flex flex-col rounded-lg border border-border bg-muted/25 p-3"
           >
@@ -211,7 +204,7 @@ async function copySnippet(key: string, text: string) {
                 size="sm"
                 type="button"
                 class="h-6 gap-1 px-2 text-[11px]"
-                @click="copySnippet(`${task.id}-${vendor.id}`, renderCliCommand(task.commands[vendor.id], params))"
+                @click="copySnippet(`${task.id}-${vendor.id}`, renderCliCommand(task.commands[vendor.id] ?? '', params))"
               >
                 <Check v-if="copiedKey === `${task.id}-${vendor.id}`" class="size-3 text-emerald-500" />
                 <Copy v-else class="size-3" />
@@ -225,7 +218,7 @@ async function copySnippet(key: string, text: string) {
               </Button>
             </div>
 
-            <pre class="overflow-x-auto rounded-md border border-border bg-background px-2.5 py-2 font-mono text-[11px] leading-relaxed text-foreground"><code>{{ renderCliCommand(task.commands[vendor.id], params) }}</code></pre>
+            <pre class="overflow-x-auto rounded-md border border-border bg-background px-2.5 py-2 font-mono text-[11px] leading-relaxed text-foreground"><code>{{ renderCliCommand(task.commands[vendor.id] ?? '', params) }}</code></pre>
           </div>
         </div>
       </Card>
