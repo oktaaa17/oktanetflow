@@ -2,11 +2,13 @@
 outline: deep
 ---
 
-# Platform & Storage <Badge type="tip" text="soon" />
+# Platform & Storage <Badge type="tip" text="Active Grind" />
 
 <WipBanner field="host" topic="Platform & Storage" />
 
-Modul dan catatan praktikum untuk **Platform & Storage** sedang disusun secara bertahap mengikuti standar penamaan `lab-NN-{slug}.md` Oktaflow.
+<TrackProgressSummary track="host-platforms" />
 
-- Kembali ke [Pengenalan](/guide/introduction)
-- Lihat istilah kunci di [Kamus Pemula](/tools/glossary)
+## Daftar Modul
+
+- [Lab 01: Proxmox ZFS Mirror Pool](/platforms/lab-01-proxmox-zfs-mirror-pool)
+- [Lab 02: Cloudflare Wildcard DNS & Worker Router](/platforms/lab-02-cloudflare-wildcard-dns-worker)
