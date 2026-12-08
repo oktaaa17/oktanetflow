@@ -1,3 +1,9 @@
+import {
+  getCurrentSubdomain,
+  resolveFieldContent,
+} from "@/.vitepress/shared/contentResolver";
+import type { SubdomainKey } from "@/.vitepress/shared/subdomains";
+
 export type QuizTopicKey =
   | "tcp-udp"
   | "switch-concept"
@@ -5,7 +11,8 @@ export type QuizTopicKey =
   | "stp"
   | "routing"
   | "static-routing"
-  | "dynamic-routing";
+  | "dynamic-routing"
+  | "field-intro";
 
 export interface QuizQuestion {
   prompt: { id: string; en: string };
@@ -19,7 +26,7 @@ export interface QuizBankEntry {
   questions: QuizQuestion[];
 }
 
-export const QUIZ_BANK: Record<QuizTopicKey, QuizBankEntry> = {
+const NET_QUIZ_BANK: Partial<Record<QuizTopicKey, QuizBankEntry>> = {
   "tcp-udp": {
     title: { id: "Cek Pemahaman: TCP vs UDP", en: "Quick Check: TCP vs UDP" },
     questions: [
@@ -379,3 +386,143 @@ export const QUIZ_BANK: Record<QuizTopicKey, QuizBankEntry> = {
     ],
   },
 };
+
+export const QUIZ_BANK_BY_FIELD: Partial<
+  Record<SubdomainKey, Partial<Record<QuizTopicKey, QuizBankEntry>>>
+> & { net: Partial<Record<QuizTopicKey, QuizBankEntry>> } = {
+  net: NET_QUIZ_BANK,
+  sys: {
+    "field-intro": {
+      title: { id: "Cek Pemahaman: Sysadmin & Ansible", en: "Quick Check: Sysadmin & Ansible" },
+      questions: [
+        {
+          prompt: {
+            id: "Perintah manakah yang memeriksa status unit service Linux berbasis systemd?",
+            en: "Which command inspects the live state of a systemd service unit on Linux?",
+          },
+          options: {
+            id: ["systemctl status <service>", "ip route show", "fdisk -l"],
+            en: ["systemctl status <service>", "ip route show", "fdisk -l"],
+          },
+          correctIndex: 0,
+          explanation: {
+            id: "systemctl status menampilkan apakah layanan active/running beserta cuplikan log journalctl terbaru.",
+            en: "systemctl status reports active/running state along with recent journalctl log lines.",
+          },
+        },
+        {
+          prompt: {
+            id: "Apa arti sifat idempotent pada playbook Ansible?",
+            en: "What does idempotency mean in an Ansible playbook?",
+          },
+          options: {
+            id: ["Dijalankan berulang kali menghasilkan state akhir yang sama aman", "Menghapus seluruh server setiap dijalankan", "Hanya berjalan di Windows"],
+            en: ["Running repeatedly reaches the exact same target state safely", "Rebuilds the server from scratch every run", "Runs on Windows only"],
+          },
+          correctIndex: 0,
+          explanation: {
+            id: "Modul Ansible hanya melakukan perubahan jika state aktual berbeda dari state yang diinginkan.",
+            en: "Ansible modules apply changes only when current state drifts from desired state.",
+          },
+        },
+      ],
+    },
+  },
+  host: {
+    "field-intro": {
+      title: { id: "Cek Pemahaman: Hosting & Proxmox VE", en: "Quick Check: Hosting & Proxmox VE" },
+      questions: [
+        {
+          prompt: {
+            id: "Record DNS manakah yang mengarahkan seluruh subdomain baru secara dinamis ke satu target?",
+            en: "Which DNS record dynamically routes any new subdomain without creating records one by one?",
+          },
+          options: {
+            id: ["Wildcard (*)", "MX Priority", "PTR Reverse"],
+            en: ["Wildcard (*)", "MX Priority", "PTR Reverse"],
+          },
+          correctIndex: 0,
+          explanation: {
+            id: "Wildcard record (*) di Cloudflare mencocokkan subdomain mana pun secara otomatis.",
+            en: "A wildcard (*) DNS record in Cloudflare matches any subdomain automatically.",
+          },
+        },
+      ],
+    },
+  },
+  data: {
+    "field-intro": {
+      title: { id: "Cek Pemahaman: Data Engineering", en: "Quick Check: Data Engineering" },
+      questions: [
+        {
+          prompt: {
+            id: "Pada pola ELT modern, di mana proses transformasi data utama dijalankan?",
+            en: "In a modern ELT pattern, where does the main data transformation execute?",
+          },
+          options: {
+            id: ["Di dalam data warehouse/engine target setelah load", "Sebelum data diekstrak dari sumber", "Di dalam kabel Ethernet"],
+            en: ["Inside the target warehouse/engine after loading", "Before extraction from source", "Inside Ethernet cabling"],
+          },
+          correctIndex: 0,
+          explanation: {
+            id: "ELT memuat data mentah terlebih dahulu lalu mentransformasikannya dengan SQL/dbt di engine analitik.",
+            en: "ELT loads raw data first and transforms it inside the analytics warehouse using SQL/dbt.",
+          },
+        },
+      ],
+    },
+  },
+  edit: {
+    "field-intro": {
+      title: { id: "Cek Pemahaman: Motion & Pacing", en: "Quick Check: Motion & Pacing" },
+      questions: [
+        {
+          prompt: {
+            id: "Mengapa kurva ease-in-out sering dipilih dibanding gerakan linear untuk diagram teknis?",
+            en: "Why are ease-in-out curves preferred over linear motion for technical diagrams?",
+          },
+          options: {
+            id: ["Memberi akselerasi & deselerasi alami agar mata mudah mengikuti", "Memperbesar ukuran file video", "Menghapus semua keyframe"],
+            en: ["Provides natural acceleration & deceleration so eyes track smoothly", "Increases video file size", "Removes all keyframes"],
+          },
+          correctIndex: 0,
+          explanation: {
+            id: "Kurva easing meniru gerak fisik sehingga fokus penonton tetap nyaman mengikuti transisi.",
+            en: "Easing mimics physical momentum so viewers track state changes effortlessly.",
+          },
+        },
+      ],
+    },
+  },
+  fit: {
+    "field-intro": {
+      title: { id: "Cek Pemahaman: Hypertrophy & Overload", en: "Quick Check: Hypertrophy & Overload" },
+      questions: [
+        {
+          prompt: {
+            id: "Apa prinsip utama di balik pertumbuhan otot jangka panjang (progressive overload)?",
+            en: "What is the core driver behind long-term hypertrophy (progressive overload)?",
+          },
+          options: {
+            id: ["Meningkatkan beban, repetisi, atau kualitas kontrol secara bertahap", "Mengganti seluruh latihan setiap hari", "Melewatkan istirahat tidur"],
+            en: ["Gradually increasing load, reps, or technique control over time", "Changing every exercise daily", "Skipping sleep recovery"],
+          },
+          correctIndex: 0,
+          explanation: {
+            id: "Peningkatan stimulus mekanis yang konsisten dan terukur memicu adaptasi kekuatan dan massa otot.",
+            en: "Consistent, measurable increases in mechanical tension drive strength and muscle growth.",
+          },
+        },
+      ],
+    },
+  },
+};
+
+export function getQuizBank(
+  site: SubdomainKey = getCurrentSubdomain()
+): Partial<Record<QuizTopicKey, QuizBankEntry>> {
+  return resolveFieldContent(QUIZ_BANK_BY_FIELD, site);
+}
+
+export const QUIZ_BANK: Partial<Record<QuizTopicKey, QuizBankEntry>> =
+  getQuizBank();

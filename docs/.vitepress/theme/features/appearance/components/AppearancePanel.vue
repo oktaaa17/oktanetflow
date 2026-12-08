@@ -232,7 +232,7 @@ const {
         >
           <div
             role="group"
-            :aria-label="isEn ? 'Choose network pet' : 'Pilih pet jaringan'"
+            :aria-label="isEn ? 'Choose companion pet' : 'Pilih teman layar'"
             class="grid grid-cols-2 gap-1.5"
           >
             <button

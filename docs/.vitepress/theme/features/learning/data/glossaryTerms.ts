@@ -1,3 +1,9 @@
+import {
+  getCurrentSubdomain,
+  resolveFieldContent,
+} from "@/.vitepress/shared/contentResolver";
+import type { SubdomainKey } from "@/.vitepress/shared/subdomains";
+
 export type GlossaryLevel = "beginner" | "intermediate";
 
 export interface GlossaryEntry {
@@ -9,7 +15,7 @@ export interface GlossaryEntry {
   relatedPath: string;
 }
 
-export const GLOSSARY_TERMS: GlossaryEntry[] = [
+const NET_GLOSSARY_TERMS: GlossaryEntry[] = [
   {
     id: "ip-address",
     term: "IP Address (IPv4)",
@@ -263,3 +269,226 @@ export const GLOSSARY_TERMS: GlossaryEntry[] = [
     relatedPath: "/tools/sshm",
   },
 ];
+
+export const GLOSSARY_BY_FIELD: Partial<Record<SubdomainKey, GlossaryEntry[]>> & {
+  net: GlossaryEntry[];
+} = {
+  net: NET_GLOSSARY_TERMS,
+  root: [
+    {
+      id: "hub-architecture",
+      term: "Multi-Subdomain Hub",
+      level: "beginner",
+      meaning: {
+        id: "Pembagian ekosistem dokumentasi berdasarkan fokus bidang (net, sys, host, data, edit, fit) dalam satu platform terpadu.",
+        en: "Splitting documentation across dedicated focus subdomains (net, sys, host, data, edit, fit) inside one unified platform.",
+      },
+      analogy: {
+        id: "Seperti ruang kerja bengkel yang memiliki meja terpisah untuk kelistrikan, mesin, dan desain namun memakai satu kotak perkakas.",
+        en: "Like a workshop with separate benches for electronics, mechanics, and design sharing one tool chest.",
+      },
+      relatedPath: "/hub/index",
+    },
+    ...NET_GLOSSARY_TERMS.slice(0, 4),
+  ],
+  sys: [
+    {
+      id: "systemd",
+      term: "systemd & Unit Service",
+      level: "beginner",
+      meaning: {
+        id: "Manajer proses utama Linux modern yang menyalakan, memantau, dan me-restart layanan latar belakang (daemon).",
+        en: "Modern Linux init and service manager responsible for starting, monitoring, and restarting background daemons.",
+      },
+      analogy: {
+        id: "Seperti manajer gedung yang memastikan AC, lift, dan lampu menyala otomatis saat gedung dibuka pagi hari.",
+        en: "Like a building manager making sure HVAC, elevators, and lights start automatically each morning.",
+      },
+      relatedPath: "/guide/introduction",
+    },
+    {
+      id: "idempotency",
+      term: "Idempotency (Ansible)",
+      level: "intermediate",
+      meaning: {
+        id: "Sifat otomasi di mana menjalankan playbook berkali-kali selalu menghasilkan kondisi server akhir yang sama tanpa merusak konfigurasi.",
+        en: "Automation property where running a playbook once or ten times yields the exact same desired server state safely.",
+      },
+      analogy: {
+        id: "Seperti menyetel termostat ke 22°C: menekan tombol setel ulang tidak membuat ruangan jadi lebih dingin dari 22°C.",
+        en: "Like setting a thermostat to 22°C: pressing the target again never cools the room below 22°C.",
+      },
+      relatedPath: "/automation/index",
+    },
+    {
+      id: "chmod",
+      term: "File Permissions (chmod / chown)",
+      level: "beginner",
+      meaning: {
+        id: "Aturan hak baca (r), tulis (w), dan eksekusi (x) bagi pemilik, grup, dan pengguna lain di Linux.",
+        en: "Access rules controlling read (r), write (w), and execute (x) rights for owner, group, and others on Linux.",
+      },
+      analogy: {
+        id: "Seperti kartu akses kantor: tamu hanya bisa membaca papan info, staf bisa mengedit, admin memegang kunci ruang server.",
+        en: "Like office keycards: visitors can read boards, staff can edit files, admins hold server room keys.",
+      },
+      relatedPath: "/guide/introduction",
+    },
+    {
+      id: "ssh-hardening",
+      term: "SSH Key & Hardening",
+      level: "beginner",
+      meaning: {
+        id: "Mengganti login password dengan pasangan kunci kriptografi Ed25519 serta menonaktifkan root login langsung.",
+        en: "Replacing password logins with Ed25519 cryptographic key pairs and disabling direct root SSH login.",
+      },
+      analogy: {
+        id: "Mengganti gembok kode 4 digit dengan kunci fisik unik yang tidak bisa ditebak brute-force.",
+        en: "Replacing a 4-digit padlock with a unique cryptographic physical key immune to guessing.",
+      },
+      relatedPath: "/tools/cli-reference",
+    },
+  ],
+  host: [
+    {
+      id: "hypervisor",
+      term: "Hypervisor (Type-1 / KVM)",
+      level: "beginner",
+      meaning: {
+        id: "Lapisan perangkat lunak (seperti Proxmox VE / KVM) yang membagi satu server fisik menjadi banyak VM dan container terisolasi.",
+        en: "Virtualization layer (like Proxmox VE / KVM) splitting one physical host into isolated VMs and containers.",
+      },
+      analogy: {
+        id: "Seperti menyekat satu gedung apartemen besar menjadi unit-unit mandiri lengkap dengan meteran listrik masing-masing.",
+        en: "Like partitioning one large building into self-contained apartments with dedicated utility meters.",
+      },
+      relatedPath: "/platforms/index",
+    },
+    {
+      id: "zfs-raid",
+      term: "ZFS & Hardware RAID",
+      level: "intermediate",
+      meaning: {
+        id: "Sistem penyimpanan redundant yang menjaga data tetap utuh meski satu atau lebih disk fisik mengalami kerusakan.",
+        en: "Redundant storage layouts protecting server data against physical drive failure and silent bit-rot.",
+      },
+      analogy: {
+        id: "Menyimpan salinan kunci cadangan di dua brankas berbeda agar satu kunci patah tidak menghentikan operasional.",
+        en: "Keeping mirrored copies across separate safes so one broken drive never halts operations.",
+      },
+      relatedPath: "/platforms/index",
+    },
+    {
+      id: "dns-wildcard",
+      term: "Wildcard DNS (*.domain)",
+      level: "beginner",
+      meaning: {
+        id: "Record DNS tunggal (*) yang otomatis mengarahkan seluruh subdomain yang belum didefinisikan secara eksplisit.",
+        en: "A single DNS wildcard record (*) matching any subdomain without creating individual records one by one.",
+      },
+      analogy: {
+        id: "Resepsionis gedung yang menerima seluruh surat bertuliskan nama divisi apa pun lalu meneruskannya ke ruang yang tepat.",
+        en: "A front desk accepting mail addressed to any department name and routing it dynamically.",
+      },
+      relatedPath: "/guide/introduction",
+    },
+  ],
+  data: [
+    {
+      id: "etl-elt",
+      term: "ETL vs ELT",
+      level: "beginner",
+      meaning: {
+        id: "Pola pemindahan data: mengubah bentuk sebelum masuk gudang data (ETL) atau memuat mentah lalu transformasi via SQL/dbt (ELT).",
+        en: "Data movement patterns: transform before loading (ETL) or load raw first and transform inside the warehouse (ELT).",
+      },
+      analogy: {
+        id: "Memotong sayuran sebelum masuk kulkas (ETL) vs menyimpan bahan segar dulu lalu memasak sesuai pesanan (ELT).",
+        en: "Chopping ingredients before refrigeration (ETL) vs storing raw ingredients and cooking on demand (ELT).",
+      },
+      relatedPath: "/guide/introduction",
+    },
+    {
+      id: "star-schema",
+      term: "Star Schema (Fact & Dimension)",
+      level: "intermediate",
+      meaning: {
+        id: "Model tabel analitik yang menempatkan tabel transaksi utama (Fact) di tengah dikelilingi tabel konteks (Dimension).",
+        en: "Analytical table design centering numeric event tables (Facts) surrounded by descriptive lookup tables (Dimensions).",
+      },
+      analogy: {
+        id: "Struk belanja (Fact) di tengah meja yang terhubung ke katalog produk, daftar kasir, dan kalender (Dimension).",
+        en: "A sales receipt at the center linked out to product catalogs, store branches, and calendar tables.",
+      },
+      relatedPath: "/pipelines/index",
+    },
+  ],
+  edit: [
+    {
+      id: "keyframe-easing",
+      term: "Keyframe & Bezier Easing",
+      level: "beginner",
+      meaning: {
+        id: "Titik penanda awal/akhir properti animasi dengan kurva percepatan halus (ease-in/ease-out) agar gerakan terasa alami.",
+        en: "Start/end animation markers shaped by velocity curves (ease-in/ease-out) for natural motion.",
+      },
+      analogy: {
+        id: "Seperti mobil yang melaju perlahan dari lampu merah lalu melambat halus sebelum berhenti, bukan berpindah patah.",
+        en: "Like a car accelerating smoothly from a stoplight and braking gently rather than teleporting linearly.",
+      },
+      relatedPath: "/guide/introduction",
+    },
+    {
+      id: "pacing",
+      term: "Visual Pacing & L-Cut",
+      level: "beginner",
+      meaning: {
+        id: "Pengaturan ritme durasi klip dan transisi audio mendahului visual agar alur penjelasan teknis tetap enak diikuti.",
+        en: "Controlling clip rhythm and overlapping audio transitions so technical explanations flow effortlessly.",
+      },
+      analogy: {
+        id: "Seperti intonasi pembicara yang memberi jeda bernapas tepat setelah poin penting tersampaikan.",
+        en: "Like a speaker's cadence leaving brief breathing room right after landing a key point.",
+      },
+      relatedPath: "/motion-lab/index",
+    },
+  ],
+  fit: [
+    {
+      id: "progressive-overload",
+      term: "Progressive Overload",
+      level: "beginner",
+      meaning: {
+        id: "Prinsip meningkatkan stimulus latihan secara bertahap (beban, repetisi, atau kualitas teknik) agar otot beradaptasi.",
+        en: "Gradually increasing training stimulus (load, reps, or technique control) over time to drive adaptation.",
+      },
+      analogy: {
+        id: "Menambah 1 anak tangga setiap minggu daripada langsung melompat ke lantai tiga dan cedera.",
+        en: "Climbing one extra step per week instead of trying to leap straight to the third floor.",
+      },
+      relatedPath: "/guide/introduction",
+    },
+    {
+      id: "rpe",
+      term: "RPE & RIR (Effort Gauge)",
+      level: "intermediate",
+      meaning: {
+        id: "Skala seberapa berat sebuah set terasa (RPE 1–10) atau sisa repetisi cadangan sebelum gagal teknik (RIR).",
+        en: "Rating of Perceived Exertion (1–10) and Reps in Reserve estimating how close a set is to technical failure.",
+      },
+      analogy: {
+        id: "Indikator bensin di dasbor agar tahu kapan masih bisa menambah 1–2 repetisi aman dan kapan harus berhenti.",
+        en: "A fuel gauge telling you whether 1–2 clean reps remain in the tank before form breaks.",
+      },
+      relatedPath: "/programs/index",
+    },
+  ],
+};
+
+export function getGlossaryTerms(
+  site: SubdomainKey = getCurrentSubdomain()
+): GlossaryEntry[] {
+  return resolveFieldContent(GLOSSARY_BY_FIELD, site);
+}
+
+export const GLOSSARY_TERMS: GlossaryEntry[] = getGlossaryTerms();

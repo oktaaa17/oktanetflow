@@ -1,4 +1,30 @@
+import {
+  getCurrentSubdomain,
+  resolveFieldContent,
+} from "@/.vitepress/shared/contentResolver";
+import type { SubdomainKey } from "@/.vitepress/shared/subdomains";
+
 export type CliVendorId = "cisco" | "mikrotik" | "juniper" | "ruijie" | "linux";
+
+export interface GenericCliVendorMeta {
+  id: string;
+  label: string;
+}
+
+export interface GenericCliTaskEntry {
+  id: string;
+  category: string;
+  title: { id: string; en: string };
+  summary: { id: string; en: string };
+  commands: Record<string, string>;
+}
+
+export interface CliFieldPack {
+  showNetworkParams: boolean;
+  vendors: GenericCliVendorMeta[];
+  categories: { id: string; label: { id: string; en: string } }[];
+  tasks: GenericCliTaskEntry[];
+}
 
 export interface CliVendorMeta {
   id: CliVendorId;
@@ -257,3 +283,137 @@ ip route`,
     },
   },
 ];
+
+export const CLI_FIELD_PACKS: Partial<Record<SubdomainKey, CliFieldPack>> & {
+  net: CliFieldPack;
+} = {
+  net: {
+    showNetworkParams: true,
+    vendors: CLI_VENDORS,
+    categories: [
+      { id: "all", label: { id: "Semua", en: "All" } },
+      { id: "vlan", label: { id: "VLAN / L2", en: "VLAN / L2" } },
+      { id: "routing", label: { id: "Routing / L3", en: "Routing / L3" } },
+      { id: "ops", label: { id: "Verifikasi", en: "Verify" } },
+    ],
+    tasks: CLI_MATRIX_TASKS,
+  },
+  sys: {
+    showNetworkParams: false,
+    vendors: [
+      { id: "debian", label: "Debian / Ubuntu" },
+      { id: "rhel", label: "RHEL / AlmaLinux" },
+      { id: "ansible", label: "Ansible CLI" },
+    ],
+    categories: [
+      { id: "all", label: { id: "Semua", en: "All" } },
+      { id: "service", label: { id: "Systemd", en: "Systemd" } },
+      { id: "ops", label: { id: "Otomasi & Audit", en: "Automation & Audit" } },
+    ],
+    tasks: [
+      {
+        id: "sys-service-check",
+        category: "service",
+        title: {
+          id: "Cek Status Service & Log Terakhir",
+          en: "Check Service Status & Recent Logs",
+        },
+        summary: {
+          id: "Memastikan daemon aktif serta membaca log kesalahan systemd terbaru.",
+          en: "Verify daemon health and inspect recent systemd journal errors.",
+        },
+        commands: {
+          debian: `sudo systemctl status ssh --no-pager\nsudo journalctl -u ssh -n 30 --no-pager`,
+          rhel: `sudo systemctl status sshd --no-pager\nsudo journalctl -u sshd -n 30 --no-pager`,
+          ansible: `ansible all -m ansible.builtin.systemd -a "name=sshd state=started enabled=yes"`,
+        },
+      },
+      {
+        id: "sys-pkg-update",
+        category: "ops",
+        title: {
+          id: "Pembaruan Paket & Dry-Run Playbook",
+          en: "Package Updates & Playbook Dry-Run",
+        },
+        summary: {
+          id: "Memperbarui indeks paket aman dan mengecek perubahan playbook sebelum apply.",
+          en: "Refresh package metadata safely and dry-run Ansible changes before applying.",
+        },
+        commands: {
+          debian: `sudo apt update && sudo apt list --upgradable`,
+          rhel: `sudo dnf check-update`,
+          ansible: `ansible-playbook playbooks/site.yml --check --diff`,
+        },
+      },
+    ],
+  },
+  host: {
+    showNetworkParams: false,
+    vendors: [
+      { id: "proxmox", label: "Proxmox VE" },
+      { id: "storage", label: "ZFS / RAID" },
+      { id: "dns", label: "DNS & Edge" },
+    ],
+    categories: [
+      { id: "all", label: { id: "Semua", en: "All" } },
+      { id: "compute", label: { id: "Compute", en: "Compute" } },
+      { id: "ops", label: { id: "Storage & DNS", en: "Storage & DNS" } },
+    ],
+    tasks: [
+      {
+        id: "host-node-health",
+        category: "compute",
+        title: {
+          id: "Inspeksi VM, Container & Kesehatan Pool",
+          en: "Inspect VMs, Containers & Pool Health",
+        },
+        summary: {
+          id: "Perintah cepat memverifikasi daftar VM/LXC, status quorum, dan disk pool.",
+          en: "Quick health checks for VMs/LXCs, cluster quorum, and storage pools.",
+        },
+        commands: {
+          proxmox: `qm list\npct list\npvecm status`,
+          storage: `zpool status -x\nlsblk -o NAME,SIZE,FSTYPE,MOUNTPOINT`,
+          dns: `dig +short oktaflow.web.id\ndig +short net.oktaflow.web.id`,
+        },
+      },
+    ],
+  },
+  data: {
+    showNetworkParams: false,
+    vendors: [
+      { id: "sql", label: "DuckDB / SQL" },
+      { id: "dbt", label: "dbt Core" },
+      { id: "polars", label: "Polars Python" },
+    ],
+    categories: [
+      { id: "all", label: { id: "Semua", en: "All" } },
+      { id: "ops", label: { id: "Pipeline", en: "Pipeline" } },
+    ],
+    tasks: [
+      {
+        id: "data-quick-transform",
+        category: "ops",
+        title: {
+          id: "Validasi Model & Ringkasan Pipeline",
+          en: "Model Validation & Pipeline Summary",
+        },
+        summary: {
+          id: "Menjalankan transformasi ringan dan pemeriksaan skema data.",
+          en: "Run lightweight analytical transformations and schema checks.",
+        },
+        commands: {
+          sql: `SELECT table_name, estimated_size FROM duckdb_tables();`,
+          dbt: `dbt run --select +mart_summary && dbt test`,
+          polars: `python -c "import polars as pl; print(pl.scan_parquet('data/*.parquet').describe())"`,
+        },
+      },
+    ],
+  },
+};
+
+export function getCliFieldPack(
+  site: SubdomainKey = getCurrentSubdomain()
+): CliFieldPack {
+  return resolveFieldContent(CLI_FIELD_PACKS, site);
+}

@@ -4,6 +4,8 @@ import DefaultTheme from "vitepress/theme";
 import { useData, useRoute } from "vitepress";
 import { createMermaidRenderer } from "vitepress-mermaid-renderer";
 import { Button } from "./components/ui/button";
+import SubdomainSwitcher from "./components/SubdomainSwitcher.vue";
+import WipBanner from "./components/WipBanner.vue";
 import VlsmCalc from "./components/VlsmCalc.vue";
 import { useAppearancePrefs } from "./features/appearance/composables/useAppearancePrefs";
 import Rj45Companion from "./features/companion/components/Rj45Companion.vue";
@@ -71,6 +73,7 @@ const OktanetflowLayout = defineComponent({
         "home-hero-before": () => h(HeroNetworkCanvas),
         "home-hero-info-after": () => h(HomeCliTicker),
         "home-features-after": () => h(ResumeLessonBanner),
+        "nav-bar-content-before": () => h(SubdomainSwitcher, { mode: "navbar" }),
         "nav-bar-content-after": () => [
           h(StudyStudioLauncher, { mode: "navbar" }),
           h(TourLauncher, { mode: "navbar" }),
@@ -78,6 +81,7 @@ const OktanetflowLayout = defineComponent({
         "nav-screen-content-after": () => [
           h(StudyStudioLauncher, { mode: "mobile-menu" }),
           h(TourLauncher, { mode: "mobile-menu" }),
+          h(SubdomainSwitcher, { mode: "mobile-menu" }),
         ],
         "doc-before": () => h(ArticleTtsBar),
         "doc-after": () => [h(LabProgressBanner), h(StudyNotesCard)],
@@ -96,6 +100,7 @@ export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
     app.component("ButtonVue", Button);
+    app.component("WipBanner", WipBanner);
     app.component("VlsmCalc", VlsmCalc);
     app.component("VideoGrid", VideoGrid);
     app.component("VideoCard", VideoCard);

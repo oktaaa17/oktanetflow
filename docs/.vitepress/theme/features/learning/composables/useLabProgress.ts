@@ -1,7 +1,8 @@
 import { onMounted, ref } from "vue";
+import { getFieldStorageKey } from "@/.vitepress/shared/contentResolver";
 import { LEARNING_TRACKS, type LearningTrackId } from "../data/trackRegistry";
 
-export const LAB_PROGRESS_STORAGE_KEY = "oktanetflow:progress:v1";
+export const LAB_PROGRESS_STORAGE_KEY = getFieldStorageKey("progress:v1");
 
 export function normalizeLabRoute(rawPath: string): string {
   let clean = rawPath.trim().split("?")[0].split("#")[0];
