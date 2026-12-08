@@ -6,6 +6,15 @@ outline: deep
 
 Ekosistem **Oktaflow** membagi fokus pembelajaran menjadi **1 Portal Utama** dan **6 Subdomain Bidang** dalam 2 zona utama agar profil profesional tetap fokus dan bebas *burnout*.
 
+## Sorotan Sprint Aktif: Active Grind (Sekarang – Q1 2027)
+
+| Bidang | Target Sprint Saat Ini | Detail Fokus & Progres |
+|---|---|---|
+| **`net`** | JNCIA-Junos (`1 Jan 2027`) & CCNA | [Juniper Lab (4 modul)](https://net.oktaflow.web.id/ecosystem/juniper/index), [Cisco Mastery](https://net.oktaflow.web.id/ecosystem/cisco/index), [MikroTik](https://net.oktaflow.web.id/ecosystem/mikrotik/index) |
+| **`sys`** | Sysadmin & Otomasi | [Ekosistem Linux](https://sys.oktaflow.web.id/ecosystem/index) & [Otomasi Ansible](https://sys.oktaflow.web.id/automation/index) |
+| **`host`** | Hosting & Server Ops | [Proxmox ZFS & Cloudflare DNS](https://host.oktaflow.web.id/platforms/index) & [Post-Mortem](https://host.oktaflow.web.id/incidents/index) |
+| **`fit`** | Gym & Hypertrophy Log | [Split PPL/Upper-Lower & Overload](https://fit.oktaflow.web.id/programs/index) |
+
 ## Zona A — Engineering & Data Hub
 
 | Subdomain | Fokus | Status | Tautan |

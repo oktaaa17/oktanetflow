@@ -6,6 +6,15 @@ outline: deep
 
 The **Oktaflow** ecosystem organizes learning across **1 Main Portal** and **6 Field Subdomains** grouped into 2 zones so engineering credentials stay focused while minimizing burnout.
 
+## Current Sprint Highlight: Active Grind (Now – Q1 2027)
+
+| Field | Current Sprint Target | Focus & Track Links |
+|---|---|---|
+| **`net`** | JNCIA-Junos (`1 Jan 2027`) & CCNA | [Juniper Lab (4 modules)](https://net.oktaflow.web.id/en/ecosystem/juniper/index), [Cisco Mastery](https://net.oktaflow.web.id/en/ecosystem/cisco/index), [MikroTik](https://net.oktaflow.web.id/en/ecosystem/mikrotik/index) |
+| **`sys`** | Sysadmin & Automation | [Linux Ecosystem](https://sys.oktaflow.web.id/en/ecosystem/index) & [Ansible Automation](https://sys.oktaflow.web.id/en/automation/index) |
+| **`host`** | Hosting & Server Ops | [Proxmox ZFS & Cloudflare DNS](https://host.oktaflow.web.id/en/platforms/index) & [Post-Mortems](https://host.oktaflow.web.id/en/incidents/index) |
+| **`fit`** | Gym & Hypertrophy Log | [Splits, Overload & Nutrition](https://fit.oktaflow.web.id/en/programs/index) |
+
 ## Zone A — Engineering & Data Hub
 
 | Subdomain | Focus | Status | Link |
