@@ -2,8 +2,13 @@
 outline: deep
 ---
 
-# Otomasi & Playbook <Badge type="tip" text="soon" />
+# Otomasi & Playbook <Badge type="tip" text="Active Grind" />
 
 <WipBanner field="sys" topic="Otomasi & Playbook" />
 
-Daftar runbook, skrip, dan dokumentasi terstruktur untuk **Otomasi & Playbook** akan ditambahkan secara bertahap.
+<TrackProgressSummary track="sys-automation" />
+
+## Daftar Praktikum
+
+- [Lab 01: Ansible Inventory & Ad-Hoc Ping](/automation/lab-01-ansible-inventory-and-ping)
+- [Lab 02: Ansible Baseline Playbook](/automation/lab-02-ansible-server-baseline-playbook)

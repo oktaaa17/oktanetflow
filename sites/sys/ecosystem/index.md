@@ -2,11 +2,13 @@
 outline: deep
 ---
 
-# Ekosistem Linux <Badge type="tip" text="soon" />
+# Ekosistem Linux <Badge type="tip" text="Active Grind" />
 
 <WipBanner field="sys" topic="Ekosistem Linux" />
 
-Modul dan catatan praktikum untuk **Ekosistem Linux** sedang disusun secara bertahap mengikuti standar penamaan `lab-NN-{slug}.md` Oktaflow.
+<TrackProgressSummary track="sys-ecosystem" />
 
-- Kembali ke [Pengenalan](/guide/introduction)
-- Lihat istilah kunci di [Kamus Pemula](/tools/glossary)
+## Daftar Praktikum
+
+- [Lab 01: Systemd & Journald Operations](/ecosystem/lab-01-systemd-journald-ops)
+- [Lab 02: SSH Ed25519 Key & Hardening](/ecosystem/lab-02-ssh-ed25519-hardening)

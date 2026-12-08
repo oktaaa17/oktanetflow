@@ -2,11 +2,13 @@
 outline: deep
 ---
 
-# Linux Ecosystem <Badge type="tip" text="soon" />
+# Linux Ecosystem <Badge type="tip" text="Active Grind" />
 
 <WipBanner field="sys" topic="Linux Ecosystem" />
 
-Modules and hands-on labs for **Linux Ecosystem** are being authored incrementally following Oktaflow's `lab-NN-{slug}.md` convention.
+<TrackProgressSummary track="sys-ecosystem" />
 
-- Return to [Introduction](/en/guide/introduction)
-- Browse key terms in the [Beginner Glossary](/en/tools/glossary)
+## Available Labs
+
+- [Lab 01: Systemd & Journald Operations](/en/ecosystem/lab-01-systemd-journald-ops)
+- [Lab 02: SSH Ed25519 Key & Hardening](/en/ecosystem/lab-02-ssh-ed25519-hardening)
