@@ -1,3 +1,4 @@
+import { isCompanionPetId } from "../data/companionPets";
 import type { CompanionPrefs } from "../types";
 
 export const COMPANION_STORAGE_KEY = "oktanetflow:companion:v1";
@@ -6,6 +7,7 @@ export function getDefaultCompanionPrefs(): CompanionPrefs {
   return {
     enabled: true,
     showBubbles: true,
+    pet: "rj45",
   };
 }
 
@@ -22,6 +24,7 @@ export function normalizeCompanionPrefs(raw: unknown): CompanionPrefs {
       typeof candidate.showBubbles === "boolean"
         ? candidate.showBubbles
         : defaults.showBubbles,
+    pet: isCompanionPetId(candidate.pet) ? candidate.pet : defaults.pet,
   };
 }
 

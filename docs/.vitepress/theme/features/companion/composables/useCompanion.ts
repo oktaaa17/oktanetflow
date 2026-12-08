@@ -1,5 +1,5 @@
 import { onMounted, ref } from "vue";
-import type { CompanionPrefs } from "../types";
+import type { CompanionPetId, CompanionPrefs } from "../types";
 import {
   getDefaultCompanionPrefs,
   readCompanionPrefs,
@@ -31,10 +31,16 @@ export function useCompanion() {
     writeCompanionPrefs(prefs.value);
   }
 
+  function setPet(next: CompanionPetId) {
+    prefs.value = { ...prefs.value, pet: next };
+    writeCompanionPrefs(prefs.value);
+  }
+
   return {
     prefs,
     setEnabled,
     toggleEnabled,
     setShowBubbles,
+    setPet,
   };
 }

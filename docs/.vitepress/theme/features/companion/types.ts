@@ -1,6 +1,9 @@
+export type CompanionPetId = "rj45" | "router" | "packet" | "switch";
+
 export interface CompanionPrefs {
   enabled: boolean;
   showBubbles: boolean;
+  pet: CompanionPetId;
 }
 
 export type CompanionMood = "walking" | "resting";
@@ -16,4 +19,16 @@ export interface PatrolState {
 export interface CompanionQuote {
   id: string;
   en: string;
+}
+
+export interface CompanionPetMeta {
+  id: CompanionPetId;
+  name: {
+    id: string;
+    en: string;
+  };
+  role: {
+    id: string;
+    en: string;
+  };
 }
