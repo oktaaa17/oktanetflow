@@ -3,8 +3,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   REDUCED_MOTION_SCALE,
+  resolveHeroMotif,
   resolveMotionScale,
 } from "../utils/topologyGraph";
+import { SUBDOMAIN_KEYS } from "../../../../shared/subdomains";
 
 const STYLE_CSS = fs.readFileSync(
   path.resolve(import.meta.dirname, "../../../style.css"),
@@ -45,5 +47,13 @@ describe("hero motion", () => {
     expect(resolveMotionScale(true)).toBe(REDUCED_MOTION_SCALE);
     expect(REDUCED_MOTION_SCALE).toBeGreaterThan(0);
     expect(REDUCED_MOTION_SCALE).toBeLessThan(1);
+  });
+
+  it("assigns distinct hero canvas motifs per subdomain field", () => {
+    const motifs = SUBDOMAIN_KEYS.map((key) => resolveHeroMotif(key));
+    expect(new Set(motifs).size).toBe(SUBDOMAIN_KEYS.length);
+    expect(resolveHeroMotif("net")).toBe("network-mesh");
+    expect(resolveHeroMotif("sys")).toBe("sys-matrix");
+    expect(resolveHeroMotif("fit")).toBe("fit-pulse");
   });
 });
