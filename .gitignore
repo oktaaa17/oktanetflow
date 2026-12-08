@@ -12,6 +12,9 @@ dist/
 
 # This covers the folder and everything inside it
 docs/.vitepress/cache/
+docs/.vitepress/dist/
+sites/*/.vitepress/cache/
+sites/*/.vitepress/dist/
 
 # Environment variables (SANGAT PENTING)
 .env
