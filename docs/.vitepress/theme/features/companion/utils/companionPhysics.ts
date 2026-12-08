@@ -46,6 +46,8 @@ export function stepPatrolState(
       nextTimer = 2.4;
     }
   } else {
+    // Keep the sprite on-screen if the viewport shrinks while resting.
+    nextX = Math.min(maxX, Math.max(minX, nextX));
     if (nextTimer <= 0) {
       nextMood = "walking";
       nextTimer = 13.5;
@@ -59,4 +61,25 @@ export function stepPatrolState(
     timer: nextTimer,
     stridePhase: nextStride,
   };
+}
+
+export const BUBBLE_MAX_WIDTH = 208;
+
+export type BubbleAlign = "start" | "center" | "end";
+
+/**
+ * Where the speech bubble anchors relative to the sprite. The bubble is
+ * absolutely positioned so it never affects the sprite's layout box (which
+ * previously made the sprite jump when the bubble appeared). Near the
+ * viewport edges it anchors to the sprite's side instead of being clipped.
+ */
+export function resolveBubbleAlign(
+  x: number,
+  viewportWidth: number,
+  bubbleWidth = BUBBLE_MAX_WIDTH
+): BubbleAlign {
+  const overhang = (bubbleWidth - SPRITE_WIDTH) / 2;
+  if (x - overhang < 0) return "start";
+  if (x + SPRITE_WIDTH + overhang > viewportWidth) return "end";
+  return "center";
 }
