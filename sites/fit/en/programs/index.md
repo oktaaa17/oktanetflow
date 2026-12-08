@@ -2,11 +2,14 @@
 outline: deep
 ---
 
-# Programs & Nutrition <Badge type="tip" text="soon" />
+# Programs & Nutrition <Badge type="tip" text="Active Grind" />
 
 <WipBanner field="fit" topic="Programs & Nutrition" />
 
-Modules and hands-on labs for **Programs & Nutrition** are being authored incrementally following Oktaflow's `lab-NN-{slug}.md` convention.
+<TrackProgressSummary track="fit-programs" />
 
-- Return to [Introduction](/en/guide/introduction)
-- Browse key terms in the [Beginner Glossary](/en/tools/glossary)
+## Available Log Templates
+
+- [Lab 01: Push / Pull / Legs & Upper-Lower Split](/en/programs/lab-01-ppl-and-upper-lower-splits)
+- [Lab 02: Progressive Overload Log Template](/en/programs/lab-02-progressive-overload-log-template)
+- [Lab 03: Hypertrophy Nutrition & Meal Prep](/en/programs/lab-03-hypertrophy-nutrition-and-meal-prep)
