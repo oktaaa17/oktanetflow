@@ -13,6 +13,7 @@ import { getQuizBank } from "../features/learning/data/quizBank";
 import { getCliFieldPack } from "../features/learning/data/cliMatrix";
 import { getVideoCatalog } from "../features/videos/data/videoCatalog";
 import { getTourSteps } from "../features/tour/data/tourTracks";
+import { getLearningTracks } from "../features/learning/data/trackRegistry";
 
 describe("content-based isolation across all 7 subdomain fields", () => {
   it("resolves field-specific companion pets, quotes, and storage keys with net fallback", () => {
@@ -58,5 +59,12 @@ describe("content-based isolation across all 7 subdomain fields", () => {
     expect(getCliFieldPack("sys").showNetworkParams).toBe(false);
     // Edit falls back to net CLI pack cleanly when no override is needed
     expect(getCliFieldPack("edit").vendors.length).toBe(5);
+
+    // Active Grind track registries isolate sys, host, fit and preserve net
+    expect(Object.keys(getLearningTracks("net"))).toContain("juniper");
+    expect(getLearningTracks("net").juniper?.labs.length).toBe(4);
+    expect(getLearningTracks("sys")["sys-ecosystem"]?.labs.length).toBe(2);
+    expect(getLearningTracks("host")["host-platforms"]?.labs.length).toBe(2);
+    expect(getLearningTracks("fit")["fit-programs"]?.labs.length).toBe(3);
   });
 });
