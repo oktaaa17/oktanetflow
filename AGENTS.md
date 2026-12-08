@@ -17,20 +17,26 @@ This file defines conventions, structure, and rules for agents working on the Ok
 
 ## 2. Directory Structure
 
-All documentation content lives under `docs/`. Respect this structure exactly:
+All primary networking & fallback (`net`) documentation content lives under `docs/`, while sibling field subdomains (`root`, `sys`, `host`, `data`, `edit`, `fit`) live under `sites/` and share the theme & configuration utilities from `docs/.vitepress/`. Respect this structure:
 
 ```
-docs/
-├── .vitepress/
-│   ├── config.mts              ← Central navigation & sidebar configuration
-│   └── theme/
-│       ├── components/
-│       │   ├── ui/             ← shadcn-vue components (e.g., button/)
-│       │   └── *.vue           ← Custom Vue components
-│       ├── features/           ← Feature modules (e.g., vlsm/)
-│       ├── style.css            ← Tailwind CSS variables & theme
-│       ├── utils.ts             ← cn() utility for Tailwind class merging
-│       └── index.ts             ← Theme entry point
+oktaflow/
+├── vercel.json                 ← Single-Vercel fallback routing (oktanetflow.vercel.app → net)
+├── scripts/                    ← Dev switcher CLI & unified Vercel dist assembler
+├── infra/cloudflare/           ← Wildcard DNS + Cloudflare Worker edge router (*.oktaflow.web.id)
+├── sites/                      ← Multi-subdomain field sites sharing docs/.vitepress/theme/
+│   ├── root/                   ← oktaflow.web.id (Main Portal)
+│   ├── sys/                    ← sys.oktaflow.web.id
+│   ├── host/                   ← host.oktaflow.web.id
+│   ├── data/                   ← data.oktaflow.web.id
+│   ├── edit/                   ← edit.oktaflow.web.id
+│   └── fit/                    ← fit.oktaflow.web.id
+└── docs/                       ← Oktanetflow (`net` & legacy fallback) + shared VitePress theme
+    ├── .vitepress/
+    │   ├── config.mts          ← Central navigation & sidebar configuration (net)
+    │   ├── shared/             ← Multi-subdomain registry, content resolver & config factory
+    │   └── theme/              ← Shared Vue theme, shadcn-vue UI, features/ & SubdomainSwitcher
+```
 ├── guide/                      ← Theory, concepts, and fundamentals
 │   ├── introduction.md
 │   ├── essentials/
@@ -184,7 +190,7 @@ app.component("ButtonVue", Button)
 ## 8. Prohibited Actions
 
 - **DO NOT** modify `docs/.vitepress/config.mts` without adding corresponding sidebar entries
-- **DO NOT** create files outside the `docs/` directory
+- **DO NOT** create arbitrary files outside `docs/`, `sites/`, `scripts/`, `infra/cloudflare/`, and root config (`package.json`, `vercel.json`)
 - **DO NOT** rename existing lab files without updating `config.mts`
 - **DO NOT** use `npm` or `yarn` — only `pnpm`
 - **DO NOT** modify `components.json` unless explicitly adding new shadcn components
