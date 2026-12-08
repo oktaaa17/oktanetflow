@@ -341,6 +341,30 @@ export default defineConfig({
                     },
                   ],
                 },
+                {
+                  text: "Routers",
+                  collapsed: false,
+                  items: [
+                    {
+                      text: "Lab 01: Static Routing",
+                      link: "routers/lab-01-junos-static-routing",
+                    },
+                    {
+                      text: "Lab 02: OSPF Single-Area",
+                      link: "routers/lab-02-junos-ospf-single-area",
+                    },
+                  ],
+                },
+                {
+                  text: "Security & Policy",
+                  collapsed: false,
+                  items: [
+                    {
+                      text: "Lab 01: Firewall Filters",
+                      link: "security/lab-01-junos-firewall-filters",
+                    },
+                  ],
+                },
               ],
             },
           ],
@@ -966,6 +990,30 @@ export default defineConfig({
                     {
                       text: "Lab 01: Basic VLAN & Trunking",
                       link: "vlan/lab-01-basic-vlan-trunking",
+                    },
+                  ],
+                },
+                {
+                  text: "Routers",
+                  collapsed: false,
+                  items: [
+                    {
+                      text: "Lab 01: Static Routing",
+                      link: "routers/lab-01-junos-static-routing",
+                    },
+                    {
+                      text: "Lab 02: OSPF Single-Area",
+                      link: "routers/lab-02-junos-ospf-single-area",
+                    },
+                  ],
+                },
+                {
+                  text: "Security & Policy",
+                  collapsed: false,
+                  items: [
+                    {
+                      text: "Lab 01: Firewall Filters",
+                      link: "security/lab-01-junos-firewall-filters",
                     },
                   ],
                 },
