@@ -7,6 +7,7 @@ import { Button } from "./components/ui/button";
 import VlsmCalc from "./components/VlsmCalc.vue";
 import { useAppearancePrefs } from "./features/appearance/composables/useAppearancePrefs";
 import Rj45Companion from "./features/companion/components/Rj45Companion.vue";
+import CursorGlow from "./features/cursor-glow/components/CursorGlow.vue";
 import HeroNetworkCanvas from "./features/home-fx/components/HeroNetworkCanvas.vue";
 import HomeCliTicker from "./features/home-fx/components/HomeCliTicker.vue";
 import StudyMiniDock from "./features/study-studio/components/StudyMiniDock.vue";
@@ -81,6 +82,7 @@ const OktanetflowLayout = defineComponent({
         "doc-before": () => h(ArticleTtsBar),
         "doc-after": () => [h(LabProgressBanner), h(StudyNotesCard)],
         "layout-bottom": () => [
+          h(CursorGlow),
           h(StudyMiniDock),
           h(ZenExitPill),
           h(Rj45Companion),
