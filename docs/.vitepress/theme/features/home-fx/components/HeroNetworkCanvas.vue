@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from "vue";
 import { useData } from "vitepress";
 import {
   createTopologyGraph,
+  resolveMotionScale,
   stepTopologyGraph,
   type TopologyGraphState,
 } from "../utils/topologyGraph";
@@ -14,6 +15,7 @@ let rafId: number | null = null;
 let graph: TopologyGraphState | null = null;
 let lastTime = 0;
 let pointer = { x: 0.5, y: 0.5, active: false };
+let motionScale = 1;
 
 function drawFrame(now: number) {
   const canvas = canvasRef.value;
@@ -23,7 +25,7 @@ function drawFrame(now: number) {
 
   const dt = lastTime > 0 ? (now - lastTime) / 1000 : 0.016;
   lastTime = now;
-  stepTopologyGraph(graph, dt);
+  stepTopologyGraph(graph, dt * motionScale);
 
   const width = canvas.width;
   const height = canvas.height;
@@ -112,32 +114,25 @@ function handleVisibility() {
   if (document.hidden && rafId !== null) {
     window.cancelAnimationFrame(rafId);
     rafId = null;
-  } else if (!document.hidden && rafId === null && shouldAnimate()) {
+  } else if (!document.hidden && rafId === null) {
     lastTime = 0;
     rafId = window.requestAnimationFrame(drawFrame);
   }
 }
 
-function shouldAnimate(): boolean {
-  if (typeof window === "undefined" || !window.matchMedia) return true;
-  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 onMounted(() => {
+  // Windows "Animation effects" off => prefers-reduced-motion: reduce on most
+  // desktops. Keep the ambient background moving, just slower, instead of
+  // freezing it entirely.
+  motionScale = resolveMotionScale(
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false
+  );
   resizeCanvas();
   window.addEventListener("resize", resizeCanvas, { passive: true });
   window.addEventListener("mousemove", handlePointerMove, { passive: true });
   document.addEventListener("visibilitychange", handleVisibility);
 
-  if (shouldAnimate()) {
-    rafId = window.requestAnimationFrame(drawFrame);
-  } else {
-    drawFrame(0);
-    if (rafId !== null) {
-      window.cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-  }
+  rafId = window.requestAnimationFrame(drawFrame);
 });
 
 onBeforeUnmount(() => {

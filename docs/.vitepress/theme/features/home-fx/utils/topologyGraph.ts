@@ -75,6 +75,13 @@ export function createTopologyGraph(nodeCount = 22): TopologyGraphState {
   return { nodes, edges, packets };
 }
 
+/** Speed multiplier for the hero canvas. Reduced motion slows it, never freezes it. */
+export const REDUCED_MOTION_SCALE = 0.35;
+
+export function resolveMotionScale(prefersReducedMotion: boolean): number {
+  return prefersReducedMotion ? REDUCED_MOTION_SCALE : 1;
+}
+
 export function stepTopologyGraph(
   state: TopologyGraphState,
   dtSeconds: number
