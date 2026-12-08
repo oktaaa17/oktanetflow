@@ -12,8 +12,8 @@ Riwayat perubahan lengkap proyek **Oktanetflow** yang dilacak langsung dari riwa
 |---|---|---|
 | **Total Commit Tercatat** | **266 commit** | 169 commit standar + 97 commit merge (tidak termasuk 2 objek lokal `refs/stash` pada `2026-04-22`) |
 | **Cakupan Branch** | **34 branch** | `main`, `development`, `development-migration-v2`, `staging`, serta 30 branch `feature/*` (+ pointer lokal `br` di `39f4dbf`) |
-| **Rentang Waktu Aktif** | **2026-01-22 s.d. 2026-12-08** | 44+ hari aktif lintas 7 fase pengembangan |
-| **Status Integrasi & Rilis** | **262+ di `main` · v2.0.0 Migrasi** | Rilis sebelumnya [`v1.0.0-beta`](https://github.com/Dimas-oktavian17/oktanetflow/releases/tag/v1.0.0-beta) → peningkatan ke **`v2.0.0`** (ekosistem multi-subdomain `oktaflow.web.id`) |
+| **Rentang Waktu Aktif** | **2026-01-22 s.d. 2026-12-08** | 44+ hari aktif lintas 8 fase pengembangan |
+| **Status Integrasi & Rilis** | **`v2.0.0` di `main` (PR #96) · `SPEC-11` Aktif** | Rilis sebelumnya [`v1.0.0-beta`](https://github.com/Dimas-oktavian17/oktanetflow/releases/tag/v1.0.0-beta) → **`v2.0.0`** (`oktaflow.web.id` multi-subdomain + Active Grind UGC) |
 
 ### Alur Integrasi Branch
 
@@ -68,7 +68,8 @@ Gunakan matriks ini untuk melacak seluruh branch di repositori, status penggabun
 
 | Branch | Status | Rentang Tanggal | Jumlah Commit (Standar / Merge) | Pull Request | Bagian Linimasa |
 |---|---|---|---|---|---|
-| `development-migration-v2` | <Badge type="tip" text="v2.0.0 Active" /> | 2026-12-08 | `SPEC-10` Migrasi Multi-Subdomain | PR #95+ | [Lihat fase v2](#fase-7-migrasi-ekosistem-multi-subdomain-v1-0-0-beta-→-v2-0-0-desember-2026) |
+| `feature/spec-11-active-grind` | <Badge type="tip" text="SPEC-11 Active" /> | 2026-12-08 | `SPEC-11` Active Grind UGC & Isolated Hero | - | [Lihat fase 8](#fase-8-active-grind-ugc-isolasi-hero-track-lintas-subdomain-spec-11-desember-2026) |
+| `development-migration-v2` | <Badge type="tip" text="Merged (PR #96)" /> | 2026-12-08 | `1058bb5` / `SPEC-10` | PR #96 | [Lihat fase 7](#fase-7-migrasi-ekosistem-multi-subdomain-v1-0-0-beta-→-v2-0-0-desember-2026) |
 | `main` | <Badge type="info" text="Production" /> | 2026-01-22 .. 2026-12-02 | 77 (44 / 33) | PR #2–#94 | [Lihat commit](#2026-12-02-·-main-—-sprint-spec-04-s-d-spec-08-optimasi-pull-backup) |
 | `development` (termasuk ref `br`) | <Badge type="info" text="Integration" /> | 2026-02-04 .. 2026-12-02 | 69 (25 / 44) | PR #1–#94 | [Lihat commit](#2026-12-02-·-feature-languages-→-development-→-main-pr-93-pr-94-—-spec-01–03) |
 | `staging` | <Badge type="warning" text="18 Merged · 1 Lokal" /> | 2026-03-06 .. 2026-08-10 | 19 (1 / 18) | PR #10–#71 | [Lihat commit](#2026-07-28-s-d-2026-08-10-·-feature-dynamic-routing-development-staging-→-main-pr-68–-71-main) |
@@ -103,9 +104,18 @@ Gunakan matriks ini untuk melacak seluruh branch di repositori, status penggabun
 | `feature/internalization` | <Badge type="tip" text="Merged" /> | 2026-02-04 | 4 (4 / 0) | #1 | [Lihat commit](#2026-02-04-s-d-2026-02-05-·-tag-v1-0-0-beta-i18n-awal-fondasi-konten-pr-1–-3) |
 | `feature/tools/vlsm` | <Badge type="warning" text="Belum Digabung" /> | 2026-04-01 .. 2026-04-06 | 3 (3 / 0) | - | [Lihat commit](#2026-04-01-s-d-2026-04-06-·-feature-tools-vlsm-belum-digabung-superseded-by-spec-02) |
 
+## Fase 8: Active Grind UGC, Isolasi Hero & Track Lintas Subdomain (`SPEC-11`, Desember 2026)
+
+### 2026-12-08 · feature/spec-11-active-grind — Sprint `SPEC-11`
+
+- **Isolasi Hero Canvas & Progres Track**: Menambahkan `resolveHeroMotif()` pada `topologyGraph.ts` dan `HeroNetworkCanvas.vue` (7 motif berbeda: `network-mesh`, `portal-constellation`, `sys-matrix`, `host-cluster`, `data-pipeline`, `edit-waveform`, `fit-pulse`) serta memperluas `trackRegistry.ts` + `TrackProgressSummary.vue` untuk `sys`, `host`, dan `fit`.
+- **Struktur & Template UGC Active Grind**: Menambahkan template lab dwibahasa (`id`/`en`) siap isi untuk **JNCIA-Junos** (`docs/ecosystem/juniper/`), **Sysadmin/Ansible** (`sites/sys/`), **Proxmox ZFS/Cloudflare/Post-Mortem** (`sites/host/`), dan **Hypertrophy/Meal Prep** (`sites/fit/`), serta sorotan Sprint Active Grind pada portal `sites/root/hub/`.
+
 ## Fase 7: Migrasi Ekosistem Multi-Subdomain (`v1.0.0-beta` → `v2.0.0`, Desember 2026)
 
-### 2026-12-08 · development-migration-v2 — Rilis Oktaflow v2.0.0 (`SPEC-10`)
+### 2026-12-08 · development-migration-v2 → main (PR #96 — `1058bb5`)
+
+- **Integrasi & Konfigurasi Cloudflare**: Digabung ke `main` via **PR #96** (`1058bb5`) lengkap dengan `wrangler.toml` (`2ab2730`), lazy multi-port dev gateway `scripts/dev-hub.mjs` (`pnpm dev:all`), dan `scripts/preview-hub.mjs` (`pnpm preview:all`).
 
 - **Peningkatan Versi (`beta` → `v2.0.0`)**: Menggantikan penanda `Versi Beta` / `Beta Version` pada footer dan merilis arsitektur **Single Codebase, Multi-Subdomain** untuk `oktaflow.web.id` tanpa mengubah konten asli `docs/`.
 - **Platform Bersama & Switcher**: Menambahkan `docs/.vitepress/shared/` (`subdomains.ts`, `contentResolver.ts`, `createFieldConfig.ts`), komponen navbar `SubdomainSwitcher.vue` (Reka UI), serta `WipBanner.vue`.

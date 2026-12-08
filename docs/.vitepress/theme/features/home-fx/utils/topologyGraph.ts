@@ -1,3 +1,28 @@
+import type { SubdomainKey } from "@/.vitepress/shared/subdomains";
+
+export type HeroMotifId =
+  | "network-mesh"
+  | "portal-constellation"
+  | "sys-matrix"
+  | "host-cluster"
+  | "data-pipeline"
+  | "edit-waveform"
+  | "fit-pulse";
+
+const HERO_MOTIF_BY_FIELD: Record<SubdomainKey, HeroMotifId> = {
+  net: "network-mesh",
+  root: "portal-constellation",
+  sys: "sys-matrix",
+  host: "host-cluster",
+  data: "data-pipeline",
+  edit: "edit-waveform",
+  fit: "fit-pulse",
+};
+
+export function resolveHeroMotif(site: SubdomainKey = "net"): HeroMotifId {
+  return HERO_MOTIF_BY_FIELD[site] ?? "network-mesh";
+}
+
 export interface TopologyNode {
   id: number;
   x: number;

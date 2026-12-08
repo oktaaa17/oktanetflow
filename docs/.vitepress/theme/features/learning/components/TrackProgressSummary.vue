@@ -5,7 +5,7 @@ import { Award } from "lucide-vue-next";
 import { Badge } from "@/.vitepress/theme/components/ui/badge";
 import { Card } from "@/.vitepress/theme/components/ui/card";
 import { useLabProgress } from "../composables/useLabProgress";
-import { LEARNING_TRACKS, type LearningTrackId } from "../data/trackRegistry";
+import { getLearningTracks, type LearningTrackId } from "../data/trackRegistry";
 
 const props = defineProps<{
   track: LearningTrackId;
@@ -16,7 +16,7 @@ const isEn = computed(() => lang.value.toLowerCase().startsWith("en"));
 
 const { trackSummary } = useLabProgress();
 const stats = computed(() => trackSummary(props.track));
-const meta = computed(() => LEARNING_TRACKS[props.track]);
+const meta = computed(() => getLearningTracks()[props.track]);
 </script>
 
 <template>

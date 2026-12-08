@@ -12,7 +12,12 @@ export type LearningTrackId =
   | "linux"
   | "vm"
   | "server"
-  | "software";
+  | "software"
+  | "sys-ecosystem"
+  | "sys-automation"
+  | "host-platforms"
+  | "host-incidents"
+  | "fit-programs";
 
 export interface TrackDefinition {
   id: LearningTrackId;
@@ -20,7 +25,7 @@ export interface TrackDefinition {
   labs: string[];
 }
 
-const NET_LEARNING_TRACKS: Record<LearningTrackId, TrackDefinition> = {
+const NET_LEARNING_TRACKS: Partial<Record<LearningTrackId, TrackDefinition>> = {
   cisco: {
     id: "cisco",
     title: { id: "Cisco Mastery", en: "Cisco Mastery" },
@@ -46,8 +51,13 @@ const NET_LEARNING_TRACKS: Record<LearningTrackId, TrackDefinition> = {
   },
   juniper: {
     id: "juniper",
-    title: { id: "Juniper Lab", en: "Juniper Lab" },
-    labs: ["/ecosystem/juniper/labs/vlan/lab-01-basic-vlan-trunking"],
+    title: { id: "Juniper Lab (JNCIA-Junos)", en: "Juniper Lab (JNCIA-Junos)" },
+    labs: [
+      "/ecosystem/juniper/labs/vlan/lab-01-basic-vlan-trunking",
+      "/ecosystem/juniper/labs/routers/lab-01-junos-static-routing",
+      "/ecosystem/juniper/labs/routers/lab-02-junos-ospf-single-area",
+      "/ecosystem/juniper/labs/security/lab-01-junos-firewall-filters",
+    ],
   },
   ruijie: {
     id: "ruijie",
@@ -102,20 +112,70 @@ const NET_LEARNING_TRACKS: Record<LearningTrackId, TrackDefinition> = {
 };
 
 export const LEARNING_TRACKS_BY_FIELD: Partial<
-  Record<SubdomainKey, Record<LearningTrackId, TrackDefinition>>
-> & { net: Record<LearningTrackId, TrackDefinition> } = {
+  Record<SubdomainKey, Partial<Record<LearningTrackId, TrackDefinition>>>
+> & { net: Partial<Record<LearningTrackId, TrackDefinition>> } = {
   net: NET_LEARNING_TRACKS,
+  sys: {
+    "sys-ecosystem": {
+      id: "sys-ecosystem",
+      title: { id: "Ekosistem Linux", en: "Linux Ecosystem" },
+      labs: [
+        "/ecosystem/lab-01-systemd-journald-ops",
+        "/ecosystem/lab-02-ssh-ed25519-hardening",
+      ],
+    },
+    "sys-automation": {
+      id: "sys-automation",
+      title: { id: "Otomasi & Ansible", en: "Automation & Ansible" },
+      labs: [
+        "/automation/lab-01-ansible-inventory-and-ping",
+        "/automation/lab-02-ansible-server-baseline-playbook",
+      ],
+    },
+  },
+  host: {
+    "host-platforms": {
+      id: "host-platforms",
+      title: { id: "Platform & Storage", en: "Platforms & Storage" },
+      labs: [
+        "/platforms/lab-01-proxmox-zfs-mirror-pool",
+        "/platforms/lab-02-cloudflare-wildcard-dns-worker",
+      ],
+    },
+    "host-incidents": {
+      id: "host-incidents",
+      title: { id: "Runbook & Post-Mortem", en: "Runbooks & Post-Mortems" },
+      labs: ["/incidents/lab-01-postmortem-disk-io-and-dns-outage"],
+    },
+  },
+  fit: {
+    "fit-programs": {
+      id: "fit-programs",
+      title: { id: "Program & Nutrisi", en: "Programs & Nutrition" },
+      labs: [
+        "/programs/lab-01-ppl-and-upper-lower-splits",
+        "/programs/lab-02-progressive-overload-log-template",
+        "/programs/lab-03-hypertrophy-nutrition-and-meal-prep",
+      ],
+    },
+  },
 };
 
 export function getLearningTracks(
   site: SubdomainKey = getCurrentSubdomain()
-): Record<LearningTrackId, TrackDefinition> {
+): Partial<Record<LearningTrackId, TrackDefinition>> {
   return resolveFieldContent(LEARNING_TRACKS_BY_FIELD, site);
 }
 
-export const LEARNING_TRACKS: Record<LearningTrackId, TrackDefinition> =
-  getLearningTracks();
+export const LEARNING_TRACKS = getLearningTracks() as Record<
+  LearningTrackId,
+  TrackDefinition
+>;
 
-export function findAllLabRoutes(): string[] {
-  return Object.values(getLearningTracks()).flatMap((t) => t.labs);
+export function findAllLabRoutes(
+  site: SubdomainKey = getCurrentSubdomain()
+): string[] {
+  return Object.values(getLearningTracks(site)).flatMap(
+    (t) => t?.labs ?? []
+  );
 }

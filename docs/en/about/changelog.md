@@ -12,8 +12,8 @@ Complete change history of **Oktanetflow**, systematically tracked from the repo
 |---|---|---|
 | **Total Recorded Commits** | **266 commits** | 169 standard commits + 97 merge commits (excluding 2 local `refs/stash` objects on `2026-04-22`) |
 | **Branch Coverage** | **34 branches** | `main`, `development`, `development-migration-v2`, `staging`, and 30 `feature/*` branches (+ local pointer `br` at `39f4dbf`) |
-| **Active Timeline** | **2026-01-22 to 2026-12-08** | 44+ active commit dates across 7 development phases |
-| **Integration & Release** | **262+ on `main` · v2.0.0 Migration** | Previous release [`v1.0.0-beta`](https://github.com/Dimas-oktavian17/oktanetflow/releases/tag/v1.0.0-beta) → upgraded to **`v2.0.0`** (`oktaflow.web.id` multi-subdomain ecosystem) |
+| **Active Timeline** | **2026-01-22 to 2026-12-08** | 44+ active commit dates across 8 development phases |
+| **Integration & Release** | **`v2.0.0` on `main` (PR #96) · `SPEC-11` Active** | Previous release [`v1.0.0-beta`](https://github.com/Dimas-oktavian17/oktanetflow/releases/tag/v1.0.0-beta) → **`v2.0.0`** (`oktaflow.web.id` multi-subdomain + Active Grind UGC) |
 
 ### Branching Workflow
 
@@ -68,7 +68,8 @@ Use this matrix to track every branch in the repository, its merge status on `ma
 
 | Branch | Status | Date Range | Commits (Std / Merge) | Pull Requests | Timeline Section |
 |---|---|---|---|---|---|
-| `development-migration-v2` | <Badge type="tip" text="v2.0.0 Active" /> | 2026-12-08 | `SPEC-10` Multi-Subdomain Migration | PR #95+ | [View v2 phase](#phase-7-multi-subdomain-ecosystem-migration-v1-0-0-beta-→-v2-0-0-december-2026) |
+| `feature/spec-11-active-grind` | <Badge type="tip" text="SPEC-11 Active" /> | 2026-12-08 | `SPEC-11` Active Grind UGC & Isolated Hero | - | [View phase 8](#phase-8-active-grind-ugc-isolated-hero-cross-subdomain-tracks-spec-11-december-2026) |
+| `development-migration-v2` | <Badge type="tip" text="Merged (PR #96)" /> | 2026-12-08 | `1058bb5` / `SPEC-10` | PR #96 | [View phase 7](#phase-7-multi-subdomain-ecosystem-migration-v1-0-0-beta-→-v2-0-0-december-2026) |
 | `main` | <Badge type="info" text="Production" /> | 2026-01-22 .. 2026-12-02 | 77 (44 / 33) | PR #2–#94 | [View commits](#2026-12-02-·-main-—-spec-04-to-spec-08-sprint-pull-backup-optimization) |
 | `development` (incl. local `br`) | <Badge type="info" text="Integration" /> | 2026-02-04 .. 2026-12-02 | 69 (25 / 44) | PR #1–#94 | [View commits](#2026-12-02-·-feature-languages-→-development-→-main-pr-93-pr-94-—-spec-01–03) |
 | `staging` | <Badge type="warning" text="18 Merged · 1 Local" /> | 2026-03-06 .. 2026-08-10 | 19 (1 / 18) | PR #10–#71 | [View commits](#2026-07-28-to-2026-08-10-·-feature-dynamic-routing-development-staging-→-main-pr-68–-71-main) |
@@ -103,9 +104,18 @@ Use this matrix to track every branch in the repository, its merge status on `ma
 | `feature/internalization` | <Badge type="tip" text="Merged" /> | 2026-02-04 | 4 (4 / 0) | #1 | [View commits](#2026-02-04-to-2026-02-05-·-tag-v1-0-0-beta-initial-i18n-core-pages-pr-1–-3) |
 | `feature/tools/vlsm` | <Badge type="warning" text="Unmerged" /> | 2026-04-01 .. 2026-04-06 | 3 (3 / 0) | - | [View commits](#2026-04-01-to-2026-04-06-·-feature-tools-vlsm-unmerged-superseded-by-spec-02) |
 
+## Phase 8: Active Grind UGC, Isolated Hero & Cross-Subdomain Tracks (`SPEC-11`, December 2026)
+
+### 2026-12-08 · feature/spec-11-active-grind — `SPEC-11` Sprint
+
+- **Isolated Hero Canvas & Progress Tracks**: Added `resolveHeroMotif()` in `topologyGraph.ts` and `HeroNetworkCanvas.vue` (7 distinct motifs: `network-mesh`, `portal-constellation`, `sys-matrix`, `host-cluster`, `data-pipeline`, `edit-waveform`, `fit-pulse`) and extended `trackRegistry.ts` + `TrackProgressSummary.vue` for `sys`, `host`, and `fit`.
+- **Active Grind UGC Structure & Templates**: Populated bilingual (`id`/`en`) author-ready templates for **JNCIA-Junos** (`docs/ecosystem/juniper/`), **Sysadmin/Ansible** (`sites/sys/`), **Proxmox ZFS/Cloudflare/Post-Mortems** (`sites/host/`), and **Hypertrophy/Meal Prep** (`sites/fit/`), plus the Active Grind Sprint highlight on `sites/root/hub/`.
+
 ## Phase 7: Multi-Subdomain Ecosystem Migration (`v1.0.0-beta` → `v2.0.0`, December 2026)
 
-### 2026-12-08 · development-migration-v2 — Oktaflow v2.0.0 Release (`SPEC-10`)
+### 2026-12-08 · development-migration-v2 → main (PR #96 — `1058bb5`)
+
+- **Main Integration & Cloudflare Config**: Merged into `main` via **PR #96** (`1058bb5`) including `wrangler.toml` (`2ab2730`), lazy multi-port dev gateway `scripts/dev-hub.mjs` (`pnpm dev:all`), and `scripts/preview-hub.mjs` (`pnpm preview:all`).
 
 - **Version Upgrade (`beta` → `v2.0.0`)**: Replaced the `Versi Beta` / `Beta Version` footer branding and rolled out the **Single Codebase, Multi-Subdomain** architecture for `oktaflow.web.id` with zero changes to original `docs/` content.
 - **Shared Platform & Switcher**: Added `docs/.vitepress/shared/` (`subdomains.ts`, `contentResolver.ts`, `createFieldConfig.ts`), navbar `SubdomainSwitcher.vue` (Reka UI), and `WipBanner.vue`.

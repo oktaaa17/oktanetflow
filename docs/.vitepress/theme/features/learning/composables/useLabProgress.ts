@@ -1,6 +1,6 @@
 import { onMounted, ref } from "vue";
 import { getFieldStorageKey } from "@/.vitepress/shared/contentResolver";
-import { LEARNING_TRACKS, type LearningTrackId } from "../data/trackRegistry";
+import { getLearningTracks, type LearningTrackId } from "../data/trackRegistry";
 
 export const LAB_PROGRESS_STORAGE_KEY = getFieldStorageKey("progress:v1");
 
@@ -19,8 +19,8 @@ export function normalizeLabRoute(rawPath: string): string {
 
 export function isTrackLabPath(rawPath: string): boolean {
   const normalized = normalizeLabRoute(rawPath);
-  return Object.values(LEARNING_TRACKS).some((track) =>
-    track.labs.includes(normalized)
+  return Object.values(getLearningTracks()).some((track) =>
+    track?.labs.includes(normalized)
   );
 }
 
@@ -28,7 +28,7 @@ export function computeTrackStats(
   trackId: LearningTrackId,
   completedSet: Set<string>
 ): { completed: number; total: number; percent: number } {
-  const track = LEARNING_TRACKS[trackId];
+  const track = getLearningTracks()[trackId];
   if (!track || track.labs.length === 0) {
     return { completed: 0, total: 0, percent: 0 };
   }

@@ -9,7 +9,7 @@ export default createFieldConfig("fit", {
   ],
   sidebarId: {
     "/guide/": [{ text: "Panduan Dasar", collapsed: false, items: [{ text: "Pengenalan", link: "/guide/introduction" }] }],
-    "/programs/": [{ text: "Program & Nutrisi", collapsed: false, items: [{ text: "Ringkasan", link: "/programs/index" }] }],
+    "/programs/": [{ text: "Program & Nutrisi", collapsed: false, items: [{ text: "Ringkasan", link: "/programs/index" }, { text: "Lab 01: PPL & Upper/Lower", link: "/programs/lab-01-ppl-and-upper-lower-splits" }, { text: "Lab 02: Progressive Overload", link: "/programs/lab-02-progressive-overload-log-template" }, { text: "Lab 03: Nutrition & Meal Prep", link: "/programs/lab-03-hypertrophy-nutrition-and-meal-prep" }] }],
     "/tools/": [{ text: "Alat & Kamus", collapsed: false, items: [{ text: "Daftar Alat", link: "/tools/index" }, { text: "Kamus Pemula", link: "/tools/glossary" },] }],
     "/about/": [{ text: "Tentang Oktaflow Fit", collapsed: false, items: [{ text: "Ringkasan", link: "/about/index" }, { text: "Tentang Bidang", link: "/about/project" }, { text: "Dukung / QRIS", link: "/about/support" }] }],
   },
@@ -21,7 +21,7 @@ export default createFieldConfig("fit", {
   ],
   sidebarEn: {
     "/en/guide/": [{ text: "Core Guides", collapsed: false, items: [{ text: "Introduction", link: "/en/guide/introduction" }] }],
-    "/en/programs/": [{ text: "Programs & Nutrition", collapsed: false, items: [{ text: "Overview", link: "/en/programs/index" }] }],
+    "/en/programs/": [{ text: "Programs & Nutrition", collapsed: false, items: [{ text: "Overview", link: "/en/programs/index" }, { text: "Lab 01: PPL & Upper/Lower", link: "/en/programs/lab-01-ppl-and-upper-lower-splits" }, { text: "Lab 02: Progressive Overload", link: "/en/programs/lab-02-progressive-overload-log-template" }, { text: "Lab 03: Nutrition & Meal Prep", link: "/en/programs/lab-03-hypertrophy-nutrition-and-meal-prep" }] }],
     "/en/tools/": [{ text: "Tools & Glossary", collapsed: false, items: [{ text: "Tools Overview", link: "/en/tools/index" }, { text: "Glossary", link: "/en/tools/glossary" },] }],
     "/en/about/": [{ text: "About Oktaflow Fit", collapsed: false, items: [{ text: "Overview", link: "/en/about/index" }, { text: "The Project", link: "/en/about/project" }, { text: "Support / QRIS", link: "/en/about/support" }] }],
   },
