@@ -11,9 +11,9 @@ Complete change history of **Oktanetflow**, systematically tracked from the repo
 | Metric | Value | Notes |
 |---|---|---|
 | **Total Recorded Commits** | **266 commits** | 169 standard commits + 97 merge commits (excluding 2 local `refs/stash` objects on `2026-04-22`) |
-| **Branch Coverage** | **33 branches** | `main`, `development`, `staging`, and 30 `feature/*` branches (+ local pointer `br` at `39f4dbf`) |
-| **Active Timeline** | **2026-01-22 to 2026-12-02** | 43 active commit dates across 6 development phases |
-| **Integration & Release** | **262 on `main` · 4 unmerged** | Pull Requests `#1`–`#94` (where merged in Git) and public tag [`v1.0.0-beta`](https://github.com/Dimas-oktavian17/oktanetflow/releases/tag/v1.0.0-beta) |
+| **Branch Coverage** | **34 branches** | `main`, `development`, `development-migration-v2`, `staging`, and 30 `feature/*` branches (+ local pointer `br` at `39f4dbf`) |
+| **Active Timeline** | **2026-01-22 to 2026-12-08** | 44+ active commit dates across 7 development phases |
+| **Integration & Release** | **262+ on `main` · v2.0.0 Migration** | Previous release [`v1.0.0-beta`](https://github.com/Dimas-oktavian17/oktanetflow/releases/tag/v1.0.0-beta) → upgraded to **`v2.0.0`** (`oktaflow.web.id` multi-subdomain ecosystem) |
 
 ### Branching Workflow
 
@@ -54,12 +54,21 @@ Beyond listing commits, this section records *why* pivotal engineering decisions
 ### 6. Local-First Learning Ecosystem (`SPEC-03`–`SPEC-08`) & `.deb`/`.rhel` v2 Scanners (Nov – Dec 2026)
 - **Decision**: Kept `classic` as default theme while layering opt-in gradient themes, zero-copyright Web Audio Lo-Fi + browser TTS Study Studio, lazy-loaded YouTube facade cards, local-storage progress/notes, desktop RJ-45 companion, and QRIS open donations ([`/en/about/support`](/en/about/support)). Simultaneously split server hardware scanning into dedicated `.deb` and `.rhel` v2 scripts.
 
-## Branch Tracking Index (All 33 Branches)
+### 7. Multi-Subdomain Ecosystem Migration `oktaflow.web.id` (`v1.0.0-beta` → `v2.0.0`, Dec 2026)
+- **Context**: Expanding notes across multiple disciplines (Networking, Sysadmin, Hosting, Data Engineering, Motion Editing, and Fitness) inside a single navigation tree dilutes focus, whereas splitting into 7 separate repositories duplicates dependencies and slows UI maintenance.
+- **Decision (`SPEC-10`)**:
+  - Kept `docs/` completely intact for `net.oktaflow.web.id` and legacy fallback (`oktanetflow.vercel.app`) without altering existing networking content or directory structure.
+  - Added `sites/{root,sys,host,data,edit,fit}/` sharing one unified VitePress 2 + Tailwind CSS v4 + Reka UI theme (`docs/.vitepress/theme/`), complete with `SubdomainSwitcher.vue` and WIP (`soon`) fallback banners.
+  - Isolated content data packs only (companion sprites/quotes, Lo-Fi track playlists, glossary, quick quizzes, CLI comparator, beginner roadmap, home CLI ticker, video catalog, tour welcome copy, and per-field `localStorage` namespacing while keeping `oktanetflow:*` intact on `net`).
+  - Bound `*.oktaflow.web.id` dynamically to one Vercel project via Cloudflare wildcard DNS (`*`) + Cloudflare Worker edge router (`infra/cloudflare/worker.ts`) and `vercel.json`.
+
+## Branch Tracking Index (All 34 Branches)
 
 Use this matrix to track every branch in the repository, its merge status on `main`, active commit dates, associated PRs, and direct jump links to the full commit ledger.
 
 | Branch | Status | Date Range | Commits (Std / Merge) | Pull Requests | Timeline Section |
 |---|---|---|---|---|---|
+| `development-migration-v2` | <Badge type="tip" text="v2.0.0 Active" /> | 2026-12-08 | `SPEC-10` Multi-Subdomain Migration | PR #95+ | [View v2 phase](#phase-7-multi-subdomain-ecosystem-migration-v1-0-0-beta-→-v2-0-0-december-2026) |
 | `main` | <Badge type="info" text="Production" /> | 2026-01-22 .. 2026-12-02 | 77 (44 / 33) | PR #2–#94 | [View commits](#2026-12-02-·-main-—-spec-04-to-spec-08-sprint-pull-backup-optimization) |
 | `development` (incl. local `br`) | <Badge type="info" text="Integration" /> | 2026-02-04 .. 2026-12-02 | 69 (25 / 44) | PR #1–#94 | [View commits](#2026-12-02-·-feature-languages-→-development-→-main-pr-93-pr-94-—-spec-01–03) |
 | `staging` | <Badge type="warning" text="18 Merged · 1 Local" /> | 2026-03-06 .. 2026-08-10 | 19 (1 / 18) | PR #10–#71 | [View commits](#2026-07-28-to-2026-08-10-·-feature-dynamic-routing-development-staging-→-main-pr-68–-71-main) |
@@ -93,6 +102,15 @@ Use this matrix to track every branch in the repository, its merge status on `ma
 | `feature/tcp-udp` | <Badge type="tip" text="Merged" /> | 2026-02-05 .. 2026-02-14 | 7 (6 / 1) | #4 | [View commits](#2026-02-05-to-2026-02-15-·-feature-tcp-udp-feature-switch-consepts-pr-4–-7) |
 | `feature/internalization` | <Badge type="tip" text="Merged" /> | 2026-02-04 | 4 (4 / 0) | #1 | [View commits](#2026-02-04-to-2026-02-05-·-tag-v1-0-0-beta-initial-i18n-core-pages-pr-1–-3) |
 | `feature/tools/vlsm` | <Badge type="warning" text="Unmerged" /> | 2026-04-01 .. 2026-04-06 | 3 (3 / 0) | - | [View commits](#2026-04-01-to-2026-04-06-·-feature-tools-vlsm-unmerged-superseded-by-spec-02) |
+
+## Phase 7: Multi-Subdomain Ecosystem Migration (`v1.0.0-beta` → `v2.0.0`, December 2026)
+
+### 2026-12-08 · development-migration-v2 — Oktaflow v2.0.0 Release (`SPEC-10`)
+
+- **Version Upgrade (`beta` → `v2.0.0`)**: Replaced the `Versi Beta` / `Beta Version` footer branding and rolled out the **Single Codebase, Multi-Subdomain** architecture for `oktaflow.web.id` with zero changes to original `docs/` content.
+- **Shared Platform & Switcher**: Added `docs/.vitepress/shared/` (`subdomains.ts`, `contentResolver.ts`, `createFieldConfig.ts`), navbar `SubdomainSwitcher.vue` (Reka UI), and `WipBanner.vue`.
+- **Content-Based Isolation**: Isolated companion sprites & quotes (`companion/`), Lo-Fi track metadata (`study-studio/lofi/`), Glossary/Quiz/CLI Matrix/Roadmap (`learning/`), Home CLI ticker, video catalog, tour copy (`tour/`), and per-field `localStorage` keys (default fallback to `net`).
+- **Field Scaffolding & Dynamic Deployment**: Added `sites/{root,sys,host,data,edit,fit}/` with 1:1 `id`/`en` parity and WIP (`soon`) fallbacks, `scripts/switch.mjs` & `scripts/build-vercel.mjs`, `vercel.json` (`oktanetflow.vercel.app` → `net` fallback), and Cloudflare wildcard Worker `infra/cloudflare/worker.ts`.
 
 ## Phase 6: Bilingual Architecture, Interactive Suite (SPEC-01–08) & Proxmox Bash TUI (December 2026)
 

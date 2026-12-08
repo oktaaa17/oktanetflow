@@ -11,9 +11,9 @@ Riwayat perubahan lengkap proyek **Oktanetflow** yang dilacak langsung dari riwa
 | Metrik | Nilai | Keterangan |
 |---|---|---|
 | **Total Commit Tercatat** | **266 commit** | 169 commit standar + 97 commit merge (tidak termasuk 2 objek lokal `refs/stash` pada `2026-04-22`) |
-| **Cakupan Branch** | **33 branch** | `main`, `development`, `staging`, serta 30 branch `feature/*` (+ pointer lokal `br` di `39f4dbf`) |
-| **Rentang Waktu Aktif** | **2026-01-22 s.d. 2026-12-02** | 43 hari aktif lintas 6 fase pengembangan |
-| **Status Integrasi & Rilis** | **262 di `main` · 4 belum digabung** | Pull Request `#1`–`#94` (yang tercatat pada histori merge) serta tag rilis [`v1.0.0-beta`](https://github.com/Dimas-oktavian17/oktanetflow/releases/tag/v1.0.0-beta) |
+| **Cakupan Branch** | **34 branch** | `main`, `development`, `development-migration-v2`, `staging`, serta 30 branch `feature/*` (+ pointer lokal `br` di `39f4dbf`) |
+| **Rentang Waktu Aktif** | **2026-01-22 s.d. 2026-12-08** | 44+ hari aktif lintas 7 fase pengembangan |
+| **Status Integrasi & Rilis** | **262+ di `main` · v2.0.0 Migrasi** | Rilis sebelumnya [`v1.0.0-beta`](https://github.com/Dimas-oktavian17/oktanetflow/releases/tag/v1.0.0-beta) → peningkatan ke **`v2.0.0`** (ekosistem multi-subdomain `oktaflow.web.id`) |
 
 ### Alur Integrasi Branch
 
@@ -54,12 +54,21 @@ Selain mencatat daftar commit, bagian ini mendokumentasikan alasan (*why*), bata
 ### 6. Ekosistem Belajar Lokal-Pertama (`SPEC-03`–`SPEC-08`) & Pemecahan Scanner `.deb`/`.rhel` v2 (Nov – Des 2026)
 - **Keputusan**: Mempertahankan tema `classic` sebagai bawaan sembari menambahkan tema gradien opsional, Study Studio (synth Web Audio Lo-Fi bebas hak cipta + TTS browser), kartu YouTube lazy-facade, progres/catatan lokal, maskot desktop RJ-45, dan halaman donasi QRIS ([`/about/support`](/about/support)). Di sisi infrastruktur, pemindaian hardware server dipecah menjadi skrip khusus `.deb` dan `.rhel` v2.
 
-## Indeks Pelacakan Branch (Seluruh 33 Branch)
+### 7. Migrasi Ekosistem Multi-Subdomain `oktaflow.web.id` (`v1.0.0-beta` → `v2.0.0`, Des 2026)
+- **Konteks**: Pengembangan catatan lintas bidang (Networking, Sysadmin, Hosting, Data Engineering, Motion Editing, dan Fitness) berisiko mengaburkan fokus profil jika disatukan dalam satu navigasi, sementara pemisahan ke 7 repositori berbeda akan menggandakan dependensi dan menyulitkan pemeliharaan UI.
+- **Keputusan (`SPEC-10`)**:
+  - Mempertahankan `docs/` secara utuh untuk `net.oktaflow.web.id` dan *fallback* domain lama (`oktanetflow.vercel.app`) tanpa mengubah konten ataupun struktur dokumentasi jaringan yang sudah ada.
+  - Menambahkan `sites/{root,sys,host,data,edit,fit}/` yang berbagi satu tema VitePress 2 + Tailwind CSS v4 + Reka UI (`docs/.vitepress/theme/`), lengkap dengan pengalih subdomain `SubdomainSwitcher.vue` dan *fallback* halaman WIP (`soon`).
+  - Menerapkan isolasi berbasis konten saja (sprite teman layar, daftar lagu Lo-Fi, kamus, kuis cepat, komparator CLI, peta jalan, ticker beranda, katalog video, copy tur, serta penamaan ulang `localStorage` per bidang dengan menjaga key `oktanetflow:*` milik `net`).
+  - Mengikat seluruh `*.oktaflow.web.id` secara dinamis ke satu proyek Vercel melalui wildcard DNS Cloudflare (`*`) + Cloudflare Worker edge router (`infra/cloudflare/worker.ts`) serta `vercel.json`.
+
+## Indeks Pelacakan Branch (Seluruh 34 Branch)
 
 Gunakan matriks ini untuk melacak seluruh branch di repositori, status penggabungannya ke `main`, rentang tanggal aktif, Pull Request terkait, dan tautan langsung menuju daftar commit.
 
 | Branch | Status | Rentang Tanggal | Jumlah Commit (Standar / Merge) | Pull Request | Bagian Linimasa |
 |---|---|---|---|---|---|
+| `development-migration-v2` | <Badge type="tip" text="v2.0.0 Active" /> | 2026-12-08 | `SPEC-10` Migrasi Multi-Subdomain | PR #95+ | [Lihat fase v2](#fase-7-migrasi-ekosistem-multi-subdomain-v1-0-0-beta-→-v2-0-0-desember-2026) |
 | `main` | <Badge type="info" text="Production" /> | 2026-01-22 .. 2026-12-02 | 77 (44 / 33) | PR #2–#94 | [Lihat commit](#2026-12-02-·-main-—-sprint-spec-04-s-d-spec-08-optimasi-pull-backup) |
 | `development` (termasuk ref `br`) | <Badge type="info" text="Integration" /> | 2026-02-04 .. 2026-12-02 | 69 (25 / 44) | PR #1–#94 | [Lihat commit](#2026-12-02-·-feature-languages-→-development-→-main-pr-93-pr-94-—-spec-01–03) |
 | `staging` | <Badge type="warning" text="18 Merged · 1 Lokal" /> | 2026-03-06 .. 2026-08-10 | 19 (1 / 18) | PR #10–#71 | [Lihat commit](#2026-07-28-s-d-2026-08-10-·-feature-dynamic-routing-development-staging-→-main-pr-68–-71-main) |
@@ -93,6 +102,15 @@ Gunakan matriks ini untuk melacak seluruh branch di repositori, status penggabun
 | `feature/tcp-udp` | <Badge type="tip" text="Merged" /> | 2026-02-05 .. 2026-02-14 | 7 (6 / 1) | #4 | [Lihat commit](#2026-02-05-s-d-2026-02-15-·-feature-tcp-udp-feature-switch-consepts-pr-4–-7) |
 | `feature/internalization` | <Badge type="tip" text="Merged" /> | 2026-02-04 | 4 (4 / 0) | #1 | [Lihat commit](#2026-02-04-s-d-2026-02-05-·-tag-v1-0-0-beta-i18n-awal-fondasi-konten-pr-1–-3) |
 | `feature/tools/vlsm` | <Badge type="warning" text="Belum Digabung" /> | 2026-04-01 .. 2026-04-06 | 3 (3 / 0) | - | [Lihat commit](#2026-04-01-s-d-2026-04-06-·-feature-tools-vlsm-belum-digabung-superseded-by-spec-02) |
+
+## Fase 7: Migrasi Ekosistem Multi-Subdomain (`v1.0.0-beta` → `v2.0.0`, Desember 2026)
+
+### 2026-12-08 · development-migration-v2 — Rilis Oktaflow v2.0.0 (`SPEC-10`)
+
+- **Peningkatan Versi (`beta` → `v2.0.0`)**: Menggantikan penanda `Versi Beta` / `Beta Version` pada footer dan merilis arsitektur **Single Codebase, Multi-Subdomain** untuk `oktaflow.web.id` tanpa mengubah konten asli `docs/`.
+- **Platform Bersama & Switcher**: Menambahkan `docs/.vitepress/shared/` (`subdomains.ts`, `contentResolver.ts`, `createFieldConfig.ts`), komponen navbar `SubdomainSwitcher.vue` (Reka UI), serta `WipBanner.vue`.
+- **Isolasi Berbasis Konten**: Mengisolasi data sprite & kutipan teman layar (`companion/`), daftar trek Lo-Fi (`study-studio/lofi/`), Kamus/Quiz/CLI Matrix/Roadmap (`learning/`), Home CLI ticker, katalog video, copy tur (`tour/`), serta namespace `localStorage` per subdomain (dengan fallback default ke `net`).
+- **Scaffolding Bidang & Otomasi Deploy**: Menambahkan `sites/{root,sys,host,data,edit,fit}/` dengan paritas dwibahasa `id`/`en` dan status WIP (`soon`), skrip `scripts/switch.mjs` & `scripts/build-vercel.mjs`, konfigurasi `vercel.json` (fallback `oktanetflow.vercel.app` → `net`), serta edge router wildcard Cloudflare `infra/cloudflare/worker.ts`.
 
 ## Fase 6: Ekosistem Dwibahasa, Suite Interaktif (SPEC-01–08) & Proxmox Bash TUI (Desember 2026)
 
