@@ -3,8 +3,11 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const DOCS_ROOT = path.resolve(import.meta.dirname, "../../..");
+const REPO_ROOT = path.resolve(DOCS_ROOT, "..");
+const SITES_ROOT = path.join(REPO_ROOT, "sites");
 const PUBLIC_ROOT = path.join(DOCS_ROOT, "public");
 const EN_ROOT = path.join(DOCS_ROOT, "en");
+const FIELD_SITE_KEYS = ["root", "sys", "host", "data", "edit", "fit"] as const;
 
 const EXCLUDED_DIRS = new Set([
   ".vitepress",
@@ -106,6 +109,46 @@ describe("i18n documentation parity and hygiene", () => {
           fs.existsSync(diskPath),
           `${file} references missing public asset ${assetUrl}`
         ).toBe(true);
+      }
+    }
+  });
+
+  it("maintains 1:1 ID/EN parity, valid frontmatter, and /en/ link prefixes across all sites/*", () => {
+    const markdownLinkRe =
+      /\]\((\/(?:guide|hub|ecosystem|automation|platforms|pipelines|motion-lab|programs|tools|about)\/[^)\s]+)\)/g;
+
+    for (const siteKey of FIELD_SITE_KEYS) {
+      const siteDir = path.join(SITES_ROOT, siteKey);
+      const siteEnDir = path.join(siteDir, "en");
+      expect(fs.existsSync(siteDir), `Missing sites/${siteKey}`).toBe(true);
+      expect(fs.existsSync(siteEnDir), `Missing sites/${siteKey}/en`).toBe(true);
+
+      const idPages = collectMarkdownFiles(siteDir, true).map((f) =>
+        path.relative(siteDir, f).replace(/\\/g, "/")
+      );
+      const enPages = collectMarkdownFiles(siteEnDir, false).map((f) =>
+        path.relative(siteEnDir, f).replace(/\\/g, "/")
+      );
+
+      expect(idPages.length).toBeGreaterThanOrEqual(4);
+      expect(enPages.slice().sort()).toEqual(idPages.slice().sort());
+
+      for (const rel of idPages) {
+        const content = fs.readFileSync(path.join(siteDir, rel), "utf8");
+        const badgeMatches = content.match(/<Badge\b[^>]*>/g) ?? [];
+        for (const tag of badgeMatches) {
+          expect(tag, `sites/${siteKey}/${rel} malformed Badge`).toMatch(/\/>$/);
+        }
+      }
+
+      for (const rel of enPages) {
+        const content = fs.readFileSync(path.join(siteEnDir, rel), "utf8");
+        let match: RegExpExecArray | null;
+        while ((match = markdownLinkRe.exec(content)) !== null) {
+          throw new Error(
+            `sites/${siteKey}/en/${rel} has unprefixed internal link ${match[1]}`
+          );
+        }
       }
     }
   });
