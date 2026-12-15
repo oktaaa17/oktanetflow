@@ -47,6 +47,7 @@ DRY_RUN=0
 AUTO_YES=0
 
 CLI_HOST_SET=0
+CLI_PORT_SET=0
 CLI_USER_SET=0
 CLI_RDIR_SET=0
 CLI_LDIR_SET=0
@@ -141,7 +142,7 @@ parse_args() {
             -P|--port)
                 [[ $# -lt 2 ]] && { echo "[ERROR] Missing value for $1" >&2; exit 2; }
                 [[ "$2" =~ ^[0-9]+$ ]] || { echo "[ERROR] Invalid port: $2" >&2; exit 2; }
-                REMOTE_PORT="$2"; shift 2 ;;
+                REMOTE_PORT="$2"; CLI_PORT_SET=1; shift 2 ;;
             -u|--user)
                 [[ $# -lt 2 ]] && { echo "[ERROR] Missing value for $1" >&2; exit 2; }
                 REMOTE_USER="$2"; CLI_USER_SET=1; shift 2 ;;
@@ -539,33 +540,102 @@ normalize_date_token() {
 }
 
 # ==============================================================================
+# FAST PRE-FLIGHT TCP REACHABILITY CHECK (Avoids 46s+ of doomed SSH timeouts)
+# ==============================================================================
+check_tcp_reachable() {
+    local host="$1"
+    local port="$2"
+    local wait_sec="${3:-3}"
+
+    # Optional bypass for ProxyJump / SSH config aliases / local mock tests
+    if [[ "${PVE_PULL_SKIP_TCP_CHECK:-0}" == "1" ]]; then
+        return 0
+    fi
+
+    if command -v timeout >/dev/null 2>&1; then
+        timeout "${wait_sec}" bash -c "exec 3<>/dev/tcp/${host}/${port}" >/dev/null 2>&1
+        return $?
+    elif command -v nc >/dev/null 2>&1; then
+        nc -z -w "${wait_sec}" "${host}" "${port}" >/dev/null 2>&1
+        return $?
+    fi
+    return 0
+}
+
+# ==============================================================================
 # INTERACTIVE TUI STEPS
 # ==============================================================================
 collect_connection_inputs() {
-    if (( CLI_HOST_SET == 0 )); then
-        while [[ -z "${REMOTE_HOST}" ]]; do
-            REMOTE_HOST=$(tui_inputbox "Step 1/5: Remote Source Host" \
-                "Enter Remote Proxmox Hostname or IPv4 Address:" \
+    while true; do
+        if (( CLI_HOST_SET == 0 )); then
+            local host_in=""
+            host_in=$(tui_inputbox "Step 1/5: Remote Source Host" \
+                "Enter Remote Proxmox Hostname or IPv4 (supports host:port, e.g. 10.0.0.10 or 10.0.0.10:2222):" \
                 "${REMOTE_HOST:-10.0.0.10}") || { echo -e "${YELLOW}[*] Cancelled by user.${NC}"; exit 0; }
-            REMOTE_HOST="${REMOTE_HOST// /}"
-        done
-    fi
+            host_in="${host_in// /}"
+            [[ -z "${host_in}" ]] && continue
 
-    if (( CLI_USER_SET == 0 )); then
+            # Support host:port shorthand automatically
+            if [[ "${host_in}" =~ ^([^:]+):([0-9]+)$ ]]; then
+                REMOTE_HOST="${BASH_REMATCH[1]}"
+                REMOTE_PORT="${BASH_REMATCH[2]}"
+                CLI_PORT_SET=1
+            else
+                REMOTE_HOST="${host_in}"
+            fi
+        fi
+
+        if (( CLI_PORT_SET == 0 && AUTO_YES == 0 )); then
+            local port_in=""
+            port_in=$(tui_inputbox "Step 1b/5: Remote SSH Port" \
+                "Enter SSH port on ${REMOTE_HOST}:" \
+                "${REMOTE_PORT}") || { echo -e "${YELLOW}[*] Cancelled by user.${NC}"; exit 0; }
+            port_in="${port_in// /}"
+            if [[ "${port_in}" =~ ^[0-9]+$ ]] && (( 10#${port_in} >= 1 && 10#${port_in} <= 65535 )); then
+                REMOTE_PORT="${port_in}"
+            else
+                tui_msgbox "Invalid SSH Port" "Port must be an integer between 1 and 65535."
+                continue
+            fi
+        fi
+
+        # Fast 3-second TCP probe before waiting on SSH ControlMaster / rsync retries
+        if check_tcp_reachable "${REMOTE_HOST}" "${REMOTE_PORT}" 3; then
+            break
+        fi
+
+        if (( AUTO_YES == 1 )) || [[ "${TUI_BIN}" == "none" ]]; then
+            echo -e "${RED}[ERROR] TCP connection to ${REMOTE_HOST}:${REMOTE_PORT} timed out (3s).${NC}" >&2
+            echo -e "${YELLOW}[HINT] Check network routing/VLAN, remote firewall (ufw/pve-firewall), or SSH port (-P <PORT>).${NC}" >&2
+            exit 255
+        fi
+
+        if tui_yesno "Remote Host Unreachable (${REMOTE_HOST}:${REMOTE_PORT})" \
+            "TCP connection to ${REMOTE_HOST} port ${REMOTE_PORT} timed out after 3 seconds.\n\nPossible causes:\n  - Wrong IP address or custom SSH port\n  - Firewall / VLAN / routing blocking port ${REMOTE_PORT}\n  - Remote server is down or sshd is stopped\n\nSelect YES to edit Host/Port and retry, or NO to abort."; then
+            CLI_HOST_SET=0
+            CLI_PORT_SET=0
+            continue
+        else
+            echo -e "${YELLOW}[*] Aborted: ${REMOTE_HOST}:${REMOTE_PORT} unreachable.${NC}"
+            exit 255
+        fi
+    done
+
+    if (( CLI_USER_SET == 0 && AUTO_YES == 0 )); then
         REMOTE_USER=$(tui_inputbox "Step 2/5: Remote SSH User" \
             "Enter SSH username on ${REMOTE_HOST} (port ${REMOTE_PORT}):" \
             "${REMOTE_USER}") || { echo -e "${YELLOW}[*] Cancelled by user.${NC}"; exit 0; }
         REMOTE_USER="${REMOTE_USER// /}"
     fi
 
-    if (( CLI_RDIR_SET == 0 )); then
+    if (( CLI_RDIR_SET == 0 && AUTO_YES == 0 )); then
         REMOTE_DIR=$(tui_inputbox "Step 3/5: Remote Source Directory" \
             "Enter remote Proxmox backup directory path on ${REMOTE_HOST}:" \
             "${REMOTE_DIR}") || { echo -e "${YELLOW}[*] Cancelled by user.${NC}"; exit 0; }
         REMOTE_DIR="${REMOTE_DIR%/}"
     fi
 
-    if (( CLI_LDIR_SET == 0 )); then
+    if (( CLI_LDIR_SET == 0 && AUTO_YES == 0 )); then
         LOCAL_DIR=$(tui_inputbox "Step 4/5: Local Destination Directory" \
             "Enter local storage path where pulled backups will be saved:" \
             "${LOCAL_DIR}") || { echo -e "${YELLOW}[*] Cancelled by user.${NC}"; exit 0; }
@@ -765,6 +835,11 @@ run_rsync_with_retries() {
 
     while (( attempt <= MAX_RETRIES )); do
         if (( attempt > 0 )); then
+            # Avoid blind retry loops if the remote SSH port is completely unreachable
+            if ! check_tcp_reachable "${REMOTE_HOST}" "${REMOTE_PORT}" 3; then
+                log_msg "${RED}[ABORT RETRY] Remote ${REMOTE_HOST}:${REMOTE_PORT} is unreachable (TCP timeout). Stopping retries.${NC}"
+                return "${rc}"
+            fi
             log_msg "${YELLOW}[RETRY ${attempt}/${MAX_RETRIES}] Resuming interrupted rsync transfer in 5s...${NC}"
             sleep 5
         fi
@@ -772,7 +847,6 @@ run_rsync_with_retries() {
             return 0
         else
             rc=$?
-            # Exit code 23/24/30/255 are transient/partial network errors worth retrying
             if (( attempt < MAX_RETRIES )); then
                 (( ++attempt ))
                 continue
@@ -1002,7 +1076,7 @@ main() {
     log_msg "${CYAN}${BRAND_HEADER}${NC}"
     log_msg "${BOLD}${BLUE}============================================================================${NC}"
 
-    if (( AUTO_YES == 0 && TUI_BIN != "none" )); then
+    if (( AUTO_YES == 0 )) && [[ "${TUI_BIN}" != "none" ]]; then
         local recent_files
         recent_files=$(ls -lht "${LOCAL_DIR}" 2>/dev/null | grep -E 'vma|tar|log|notes' | head -n 8 || true)
         local final_report
