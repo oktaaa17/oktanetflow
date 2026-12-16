@@ -111,7 +111,10 @@ export default defineConfig({
                 text: "Berdasarkan Perangkat",
                 items: [
                   { text: "Cisco Mastery", link: "/ecosystem/cisco/index" },
-                  { text: "MikroTik Essentials", link: "/ecosystem/mikrotik/index" },
+                  {
+                    text: "MikroTik Essentials",
+                    link: "/ecosystem/mikrotik/index",
+                  },
                   { text: "Juniper Lab", link: "/ecosystem/juniper/index" },
                   { text: "Ruijie Lab", link: "/ecosystem/ruijie/index" },
                 ],
@@ -130,7 +133,10 @@ export default defineConfig({
                   { text: "Virtualisasi & Cloud", link: "/infra/vm/index" },
                   { text: "Manajemen Server", link: "/infra/server/index" },
                   { text: "Perangkat Keras", link: "/infra/hardware/index" },
-                  { text: "Perangkat Lunak & Utilitas", link: "/infra/software/index" },
+                  {
+                    text: "Perangkat Lunak & Utilitas",
+                    link: "/infra/software/index",
+                  },
                 ],
               },
             ],
@@ -147,7 +153,10 @@ export default defineConfig({
                   { text: "Komparator CLI", link: "/tools/cli-reference" },
                   { text: "Kamus Pemula", link: "/tools/glossary" },
                   { text: "RDP Wrapper", link: "/tools/rdp-wrapper" },
-                  { text: "Bootable USB Installer", link: "/tools/bootable-usb" },
+                  {
+                    text: "Bootable USB Installer",
+                    link: "/tools/bootable-usb",
+                  },
                   { text: "sshm (SSH Manager)", link: "/tools/sshm" },
                 ],
               },
@@ -182,7 +191,10 @@ export default defineConfig({
             {
               text: "Layer 2",
               items: [
-                { text: "Konsep Switch", link: "/guide/layer-2/switch-concept" },
+                {
+                  text: "Konsep Switch",
+                  link: "/guide/layer-2/switch-concept",
+                },
                 { text: "Konsep VLAN", link: "/guide/layer-2/vlans" },
                 { text: "STP (Spanning Tree)", link: "/guide/layer-2/stp" },
               ],
@@ -191,8 +203,14 @@ export default defineConfig({
               text: "Layer 3",
               items: [
                 { text: "Konsep Routing", link: "/guide/layer-3/routing" },
-                { text: "Static Routing", link: "/guide/layer-3/static-routing" },
-                { text: "Dynamic Routing", link: "/guide/layer-3/dynamic-routing" },
+                {
+                  text: "Static Routing",
+                  link: "/guide/layer-3/static-routing",
+                },
+                {
+                  text: "Dynamic Routing",
+                  link: "/guide/layer-3/dynamic-routing",
+                },
               ],
             },
           ],
@@ -203,7 +221,10 @@ export default defineConfig({
               items: [
                 { text: "Ringkasan", link: "/ecosystem/index" },
                 { text: "Cisco Mastery", link: "/ecosystem/cisco/index" },
-                { text: "MikroTik Essentials", link: "/ecosystem/mikrotik/index" },
+                {
+                  text: "MikroTik Essentials",
+                  link: "/ecosystem/mikrotik/index",
+                },
                 { text: "Juniper Lab", link: "/ecosystem/juniper/index" },
                 { text: "Ruijie Lab", link: "/ecosystem/ruijie/index" },
               ],
@@ -275,7 +296,9 @@ export default defineConfig({
             {
               text: "MikroTik Essentials",
               collapsed: false,
-              items: [{ text: "Pengenalan", link: "/ecosystem/mikrotik/index" }],
+              items: [
+                { text: "Pengenalan", link: "/ecosystem/mikrotik/index" },
+              ],
             },
             {
               base: "/ecosystem/mikrotik/labs/",
@@ -346,8 +369,8 @@ export default defineConfig({
                   collapsed: false,
                   items: [
                     {
-                      text: "Lab 01: Static Routing",
-                      link: "routers/lab-01-junos-static-routing",
+                      text: "Lab 01: Point-to-Point Routing",
+                      link: "routers/lab-01-junos-ptp-routing",
                     },
                     {
                       text: "Lab 02: OSPF Single-Area",
@@ -403,7 +426,10 @@ export default defineConfig({
                 { text: "Virtualisasi & Cloud", link: "/infra/vm/index" },
                 { text: "Manajemen Server", link: "/infra/server/index" },
                 { text: "Perangkat Keras", link: "/infra/hardware/index" },
-                { text: "Perangkat Lunak & Utilitas", link: "/infra/software/index" },
+                {
+                  text: "Perangkat Lunak & Utilitas",
+                  link: "/infra/software/index",
+                },
               ],
             },
           ],
@@ -717,9 +743,7 @@ export default defineConfig({
           {
             text: "Docs",
             activeMatch: "^/en/guide/",
-            items: [
-              { text: "Guide Overview", link: "/en/guide/introduction" },
-            ],
+            items: [{ text: "Guide Overview", link: "/en/guide/introduction" }],
           },
           {
             text: "Ecosystem",
@@ -998,8 +1022,8 @@ export default defineConfig({
                   collapsed: false,
                   items: [
                     {
-                      text: "Lab 01: Static Routing",
-                      link: "routers/lab-01-junos-static-routing",
+                      text: "Lab 01: Point-to-Point Routing",
+                      link: "routers/lab-01-junos-ptp-routing",
                     },
                     {
                       text: "Lab 02: OSPF Single-Area",
@@ -1316,7 +1340,10 @@ export default defineConfig({
                 { text: "CLI Comparator", link: "/en/tools/cli-reference" },
                 { text: "Glossary", link: "/en/tools/glossary" },
                 { text: "RDP Wrapper", link: "/en/tools/rdp-wrapper" },
-                { text: "Bootable USB Installer", link: "/en/tools/bootable-usb" },
+                {
+                  text: "Bootable USB Installer",
+                  link: "/en/tools/bootable-usb",
+                },
                 { text: "sshm (SSH Manager)", link: "/en/tools/sshm" },
               ],
             },
