@@ -3,6 +3,6 @@ main = "infra/cloudflare/worker.ts"
 compatibility_date = "2026-12-01"
 
 routes = [
-  { pattern = "oktaflow.web.id/*", zone_name = "oktaflow.web.id" },
-  { pattern = "*.oktaflow.web.id/*", zone_name = "oktaflow.web.id" }
+    { pattern = "oktaflow.web.id/*", zone_name = "oktaflow.web.id" },
+    { pattern = "*.oktaflow.web.id/*", zone_name = "oktaflow.web.id" },
 ]
