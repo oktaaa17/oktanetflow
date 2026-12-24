@@ -1,38 +1,38 @@
-import { defineComponent, h, nextTick, onMounted, watch } from "vue";
+import { defineAsyncComponent, defineComponent, h, nextTick, onMounted, watch } from "vue";
 import type { Theme } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import { useData, useRoute } from "vitepress";
-import { createMermaidRenderer } from "vitepress-mermaid-renderer";
 import { Button } from "./components/ui/button";
 import SubdomainSwitcher from "./components/SubdomainSwitcher.vue";
 import WipBanner from "./components/WipBanner.vue";
-import VlsmCalc from "./components/VlsmCalc.vue";
 import { useAppearancePrefs } from "./features/appearance/composables/useAppearancePrefs";
-import Rj45Companion from "./features/companion/components/Rj45Companion.vue";
-import CursorGlow from "./features/cursor-glow/components/CursorGlow.vue";
-import HeroNetworkCanvas from "./features/home-fx/components/HeroNetworkCanvas.vue";
 import HomeCliTicker from "./features/home-fx/components/HomeCliTicker.vue";
-import StudyMiniDock from "./features/study-studio/components/StudyMiniDock.vue";
 import StudyStudioLauncher from "./features/study-studio/components/StudyStudioLauncher.vue";
-import ArticleTtsBar from "./features/study-studio/tts/ArticleTtsBar.vue";
-import SupportDonations from "./features/support/components/SupportDonations.vue";
-import VideoCard from "./features/videos/components/VideoCard.vue";
-import VideoGrid from "./features/videos/components/VideoGrid.vue";
-import BeginnerPathCard from "./features/learning/components/BeginnerPathCard.vue";
-import CliReferenceTool from "./features/learning/components/CliReferenceTool.vue";
-import GlossaryTool from "./features/learning/components/GlossaryTool.vue";
-import LabProgressBanner from "./features/learning/components/LabProgressBanner.vue";
-import QuickQuiz from "./features/learning/components/QuickQuiz.vue";
 import ResumeLessonBanner from "./features/learning/components/ResumeLessonBanner.vue";
-import StudyNotesCard from "./features/learning/components/StudyNotesCard.vue";
-import TrackProgressSummary from "./features/learning/components/TrackProgressSummary.vue";
 import ZenExitPill from "./features/learning/components/ZenExitPill.vue";
 import { useBeginnerSpace } from "./features/learning/composables/useBeginnerSpace";
 import TourLauncher from "./features/tour/components/TourLauncher.vue";
-import TourOverlay from "./features/tour/components/TourOverlay.vue";
 import ImageViewerP from "@davidingplus/vitepress-image-viewer";
 import "@davidingplus/vitepress-image-viewer/style.css";
 import "./style.css";
+
+const VlsmCalc = defineAsyncComponent(() => import("./components/VlsmCalc.vue"));
+const Rj45Companion = defineAsyncComponent(() => import("./features/companion/components/Rj45Companion.vue"));
+const CursorGlow = defineAsyncComponent(() => import("./features/cursor-glow/components/CursorGlow.vue"));
+const HeroNetworkCanvas = defineAsyncComponent(() => import("./features/home-fx/components/HeroNetworkCanvas.vue"));
+const StudyMiniDock = defineAsyncComponent(() => import("./features/study-studio/components/StudyMiniDock.vue"));
+const ArticleTtsBar = defineAsyncComponent(() => import("./features/study-studio/tts/ArticleTtsBar.vue"));
+const SupportDonations = defineAsyncComponent(() => import("./features/support/components/SupportDonations.vue"));
+const VideoCard = defineAsyncComponent(() => import("./features/videos/components/VideoCard.vue"));
+const VideoGrid = defineAsyncComponent(() => import("./features/videos/components/VideoGrid.vue"));
+const BeginnerPathCard = defineAsyncComponent(() => import("./features/learning/components/BeginnerPathCard.vue"));
+const CliReferenceTool = defineAsyncComponent(() => import("./features/learning/components/CliReferenceTool.vue"));
+const GlossaryTool = defineAsyncComponent(() => import("./features/learning/components/GlossaryTool.vue"));
+const LabProgressBanner = defineAsyncComponent(() => import("./features/learning/components/LabProgressBanner.vue"));
+const QuickQuiz = defineAsyncComponent(() => import("./features/learning/components/QuickQuiz.vue"));
+const StudyNotesCard = defineAsyncComponent(() => import("./features/learning/components/StudyNotesCard.vue"));
+const TrackProgressSummary = defineAsyncComponent(() => import("./features/learning/components/TrackProgressSummary.vue"));
+const TourOverlay = defineAsyncComponent(() => import("./features/tour/components/TourOverlay.vue"));
 
 const OktanetflowLayout = defineComponent({
   name: "OktanetflowLayout",
@@ -42,7 +42,10 @@ const OktanetflowLayout = defineComponent({
     const { prefs, activeThemeMeta } = useAppearancePrefs();
     const { recordVisit } = useBeginnerSpace();
 
-    const initMermaid = () => {
+    const initMermaid = async () => {
+      if (typeof document === "undefined") return;
+      if (!document.querySelector(".mermaid, pre > code.language-mermaid")) return;
+      const { createMermaidRenderer } = await import("vitepress-mermaid-renderer");
       createMermaidRenderer({
         theme: isDark.value
           ? activeThemeMeta.value.mermaidThemeDark
@@ -52,11 +55,11 @@ const OktanetflowLayout = defineComponent({
 
     onMounted(() => {
       recordVisit(route.path, page.value.title || document.title);
-      nextTick(() => initMermaid());
+      nextTick(() => void initMermaid());
     });
 
     watch([() => isDark.value, () => prefs.value.theme], () => {
-      initMermaid();
+      void initMermaid();
     });
 
     watch(
@@ -64,6 +67,7 @@ const OktanetflowLayout = defineComponent({
       () => {
         if (typeof window !== "undefined") {
           recordVisit(route.path, page.value.title || document.title);
+          nextTick(() => void initMermaid());
         }
       }
     );
