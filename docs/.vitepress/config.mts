@@ -16,6 +16,7 @@ export default defineConfig({
 
   head: [
     ["link", { rel: "icon", type: "image/png", href: "/oktanetflow.png" }],
+    ["link", { rel: "preload", as: "image", href: "/oktanetflow.png", fetchpriority: "high" }],
     [
       "script",
       {},
