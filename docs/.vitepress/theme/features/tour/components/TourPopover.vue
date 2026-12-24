@@ -46,10 +46,9 @@ defineExpose({
     aria-labelledby="oktanetflow-tour-title"
     aria-describedby="oktanetflow-tour-desc"
     :style="{
-      top: `${layout.top}px`,
-      left: `${layout.left}px`,
+      transform: `translate3d(${layout.left}px, ${layout.top}px, 0)`,
     }"
-    class="vp-raw fixed z-[202] w-[min(25rem,calc(100vw-2rem))] max-w-[calc(100vw-1rem)] animate-in fade-in-0 zoom-in-95 duration-150"
+    class="vp-raw fixed top-0 left-0 z-[202] w-[min(25rem,calc(100vw-2rem))] max-w-[calc(100vw-1rem)] animate-in fade-in-0 zoom-in-95 duration-150"
   >
     <Card class="min-w-0 max-h-[calc(100vh-2rem)] gap-3.5 overflow-y-auto overflow-x-hidden border-border bg-popover p-4 text-popover-foreground shadow-xl box-border">
       <div class="flex min-w-0 items-start justify-between gap-2">
